@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "Stat-Led",
+  "theme": "vantage",
+  "axes": "dark/grotesk-sans/chromatic-lime",
+  "hero": "Stage",
+  "nav": "search-led bar",
+  "footer": "colophon block",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "src/index.css",
+  "fingerprint": "stat-led/vantage/stage/search-bar/colophon/z-scroll",
+  "sections": [
+   "Identity",
+   "Ventures & MCP",
+   "Risk & WebGL",
+   "Edge ML & APIs",
+   "GPU compute",
+   "Dispatch"
+  ],
+  "signature": "6-chamber Z-scroll camera rig with interactive MCP failover and Basel III stress simulators",
+  "waived": [
+   "80"
+  ],
+  "prompt": "Futuristic spatial Z-scroll personal website for Yashveer Shukla",
+  "date": "2026-12-03",
+  "mode": "build"
+ }
+]

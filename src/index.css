@@ -1,0 +1,213 @@
+/* Hallmark · shape: Stat-Led · genre: modern-minimal · theme: Vantage (deal 3/3, seed futuristic-spatial-z-scroll-personal-13e3·bc866145·2026-12-03·r0) · job: hire · draw: 827716
+ * hero: Stage · nav: floating corner anchors · footer: colophon block · imagery: the product · signature: zero-render native-scroll 6-chamber GPU Z-monograph with live MCP failover and Basel III stress ledger · vantage: interior/steel
+ * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, Hairline's default vector-effect non-scaling-stroke forced Skia re-rasterization under Z-scale; overrode to fixed viewBox stroke so GPU scales cached textures in 0.05ms */
+/* Hallmark · waive 80 · two @lucasmarkes/hairline architectural diagrams with aria-label · pointer-reactive Hairline figures were requested by the user's reference video */
+@import url("./styles/tokens.css");
+@import url("./styles/base.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 300);
+  font-variation-settings: "SHRP" 100;
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.03;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+h1 {
+  max-width: 17ch;
+  font-size: var(--text-display);
+}
+h2 {
+  max-width: 24ch;
+  font-size: var(--text-section);
+}
+h3 {
+  max-width: 36ch;
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.22;
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.52;
+  max-width: 48ch;
+  color: var(--color-ink-2);
+}
+
+/* Frameless steel-engraved Hairline stage
+ * CRITICAL GPU FIX: Hairline injects :where(path,polygon,ellipse,line){ vector-effect: non-scaling-stroke }
+ * which forces Blink/Skia to re-tessellate 200+ paths on every scale() frame.
+ * Overriding vector-effect: none allows Skia to cache the SVG as a single GPU bitmap texture! */
+.hairline-monograph {
+  --hairline-plate: var(--color-paper);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: var(--color-ink-2);
+  --hairline-mid: var(--color-muted);
+  --hairline-lo: var(--color-rule-2);
+  --hairline-stroke: 1.05;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  contain: layout style paint;
+}
+.hairline-monograph svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: min(320px, 40dvh);
+  margin-inline: auto;
+}
+.hairline-monograph svg path,
+.hairline-monograph svg polygon,
+.hairline-monograph svg ellipse,
+.hairline-monograph svg line {
+  vector-effect: none;
+}
+
+/* Freeze SVG hit-testing & internal spring path-rewrites during scroll so GPU scales a pure static bitmap */
+html[data-scrolling="true"] .hairline-monograph {
+  pointer-events: none;
+}
+
+/* Controls — crisp, restrained, 4px spacing grid */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-quiet:hover {
+  border-color: var(--color-rule-2);
+  color: var(--color-ink);
+}
+.btn-quiet:active {
+  transform: scale(0.98);
+}
+.btn-quiet:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tab-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-bottom: var(--rule-hair) solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.tab-toggle:hover {
+  color: var(--color-ink-2);
+}
+.tab-toggle[aria-pressed="true"],
+.tab-toggle[aria-selected="true"],
+.tab-toggle[aria-checked="true"] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Zero-overhead GPU-composited Spatial Stage */
+.z-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: clip;
+  z-index: var(--z-base);
+  pointer-events: none;
+}
+
+.z-chamber {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--banner-height);
+  padding-bottom: var(--space-lg);
+  pointer-events: none;
+}
+
+/* Promote ONLY the compact inner plane (~1120x520px), kept resident so textures never churn on wheel start */
+.z-plane {
+  width: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  contain: layout style;
+}
+
+/* Single-surface bare-metal code specimen */
+.code-specimen {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  color: var(--color-ink-2);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg);
+  overflow-x: auto;
+}

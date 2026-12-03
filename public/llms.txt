@@ -1,0 +1,38 @@
+# Yashveer Shukla — Machine-Readable Engineering Index
+
+Name: Yashveer Shukla
+Role: Systems Engineer · Founder at ODIN Systems & VISION Studios
+Education: B.Tech in Computer Science & Engineering, VIT (2024–2028)
+Email: yashveer.shukla.2006@gmail.com
+GitHub: https://github.com/Yashveer-dev
+LinkedIn: https://www.linkedin.com/in/yashveer-dev
+
+## Ventures & Production Infrastructure
+- ODIN Systems (https://odinsystems.in): Founder & Lead AI Systems Engineer (Nov 2026–Present). B2B WhatsApp & AI automation SaaS. Server-side Gemini inference with 30-minute TTL cache, Zod schema validation, and deterministic fallback (100% endpoint availability). Custom Node.js Model Context Protocol (MCP) server, HMAC-SHA256 constant-time session auth, sliding-window IP rate limiting.
+- VISION Studios (https://studio.odinsystems.in): High-craft web, interactive conversion calculators, and AI booking architecture for clinics, interiors, and boutique hospitality.
+- PreneurX (https://preneurx.in): Co-Founder & Backend Engineer (Jun–Jul 2025). Modular REST APIs, React integration, cloud CI/CD.
+
+## Selected Systems & Repositories
+1. Financial Risk Engine (https://github.com/Yashveer-dev/Financial-Risk-Engine)
+   - Recognition: Phase II Finalist (2,000+ teams), S&P Global & CRISIL Code to Connect 2026
+   - Architecture: Async FastAPI + ProsusAI/FinBERT over GDELT 2.0, Finnhub, NewsAPI, RSS; Basel III stress-testing on $278.5M USD EAD 5-asset wholesale portfolio (-8.97% MTM valuation shock to $253.52M); Three.js 3D WebGL RiskGlobe + Streamlit console.
+2. AeroPulse (https://aero-pulse-one.vercel.app | https://github.com/Yashveer-dev/AeroPulse)
+   - Architecture: 5-act spatial Z-scroll Three.js WebGL telemetry stage, Open-Meteo chemical feeds (PM2.5, NO2, O3, SO2, CO), 1,500-point geodesic globe, Cmd+K station palette, Gemini 2.5 Flash + 2D HEPA physics.
+3. KrishimitraAI (https://github.com/Yashveer-dev/Krishimitra)
+   - Recognition: Smart India Hackathon (SIH25076)
+   - Architecture: Bilingual (English/Odia) advisory across 30 Odisha districts (4.2M farming households). Sub-2-second offline crop disease inference across 38 classes via ONNX Runtime EfficientNet-B0 + 65/35 XGBoost-Random Forest yield ensemble with agronomic physics correction.
+4. Smart India AgriMonitor (https://github.com/Yashveer-dev/agrimonitor)
+   - Recognition: 1st Place Winner, V-TAPP 2026 International Tech-Fest (VIT)
+   - Architecture: Real-time 5-channel sensor telemetry engine with 4-tier hazard & anomaly triage.
+5. Spring Boot Transactional E-Commerce Engine (Private Java backend architecture)
+   - Architecture: Java Spring Boot, PostgreSQL ACID stock reservation, Redis cache (-45% catalog query latency), stateless JWT/RBAC, Docker.
+6. College Discovery Platform (https://college-discovery-bice.vercel.app/ | https://github.com/Yashveer-dev/college-discovery)
+   - Architecture: Next.js, TypeScript, Express REST API, Neon PostgreSQL, Prisma ORM, JWT dashboards.
+7. Heterogeneous GPU Kernel Suite (C++20 / CUDA / AMD ROCm HIP / WebGPU WGSL)
+   - Architecture: 2D shared-memory/LDS tiled SGEMM with vectorized float4 loads and bank-conflict stride padding, single-pass warp-shuffle online softmax, portable WGSL compute shader, FP64 numerical drift harness (< 1e-5 relative error).
+
+## Honors & Verified Credentials
+- Phase II Finalist (2,000+ Teams) — S&P Global & CRISIL Code to Connect 2026
+- 1st Place Winner — Smart India AgriMonitor Hackathon, V-TAPP 2026 (VIT)
+- 5-Star Java & Problem Solving — HackerRank
+- Certifications: AMD Certified ROCm Associate, Oracle Agentic AI Foundations Associate, Anthropic AI Fluency, AWS Academy Cloud Developing, Hedera Certified Developer Associate (HCDA)
