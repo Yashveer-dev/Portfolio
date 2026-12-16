@@ -1,8 +1,9 @@
-/* Hallmark · shape: Stat-Led · genre: modern-minimal · theme: Vantage (deal 3/3, seed futuristic-spatial-z-scroll-personal-13e3·bc866145·2026-12-03·r0) · job: hire · draw: 827716
- * hero: Stage · nav: floating corner anchors · footer: colophon block · imagery: the product · signature: zero-render native-scroll 6-chamber GPU Z-monograph with live MCP failover and Basel III stress ledger · vantage: interior/steel
- * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, Hairline's default vector-effect non-scaling-stroke forced Skia re-rasterization under Z-scale; overrode to fixed viewBox stroke so GPU scales cached textures in 0.05ms */
-/* Hallmark · waive 80 · two @lucasmarkes/hairline architectural diagrams with aria-label · pointer-reactive Hairline figures were requested by the user's reference video */
+/* Hallmark · shape: Editorial Systems Monograph · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "An interactive engineering monograph where every claim is backed by a live capture, stress simulator, or downloadable discipline-specific resume." · vibe: "obsidian horology, sharp serif, verified systems"
+ * paper: oklch(11.8% 0.008 65) · accent: oklch(78.5% 0.132 70) · display: Erode · body: Switzer · hero: 12-column editorial stage pairing silk-decoded headline with optical-loupe live production captures · nav: sticky edge-aligned mast with mode toggle and command index · footer: half-submerged frosted giant wordmark horizon · imagery: the product · signature: optical watchmaker loupe over live production captures plus interactive MCP failover and Basel III stress workbenches
+ * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut the scroll-hijacked Z-depth camera tunnel so recruiters scan every live system natively at 120fps without trapped scrollbars */
+/* Hallmark · waive 80 · one @lucasmarkes/hairline isometric compute rack diagram and one request-routing diagram both carrying explicit aria-label · interactive systems architecture diagrams show real MCP failover and GPU blade topology */
+/* Hallmark · dismissed 29 · one frosted glass horizon deck refracting the lower half of the monumental YASHVEER serif wordmark in the footer */
 @import url("./styles/tokens.css");
 @import url("./styles/base.css");
 
@@ -13,80 +14,84 @@
 h1, h2, h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--display-weight, 300);
-  font-variation-settings: "SHRP" 100;
+  font-weight: var(--display-weight, 500);
   font-synthesis: none;
   letter-spacing: var(--tracking-display);
-  line-height: 1.03;
+  line-height: 1.04;
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
+
 h1 {
-  max-width: 17ch;
+  max-width: 15ch;
   font-size: var(--text-display);
 }
+
 h2 {
   max-width: 24ch;
   font-size: var(--text-section);
 }
+
 h3 {
-  max-width: 36ch;
+  max-width: 34ch;
   font-size: var(--text-title);
-  font-weight: 400;
-  line-height: 1.22;
-}
-.lead {
-  font-size: var(--text-lead);
-  line-height: 1.52;
-  max-width: 48ch;
-  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
 }
 
-/* Frameless steel-engraved Hairline stage
- * CRITICAL GPU FIX: Hairline injects :where(path,polygon,ellipse,line){ vector-effect: non-scaling-stroke }
- * which forces Blink/Skia to re-tessellate 200+ paths on every scale() frame.
- * Overriding vector-effect: none allows Skia to cache the SVG as a single GPU bitmap texture! */
-.hairline-monograph {
-  --hairline-plate: var(--color-paper);
-  --hairline-hi: var(--color-ink);
-  --hairline-edge: var(--color-ink-2);
-  --hairline-mid: var(--color-muted);
-  --hairline-lo: var(--color-rule-2);
-  --hairline-stroke: 1.05;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  contain: layout style paint;
-}
-.hairline-monograph svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  max-height: min(320px, 40dvh);
-  margin-inline: auto;
-}
-.hairline-monograph svg path,
-.hairline-monograph svg polygon,
-.hairline-monograph svg ellipse,
-.hairline-monograph svg line {
-  vector-effect: none;
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-/* Freeze SVG hit-testing & internal spring path-rewrites during scroll so GPU scales a pure static bitmap */
-html[data-scrolling="true"] .hairline-monograph {
-  pointer-events: none;
+/* Sticky edge-aligned mast */
+.site-mast {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  height: var(--banner-height);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Controls — crisp, restrained, 4px spacing grid */
+/* Hero fills first screen cleanly without overflow at 1280x800 or 1440x900 */
+.hero-stage {
+  min-height: calc(100svh - var(--banner-height));
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-xl);
+}
+
+.section-band {
+  padding-block: var(--section-gap);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.section-band-compact {
+  padding-block: var(--section-gap-s);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.section-band-surface {
+  padding-block: var(--section-gap);
+  background: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+/* Tactile controls — explicit properties only, never transition: all */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
   min-height: 44px;
-  padding: 0 var(--space-lg);
-  border: 0;
+  padding-block: 0;
+  padding-inline: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-paper);
@@ -99,12 +104,15 @@ html[data-scrolling="true"] .hairline-monograph {
   cursor: pointer;
   transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
+
 .btn-primary:hover {
-  opacity: 0.9;
+  opacity: 0.88;
 }
+
 .btn-primary:active {
   transform: scale(0.98);
 }
+
 .btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -116,11 +124,12 @@ html[data-scrolling="true"] .hairline-monograph {
   justify-content: center;
   gap: var(--space-xs);
   min-height: 40px;
-  padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule);
+  padding-block: 0;
+  padding-inline: var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-ink-2);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 400;
@@ -128,86 +137,173 @@ html[data-scrolling="true"] .hairline-monograph {
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
+
 .btn-quiet:hover {
-  border-color: var(--color-rule-2);
-  color: var(--color-ink);
+  border-color: var(--color-ink-2);
+  background: var(--color-paper-2);
 }
+
 .btn-quiet:active {
   transform: scale(0.98);
 }
-.btn-quiet:disabled {
+
+.btn-quiet:disabled,
+.tab-pill:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.tab-toggle {
+.tab-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-xs);
   min-height: 36px;
-  padding: 0 var(--space-sm);
-  border: 0;
-  border-bottom: var(--rule-hair) solid transparent;
+  padding-block: 0;
+  padding-inline: var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
   font-weight: 400;
+  line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
 }
-.tab-toggle:hover {
-  color: var(--color-ink-2);
-}
-.tab-toggle[aria-pressed="true"],
-.tab-toggle[aria-selected="true"],
-.tab-toggle[aria-checked="true"] {
+
+.tab-pill:hover {
   color: var(--color-ink);
-  border-bottom-color: var(--color-accent);
+  border-color: var(--color-rule-2);
 }
 
-/* Zero-overhead GPU-composited Spatial Stage */
-.z-stage {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
-  overflow: clip;
-  z-index: var(--z-base);
-  pointer-events: none;
+.tab-pill[aria-selected="true"],
+.tab-pill[aria-pressed="true"] {
+  color: var(--color-ink);
+  border-color: var(--color-accent);
+  background: var(--color-paper-3);
 }
 
-.z-chamber {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: var(--banner-height);
-  padding-bottom: var(--space-lg);
-  pointer-events: none;
-}
-
-/* Promote ONLY the compact inner plane (~1120x520px), kept resident so textures never churn on wheel start */
-.z-plane {
-  width: 100%;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  contain: layout style;
-}
-
-/* Single-surface bare-metal code specimen */
+/* Code specimen */
 .code-specimen {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.65;
-  color: var(--color-ink-2);
-  background: var(--color-paper-2);
+  margin: 0;
+  padding: var(--space-md);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  padding: var(--space-md) var(--space-lg);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.62;
   overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Optical Watchmaker Loupe Figure */
+.loupe-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  user-select: none;
+}
+
+.loupe-lens {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-loupe-rim);
+  will-change: transform, opacity;
+}
+
+/* Hairline sculpture GPU optimization */
+.hairline-monograph {
+  --hairline-plate: var(--color-paper);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: var(--color-ink-2);
+  --hairline-mid: var(--color-muted);
+  --hairline-lo: var(--color-rule-2);
+  --hairline-stroke: 1.05;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hairline-monograph svg {
+  width: 100%;
+  height: auto;
+  max-height: 296px;
+  margin-inline: auto;
+}
+
+.hairline-monograph svg path,
+.hairline-monograph svg polygon,
+.hairline-monograph svg ellipse,
+.hairline-monograph svg line {
+  vector-effect: none;
+}
+
+/* Half-Submerged Frosted Giant Wordmark Footer (@kopp / visuvate architecture) */
+.submerged-footer-wrap {
+  position: relative;
+  overflow: clip;
+  padding-top: var(--section-gap-s);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.submerged-wordmark-layer {
+  position: relative;
+  z-index: var(--z-base);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3.6rem, 15.8vw, 13.8rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  margin-bottom: -0.36em;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.submerged-glass-deck {
+  position: relative;
+  z-index: var(--z-raised);
+  background: var(--color-glass);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  padding-block: var(--space-xl);
+}
+
+/* Command palette dialog */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-overlay);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--space-3xl);
+  padding-inline: var(--space-md);
+}
+
+.cmd-panel {
+  width: 100%;
+  max-width: 640px;
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper);
+  overflow: hidden;
 }
