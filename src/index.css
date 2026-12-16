@@ -489,7 +489,7 @@ html.js .spine-node:focus-visible .spine-label {
 .colophon-signature {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.4rem, 8.6vw, 7.6rem);
+  font-size: clamp(2.1rem, 6.2vw, 6.4rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--color-ink);

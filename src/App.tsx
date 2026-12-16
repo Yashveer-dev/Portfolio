@@ -512,72 +512,72 @@ export function App() {
           </div>
 
           {/* Swiss 3-Column Hairline Colophon Ledger */}
-          <div className="colophon-grid grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule">
-            <div className="py-6 md:pr-8 space-y-2 text-[14px]">
+          <div className="colophon-grid grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+            <div className="py-6 lg:pr-8 space-y-2 text-[14px]">
               <div className="text-[12.5px] text-muted">Ventures</div>
-              <div className="flex flex-col gap-1.5 pt-1">
+              <div className="flex flex-col gap-2 pt-1">
                 <a
                   href="https://odinsystems.in"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
+                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
                 >
-                  <span>ODIN Systems</span>
-                  <span className="num text-[12.5px] text-muted">odinsystems.in</span>
+                  <span className="whitespace-nowrap">ODIN Systems</span>
+                  <span className="num text-[12.5px] text-muted truncate">odinsystems.in</span>
                 </a>
                 <a
                   href="https://studio.odinsystems.in"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
+                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
                 >
-                  <span>VISION Studios</span>
-                  <span className="num text-[12.5px] text-muted">studio.odinsystems.in</span>
+                  <span className="whitespace-nowrap">VISION Studios</span>
+                  <span className="num text-[12.5px] text-muted truncate">studio.odinsystems.in</span>
                 </a>
                 <a
                   href={`mailto:${STUDIO_EMAIL}`}
-                  className="inline-flex items-center justify-between text-ink-2 no-underline hover:text-ink"
+                  className="inline-flex items-baseline justify-between gap-3 text-ink-2 no-underline hover:text-ink"
                 >
-                  <span>Studio commissions</span>
-                  <span className="num text-[12.5px] text-muted">{STUDIO_EMAIL}</span>
+                  <span className="whitespace-nowrap">Studio desk</span>
+                  <span className="num text-[12.5px] text-muted truncate">{STUDIO_EMAIL}</span>
                 </a>
               </div>
             </div>
 
-            <div className="py-6 md:px-8 space-y-2 text-[14px]">
+            <div className="py-6 lg:px-8 space-y-2 text-[14px]">
               <div className="text-[12.5px] text-muted">Profiles &amp; machine index</div>
-              <div className="flex flex-col gap-1.5 pt-1">
+              <div className="flex flex-col gap-2 pt-1">
                 <a
                   href="https://github.com/Yashveer-dev"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
+                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
                 >
-                  <span>GitHub</span>
-                  <span className="num text-[12.5px] text-muted">@Yashveer-dev</span>
+                  <span className="whitespace-nowrap">GitHub</span>
+                  <span className="num text-[12.5px] text-muted truncate">@Yashveer-dev</span>
                 </a>
                 <a
                   href="https://www.linkedin.com/in/yashveer-dev/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
+                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
                 >
-                  <span>LinkedIn</span>
-                  <span className="num text-[12.5px] text-muted">in/yashveer-dev</span>
+                  <span className="whitespace-nowrap">LinkedIn</span>
+                  <span className="num text-[12.5px] text-muted truncate">in/yashveer-dev</span>
                 </a>
                 <a
                   href="/llms.txt"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-between text-ink-2 no-underline hover:text-ink"
+                  className="inline-flex items-baseline justify-between gap-3 text-ink-2 no-underline hover:text-ink"
                 >
-                  <span>Plain-text agent spec</span>
-                  <span className="num text-[12.5px] text-muted">/llms.txt</span>
+                  <span className="whitespace-nowrap">Agent spec</span>
+                  <span className="num text-[12.5px] text-muted truncate">/llms.txt</span>
                 </a>
               </div>
             </div>
 
-            <div className="py-6 md:pl-8 space-y-2 text-[14px]">
+            <div className="py-6 lg:pl-8 space-y-2 text-[14px]">
               <div className="text-[12.5px] text-muted">Academic &amp; direct line</div>
               <div className="space-y-1.5 pt-1 text-ink-2">
                 <div className="text-ink">Vellore Institute of Technology</div>
@@ -589,7 +589,7 @@ export function App() {
 
           {/* Un-chopped, crisp editorial colophon wordmark */}
           <div className="colophon-wordmark-band">
-            <div className="colophon-signature">Yashveer Shukla</div>
+            <div className="colophon-signature whitespace-nowrap">Yashveer Shukla</div>
             <div className="hidden sm:flex flex-col items-end text-[12.5px] text-muted shrink-0">
               <span className="num text-ink-2">Edition 2026</span>
               <span>Amaravati &amp; Deoria, India</span>
