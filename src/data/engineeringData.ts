@@ -1,72 +1,215 @@
-export interface ProductionShowcase {
-  id: 'vision' | 'odin' | 'aeropulse' | 'college';
+export interface CaseStudyPlate {
+  id: 'vision' | 'odin' | 'risk' | 'aeropulse' | 'krishimitra';
+  plateRoman: string;
+  code: string;
   title: string;
-  domain: string;
-  href: string;
+  role: string;
+  year: string;
+  domain?: string;
+  href?: string;
   repoHref?: string;
-  image: string;
-  alt: string;
-  metricValue: string;
-  metricUnit: string;
-  summary: string;
+  image?: string;
+  alt?: string;
+  headlineMetric: string;
+  metricContext: string;
+  thesis: string;
+  problem: string;
   architecture: string;
+  invariants: string[];
+  outcome: string;
+  stack: string[];
 }
 
-export const PRODUCTION_SHOWCASES: ProductionShowcase[] = [
-  {
-    id: 'vision',
-    title: 'VISION Studios',
-    domain: 'studio.odinsystems.in',
-    href: 'https://studio.odinsystems.in',
-    image: '/captures/studio.webp',
-    alt: 'Live capture of VISION Studios interactive clinic and architectural flagship interface',
-    metricValue: '16',
-    metricUnit: 'civic & luxury prototypes',
-    summary:
-      'Bespoke interactive web architecture, WCAG 2.2 AA institutional prototypes, live scope calculators, and 60fps property walkthrough films.',
-    architecture: 'Next.js, Framer Motion 60fps physics, WebP <100KB budget, JSON-LD GEO schema',
-  },
+export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   {
     id: 'odin',
+    plateRoman: 'Plate I',
+    code: '01',
     title: 'ODIN Systems',
+    role: 'Founder & Lead Systems Engineer',
+    year: '2026',
     domain: 'odinsystems.in',
     href: 'https://odinsystems.in',
     image: '/captures/odin.webp',
-    alt: 'Live capture of ODIN Systems B2B WhatsApp retention and automation SaaS storefront',
-    metricValue: '100%',
-    metricUnit: 'failover availability',
-    summary:
-      'Production B2B WhatsApp automation SaaS for clinics, gyms, and salons with cached Gemini inference, deterministic fallbacks, and a Node.js MCP server.',
-    architecture: 'Next.js 15, TypeScript, Gemini 30m TTL cache, Zod, HMAC-SHA256, Node.js MCP',
+    alt: 'Live capture of ODIN Systems B2B WhatsApp retention automation platform',
+    headlineMetric: '100%',
+    metricContext: 'Webhook failover availability',
+    thesis:
+      'Production WhatsApp retention and MCP tool infrastructure for clinics, gyms, and salons that never drops a customer webhook when upstream LLMs stall.',
+    problem:
+      'Local service businesses lose recurring members quietly when missed-visit check-ins depend on manual registers or fragile single-provider LLM wrappers that time out under burst traffic.',
+    architecture:
+      'Engineered a Next.js 15 and TypeScript backend fronted by constant-time HMAC-SHA256 verification and sliding-window IP rate limiting, routing tool calls through a custom Node.js Model Context Protocol server into a 30-minute Gemini TTL cache with calibrated deterministic fallbacks.',
+    invariants: [
+      '18 ms p50 response on warm 30-minute server TTL cache hits',
+      '4 ms deterministic fallback path when upstream inference returns 504',
+      'Constant-time HMAC-SHA256 session and webhook signature validation',
+    ],
+    outcome:
+      'Zero dropped webhooks across production clinic, gym, and salon workflows, paired with a zero-prefill business revenue leakage calculator live at odinsystems.in.',
+    stack: ['Next.js 15', 'TypeScript', 'Node.js MCP', 'Gemini API', 'Zod', 'HMAC-SHA256'],
+  },
+  {
+    id: 'vision',
+    plateRoman: 'Plate II',
+    code: '02',
+    title: 'VISION Studios',
+    role: 'Founder & Design Engineer',
+    year: '2026',
+    domain: 'studio.odinsystems.in',
+    href: 'https://studio.odinsystems.in',
+    image: '/captures/studio.webp',
+    alt: 'Live capture of VISION Studios interactive flagship architecture showcase',
+    headlineMetric: '16',
+    metricContext: 'Civic & commercial prototypes shipped',
+    thesis:
+      'Bespoke interactive web architecture, WCAG 2.2 AA municipal and regulatory prototypes, and 60fps walkthrough films delivered on a sub-100KB image budget.',
+    problem:
+      'High-trust practices and civic institutions are stuck on bloated WordPress templates that fail mobile accessibility audits, leak mobile bookings, and bury core user actions.',
+    architecture:
+      'Built a modular high-craft design engineering system combining 60fps spring micro-interactions, interactive direct-booking and BOQ scope calculators, LocalBusiness JSON-LD schema, and strict WebP asset compression.',
+    invariants: [
+      '16 formal institutional RFP prototypes delivered across US, Canada, and UK',
+      '0px horizontal mobile overflow across 390px viewports',
+      'Sub-100KB WebP visual budget per plate for sub-second mobile paint',
+    ],
+    outcome:
+      'Active across 16 institutional evaluations and international commercial previews spanning medical aesthetics, interior fit-out practices, and boutique hospitality.',
+    stack: ['Next.js', 'TypeScript', 'Motion 60fps', 'WCAG 2.2 AA', 'JSON-LD GEO'],
+  },
+  {
+    id: 'risk',
+    plateRoman: 'Plate III',
+    code: '03',
+    title: 'Basel III Wholesale Risk Engine',
+    role: 'Lead Architect (S&P Global & CRISIL Finalist)',
+    year: '2026',
+    repoHref: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
+    headlineMetric: '$278.5M',
+    metricContext: 'Wholesale EAD stress-tested live',
+    thesis:
+      'Real-time financial NLP and Basel III capital shock engine streaming four global market news wires into a Three.js 3D WebGL RiskGlobe.',
+    problem:
+      'Static quarterly risk spreadsheets fail to capture intraday macro contagion across sovereign debt, corporate wholesale loans, and cross-currency derivatives when geopolitical shocks hit.',
+    architecture:
+      'Built an asynchronous FastAPI ingestion pipeline scoring GDELT 2.0, Finnhub, NewsAPI, and RSS feeds through ProsusAI/FinBERT sentiment inference to drive dynamic PD basis-point shifts across a five-asset $278.5M wholesale portfolio.',
+    invariants: [
+      'Models -8.97% mark-to-market valuation shock ($278.50M to $253.52M)',
+      'Async FastAPI worker pool with TTL caching to prevent NLP inference stalls',
+      'Interactive Three.js WebGL RiskGlobe visualizing regional contagion vectors',
+    ],
+    outcome:
+      'Selected as a National Phase II Finalist among more than 2,000 competing engineering teams in S&P Global and CRISIL Code to Connect 2026.',
+    stack: ['Python', 'FastAPI', 'ProsusAI/FinBERT', 'Three.js WebGL', 'Basel III'],
   },
   {
     id: 'aeropulse',
+    plateRoman: 'Plate IV',
+    code: '04',
     title: 'AeroPulse Observatory',
+    role: 'Creator & Graphics Engineer',
+    year: '2026',
     domain: 'aero-pulse-one.vercel.app',
     href: 'https://aero-pulse-one.vercel.app',
     repoHref: 'https://github.com/Yashveer-dev/AeroPulse',
     image: '/captures/aeropulse.webp',
-    alt: 'Live capture of AeroPulse Observatory horological 3D WebGL telemetry interface for New Delhi',
-    metricValue: '1,500',
-    metricUnit: 'WebGL globe nodes',
-    summary:
-      'Horological 3D WebGL environmental observatory streaming Open-Meteo PM2.5, NO2, O3, SO2, and CO telemetry with Gemini 2.5 synthesis.',
-    architecture: 'Three.js WebGL, GSAP, Open-Meteo chemical feeds, 2D HEPA fluid simulation',
+    alt: 'Live capture of AeroPulse Observatory horological 3D WebGL telemetry dial and globe',
+    headlineMetric: '1,500',
+    metricContext: 'Geodesic WebGL telemetry nodes',
+    thesis:
+      'Horological 3D WebGL atmospheric observatory translating multi-pollutant chemical feeds into pulmonary load advisories and indoor HEPA physics.',
+    problem:
+      'Standard AQI dashboards dump raw microgram numbers without showing hourly dispersion windows, cigarette-equivalent pulmonary load, or actionable filtration timing.',
+    architecture:
+      'Designed a 5-act Three.js and GSAP telemetry instrument streaming live Open-Meteo PM2.5, NO2, O3, SO2, and CO vectors onto a 1,500-node geodesic globe with a 2D HEPA particle chamber and Gemini 2.5 synthesis.',
+    invariants: [
+      'Real-time multi-chemical telemetry across global city stations via Cmd+K',
+      'Horological tourbillon SVG/WebGL dial synchronized with wind dispersion',
+      '60fps GPU-composited particle filtration simulation',
+    ],
+    outcome:
+      'Shipped live at aero-pulse-one.vercel.app as a reference specimen in horological data visualization and environmental telemetry.',
+    stack: ['Three.js', 'WebGL', 'GSAP', 'Open-Meteo API', 'Gemini 2.5'],
   },
   {
-    id: 'college',
-    title: 'College Discovery',
-    domain: 'college-discovery-bice.vercel.app',
-    href: 'https://college-discovery-bice.vercel.app/',
-    repoHref: 'https://github.com/Yashveer-dev/college-discovery',
-    image: '/captures/college.webp',
-    alt: 'Live capture of College Discovery full-stack search and placement comparison platform',
-    metricValue: 'JWT',
-    metricUnit: 'stateless RBAC API',
-    summary:
-      'Full-stack academic discovery and placement matrix comparison platform with side-by-side institution benchmarks and authenticated saved lists.',
-    architecture: 'Next.js, TypeScript, Express REST API, Neon PostgreSQL, Prisma ORM',
+    id: 'krishimitra',
+    plateRoman: 'Plate V',
+    code: '05',
+    title: 'KrishimitraAI & AgriMonitor',
+    role: 'ML Systems Lead (SIH & 1st Place V-TAPP)',
+    year: '2026',
+    repoHref: 'https://github.com/Yashveer-dev/Krishimitra',
+    headlineMetric: '<2.0 s',
+    metricContext: 'Offline ONNX inference across 38 classes',
+    thesis:
+      'Offline-first bilingual edge vision and multi-sensor hazard triage built for low-connectivity agricultural districts.',
+    problem:
+      'Cloud-only crop pathology models fail in rural districts where mobile data drops in the field and farmers need sub-2-second bilingual diagnostics in English and Odia.',
+    architecture:
+      'Quantized and deployed an EfficientNet-B0 vision pipeline on local ONNX Runtime across 38 crop pathologies, paired with a 65/35 XGBoost-Random Forest yield ensemble covering 30 Odisha districts and a 5-channel MATLAB sensor hazard engine.',
+    invariants: [
+      'Sub-2.0-second local ONNX Runtime inference without internet connectivity',
+      'Covers agronomic profiles across 30 Odisha districts (4.2M households)',
+      '1st Place Winner at V-TAPP 2026 International Tech-Fest for 4-tier sensor triage',
+    ],
+    outcome:
+      'Won 1st Place at V-TAPP 2026 (VIT) for Smart India AgriMonitor and shipped full bilingual SIH25076 architecture on GitHub.',
+    stack: ['ONNX Runtime', 'EfficientNet-B0', 'XGBoost', 'MATLAB', 'Python'],
   },
+];
+
+export const MANIFESTO_TOKENS: { word: string; accent?: boolean }[] = [
+  { word: 'Most' },
+  { word: 'software' },
+  { word: 'demos' },
+  { word: 'collapse' },
+  { word: 'the' },
+  { word: 'moment' },
+  { word: 'an' },
+  { word: 'upstream' },
+  { word: 'model' },
+  { word: 'stalls,' },
+  { word: 'a' },
+  { word: 'market' },
+  { word: 'wire' },
+  { word: 'spikes,' },
+  { word: 'or' },
+  { word: 'connectivity' },
+  { word: 'drops.' },
+  { word: 'I' },
+  { word: 'build' },
+  { word: 'deterministic', accent: true },
+  { word: 'AI', accent: true },
+  { word: 'backends,', accent: true },
+  { word: 'wholesale' },
+  { word: 'risk' },
+  { word: 'ledgers,' },
+  { word: 'and' },
+  { word: 'GPU' },
+  { word: 'compute' },
+  { word: 'kernels' },
+  { word: 'that' },
+  { word: 'hold', accent: true },
+  { word: 'their', accent: true },
+  { word: 'invariants', accent: true },
+  { word: 'under' },
+  { word: 'real' },
+  { word: 'load.' },
+];
+
+export interface BookChapterMeta {
+  id: string;
+  roman: string;
+  label: string;
+}
+
+export const BOOK_CHAPTERS: BookChapterMeta[] = [
+  { id: 'cover', roman: 'I', label: 'Cover' },
+  { id: 'thesis', roman: 'II', label: 'Thesis' },
+  { id: 'works', roman: 'III', label: 'Selected works' },
+  { id: 'lab', roman: 'IV', label: 'Proof appendix' },
+  { id: 'record', roman: 'V', label: 'Record & resumes' },
+  { id: 'colophon', roman: 'VI', label: 'Colophon' },
 ];
 
 export interface StressAssetRow {
@@ -168,21 +311,21 @@ export const RESUME_TRACKS: ResumeTrack[] = [
   {
     code: '03',
     title: 'Full-Stack Product Engineer',
-    focus: 'Next.js 15, TypeScript, Prisma, high-craft 60fps interfaces, end-to-end SaaS shipping at ODIN Systems',
+    focus: 'Next.js 15, TypeScript, Prisma, 60fps interactive product surfaces, end-to-end SaaS at ODIN Systems',
     href: '/resumes/03_Yashveer_Shukla_FullStack_Product_Engineer.pdf',
     keywords: 'fullstack product engineer nextjs typescript react prisma resume pdf',
   },
   {
     code: '04',
     title: 'FinTech & Quantitative AI Risk Engineer',
-    focus: 'S&P Global & CRISIL 2026 National Finalist, $278.5M Basel III portfolio stress-tester, FinBERT market feeds',
+    focus: 'S&P Global & CRISIL 2026 National Finalist, $278.5M Basel III portfolio stress-tester, FinBERT wires',
     href: '/resumes/04_Yashveer_Shukla_FinTech_AI_Risk_Engineer.pdf',
     keywords: 'fintech quant risk basel crisil s&p finbert resume pdf',
   },
   {
     code: '05',
     title: 'ML Systems, Edge Inference & GPU Compute',
-    focus: 'AMD ROCm Associate (Top 0.4% globally), HIP/CUDA kernel study, <2s offline ONNX EfficientNet-B0, MATLAB telemetry',
+    focus: 'AMD ROCm Associate (Top 0.4% globally), HIP/CUDA kernel study, <2s offline ONNX, MATLAB telemetry',
     href: '/resumes/05_Yashveer_Shukla_ML_Systems_Edge_Engineer.pdf',
     keywords: 'ml systems edge onnx rocm cuda hip gpu resume pdf',
   },
@@ -236,8 +379,8 @@ export interface ExternalEndpoint {
 }
 
 export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
-  { label: 'VISION Studios', note: 'studio.odinsystems.in', href: 'https://studio.odinsystems.in', category: 'venture', keywords: 'agency clinics interiors dubai rfp web' },
   { label: 'ODIN Systems', note: 'odinsystems.in', href: 'https://odinsystems.in', category: 'venture', keywords: 'saas whatsapp mcp gemini hmac cache' },
+  { label: 'VISION Studios', note: 'studio.odinsystems.in', href: 'https://studio.odinsystems.in', category: 'venture', keywords: 'agency clinics interiors dubai rfp web' },
   { label: 'AeroPulse Observatory live', note: 'aero-pulse-one.vercel.app', href: 'https://aero-pulse-one.vercel.app', category: 'venture', keywords: 'webgl threejs telemetry globe aqi' },
   { label: 'College Discovery live', note: 'college-discovery-bice.vercel.app', href: 'https://college-discovery-bice.vercel.app/', category: 'venture', keywords: 'nextjs prisma postgresql saas' },
   { label: 'PreneurX', note: 'preneurx.in', href: 'https://preneurx.in', category: 'venture', keywords: 'cofounder backend react api' },

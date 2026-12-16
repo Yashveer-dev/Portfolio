@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Cabinet } from '@lucasmarkes/hairline/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -11,30 +11,25 @@ import {
   Sun,
 } from 'lucide-react';
 import {
-  BASEL_PORTFOLIO_ROWS,
   CONTACT_EMAIL,
   CONTACT_PHONE,
-  KERNEL_SPECS,
-  KernelTargetSpec,
-  PRODUCTION_SHOWCASES,
-  ProductionShowcase,
   RESUME_TRACKS,
   STUDIO_EMAIL,
   VERIFIED_CREDENTIALS,
 } from './data/engineeringData';
 import {
-  HairlineSculpture,
   LiveClocks,
   MagneticAction,
-  McpFailoverBench,
-  NumberTicker,
-  OpticalLoupeFigure,
   SilkDecodeHeading,
 } from './components/magic/MagicPrimitives';
+import { FolioPreloader } from './components/book/FolioPreloader';
+import { BookSpineRail } from './components/book/BookSpineRail';
+import { ScrollThesis } from './components/book/ScrollThesis';
+import { SelectedWorksChapter } from './components/book/SelectedWorksChapter';
+import { InteractiveAppendix } from './components/book/InteractiveAppendix';
 import { CommandPalette } from './components/hud/CommandPalette';
 
 type ThemeMode = 'obsidian' | 'paper';
-type StressLevel = 0 | 0.55 | 1;
 
 function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'obsidian';
@@ -73,19 +68,15 @@ function fallbackCopy(text: string): void {
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [activeShowcase, setActiveShowcase] = useState<ProductionShowcase>(
-    PRODUCTION_SHOWCASES[0]
-  );
-  const [outageSimulated, setOutageSimulated] = useState<boolean>(false);
-  const [stressFactor, setStressFactor] = useState<StressLevel>(1);
-  const [redisCached, setRedisCached] = useState<boolean>(true);
-  const [selectedKernel, setSelectedKernel] = useState<KernelTargetSpec>(
-    KERNEL_SPECS[0]
-  );
+  const [folioReady, setFolioReady] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
+  const lenisRef = useRef<Lenis | null>(null);
+  const portraitImgRef = useRef<HTMLImageElement | null>(null);
+  const colophonCardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    document.documentElement.classList.add('js');
     document.documentElement.setAttribute('data-theme', theme);
     try {
       window.localStorage.setItem('yvs-theme-mode', theme);
@@ -93,6 +84,60 @@ export function App() {
       // ignore
     }
   }, [theme]);
+
+  /* Weighted book-page scroll inertia via Lenis */
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({
+      lerp: 0.095,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let raf = 0;
+    const loop = (time: number) => {
+      lenis.raf(time);
+      raf = window.requestAnimationFrame(loop);
+    };
+    raf = window.requestAnimationFrame(loop);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  /* Subtle GPU cover portrait parallax & colophon scale-back curtain */
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const sy = window.scrollY;
+        if (portraitImgRef.current && sy < window.innerHeight * 1.2) {
+          const shift = Math.min(28, sy * 0.055);
+          portraitImgRef.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.04)`;
+        }
+        if (colophonCardRef.current) {
+          const rect = colophonCardRef.current.getBoundingClientRect();
+          const progress = Math.min(
+            1,
+            Math.max(0, (window.innerHeight - rect.top) / window.innerHeight)
+          );
+          const sc = 0.965 + progress * 0.035;
+          colophonCardRef.current.style.transform = `scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -115,53 +160,86 @@ export function App() {
     setTheme((t) => (t === 'obsidian' ? 'paper' : 'obsidian'));
   }, []);
 
-  const baselineTotal = 278.5;
-  const severeTotal = 253.52;
-  const currentPortfolioTotal =
-    baselineTotal - (baselineTotal - severeTotal) * stressFactor;
-  const currentMtmDelta =
-    ((currentPortfolioTotal - baselineTotal) / baselineTotal) * 100;
+  const jumpToSection = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: -64, duration: 1.05 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const portraitSrc =
+    theme === 'paper' ? '/portrait-light.webp' : '/portrait-dark.webp';
 
   return (
     <div className="min-h-screen bg-paper text-ink">
       {/* =====================================================================
-       * STICKY EDGE-ALIGNED MAST
+       * 0. OPENING FOLIO PRELOADER CURTAIN (00 -> 100)
+       * ===================================================================== */}
+      <FolioPreloader onComplete={() => setFolioReady(true)} />
+
+      {/* =====================================================================
+       * RIGHT-EDGE ROMAN CHAPTER SPINE MINIMAP
+       * ===================================================================== */}
+      <BookSpineRail onJump={jumpToSection} />
+
+      {/* =====================================================================
+       * STICKY MONOGRAPH FOLIO MAST
        * ===================================================================== */}
       <header className="site-mast">
         <div className="container flex h-full items-center justify-between gap-4">
           <a
-            href="#top"
+            href="#cover"
+            onClick={(e) => {
+              e.preventDefault();
+              jumpToSection('cover');
+            }}
             className="wordmark whitespace-nowrap text-[17px] sm:text-[19px] text-ink no-underline"
           >
             Yashveer Shukla
           </a>
 
           <nav
-            aria-label="Primary sections"
+            aria-label="Monograph chapters"
             className="hidden lg:flex items-center gap-7 text-[14px] text-ink-2"
           >
-            <a href="#ventures" className="no-underline hover:text-ink">
-              Ventures
-            </a>
-            <a href="#risk" className="no-underline hover:text-ink">
-              Risk engine
-            </a>
-            <a href="#systems" className="no-underline hover:text-ink">
-              Systems
-            </a>
-            <a href="#compute" className="no-underline hover:text-ink">
-              GPU kernels
-            </a>
-            <a href="#resumes" className="no-underline hover:text-ink">
-              Resumes
-            </a>
+            <button
+              type="button"
+              onClick={() => jumpToSection('thesis')}
+              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
+            >
+              II. Thesis
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToSection('works')}
+              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
+            >
+              III. Works
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToSection('lab')}
+              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
+            >
+              IV. Proof lab
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToSection('record')}
+              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
+            >
+              V. Record &amp; resumes
+            </button>
           </nav>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              aria-label="Open quick index"
+              aria-label="Open monograph index"
               className="tab-pill"
             >
               <Search size={14} strokeWidth={1.6} aria-hidden="true" />
@@ -174,8 +252,8 @@ export function App() {
               onClick={toggleTheme}
               aria-label={
                 theme === 'obsidian'
-                  ? 'Switch to limestone light surface'
-                  : 'Switch to obsidian dark surface'
+                  ? 'Switch to limestone paper edition'
+                  : 'Switch to obsidian night edition'
               }
               className="tab-pill"
             >
@@ -185,7 +263,7 @@ export function App() {
                 <Moon size={14} strokeWidth={1.6} aria-hidden="true" />
               )}
               <span className="hidden sm:inline">
-                {theme === 'obsidian' ? 'Light' : 'Dark'}
+                {theme === 'obsidian' ? 'Paper' : 'Night'}
               </span>
             </button>
 
@@ -207,590 +285,192 @@ export function App() {
 
       <main>
         {/* ===================================================================
-         * SECTION 01: HERO STAGE (Fits 1280x800 & 1440x900 Without Scroll)
+         * CHAPTER I — THE BOOK COVER PLATE & STUDIO PORTRAIT
          * =================================================================== */}
-        <section id="top" className="hero-stage">
+        <section id="cover" className="cover-stage">
           <div className="container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-              <div className="lg:col-span-5 min-w-0 space-y-6">
-                <SilkDecodeHeading text="Systems built to hold under load." />
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+              {/* Left Cover Typography & Colophon */}
+              <div className="lg:col-span-7 min-w-0 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-3 text-[13.5px] text-muted">
+                  <span>Chapter I, Engineering monograph</span>
+                  <span className="num text-ink-2">Edition 2026</span>
+                </div>
+
+                <SilkDecodeHeading
+                  key={folioReady ? 'ready' : 'init'}
+                  text="Systems engineered to hold under load."
+                />
 
                 <p className="lead">
-                  Yashveer Shukla builds deterministic AI backends, wholesale risk engines, and bare-metal GPU kernels.
+                  Founder at ODIN Systems and VISION Studios. Computer Science undergraduate at VIT building deterministic AI backends, wholesale risk engines, and GPU compute kernels.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <MagneticAction href="#systems" className="btn-primary">
-                    <span>Explore systems</span>
+                  <MagneticAction
+                    onClick={() => jumpToSection('works')}
+                    className="btn-primary"
+                  >
+                    <span>Turn to selected works</span>
                     <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
                   </MagneticAction>
 
-                  <MagneticAction href="#resumes" className="btn-quiet">
+                  <MagneticAction
+                    onClick={() => jumpToSection('record')}
+                    className="btn-quiet"
+                  >
                     <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
-                    <span>Five resumes</span>
+                    <span>Open resume folio</span>
                   </MagneticAction>
                 </div>
 
-                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-rule pt-5">
-                  <div>
-                    <dt className="text-[12.5px] text-muted">Basel III EAD</dt>
-                    <dd className="num mt-1 text-[19px] text-ink">$278.5M</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12.5px] text-muted">AMD AI global</dt>
-                    <dd className="num mt-1 text-[19px] text-accent">Top 0.4%</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12.5px] text-muted">Offline ONNX</dt>
-                    <dd className="num mt-1 text-[19px] text-ink">&lt;2.0 s</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12.5px] text-muted">Redis p95 cut</dt>
-                    <dd className="num mt-1 text-[19px] text-ink">-45%</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="lg:col-span-7 min-w-0 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div
-                    role="tablist"
-                    aria-label="Live production deployments"
-                    className="flex flex-wrap gap-1.5"
-                  >
-                    {PRODUCTION_SHOWCASES.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={activeShowcase.id === item.id}
-                        onClick={() => setActiveShowcase(item)}
-                        className="tab-pill"
-                      >
-                        {item.title}
-                      </button>
-                    ))}
-                  </div>
-
+                <div className="flex flex-wrap items-center gap-6 border-t border-rule pt-4 text-[13.5px] text-muted">
                   <a
-                    href={activeShowcase.href}
+                    href="https://github.com/Yashveer-dev"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[34px] items-center gap-1.5 text-[13.5px] text-ink-2 no-underline hover:text-ink"
+                    className="inline-flex min-h-[32px] items-center gap-1 text-ink-2 no-underline hover:text-ink"
                   >
-                    <span>{activeShowcase.domain}</span>
-                    <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    <span>GitHub (@Yashveer-dev)</span>
+                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
                   </a>
-                </div>
-
-                <OpticalLoupeFigure
-                  src={activeShowcase.image}
-                  alt={activeShowcase.alt}
-                  caption={activeShowcase.architecture}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-         * SECTION 02: VENTURE INFRASTRUCTURE & LIVE MCP FAILOVER BENCH
-         * =================================================================== */}
-        <section id="ventures" className="section-band-surface">
-          <div className="container space-y-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="space-y-3">
-                <h2>ODIN Systems serves every request when upstream models stall.</h2>
-                <p className="text-[15.5px] text-ink-2 max-w-[60ch]">
-                  Founder and Lead Systems Engineer. Production WhatsApp retention and Model Context Protocol tool automation hardened against external LLM outages.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="https://odinsystems.in"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-quiet"
-                >
-                  <span>odinsystems.in</span>
-                  <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-                <a
-                  href="https://studio.odinsystems.in"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-quiet"
-                >
-                  <span>studio.odinsystems.in</span>
-                  <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <McpFailoverBench
-              outageSimulated={outageSimulated}
-              onToggleOutage={() => setOutageSimulated((v) => !v)}
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
-              <div className="space-y-2">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3>ODIN Systems</h3>
-                  <span className="num text-[12.5px] text-muted">Nov 2026 to Present</span>
-                </div>
-                <p className="text-[14.5px] text-ink-2">
-                  Next.js 15 and TypeScript B2B automation stack with 30-minute Gemini TTL caching, Zod schema guards, sliding-window IP rate limiting, and a custom Node.js MCP server.
-                </p>
-              </div>
-
-              <div className="space-y-2 border-t border-rule pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3>VISION Studios</h3>
-                  <span className="num text-[12.5px] text-accent">16 civic &amp; commercial builds</span>
-                </div>
-                <p className="text-[14.5px] text-ink-2">
-                  Bespoke WCAG 2.2 AA municipal and regulatory prototypes across the US, Canada, and UK alongside direct-booking calculators and 60fps walkthrough films.
-                </p>
-              </div>
-
-              <div className="space-y-2 border-t border-rule pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3>PreneurX</h3>
-                  <span className="num text-[12.5px] text-muted">Jun 2025 to Jul 2025</span>
-                </div>
-                <p className="text-[14.5px] text-ink-2">
-                  Co-Founder and Backend Engineer. Designed modular REST endpoints, client state synchronization in React, and automated cloud deployment pipelines.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-         * SECTION 03: BASEL III WHOLESALE RISK SIMULATOR (S&P / CRISIL '26)
-         * =================================================================== */}
-        <section id="risk" className="section-band">
-          <div className="container space-y-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="space-y-3">
-                <h2>Two hundred seventy-eight million dollars under Basel III shock.</h2>
-                <p className="text-[15.5px] text-ink-2 max-w-[60ch]">
-                  National Phase II Finalist among 2,000+ teams at S&amp;P Global and CRISIL Code to Connect 2026. Async FastAPI and ProsusAI/FinBERT scoring live GDELT 2.0, Finnhub, NewsAPI, and RSS wires into a Three.js RiskGlobe.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  aria-pressed={stressFactor === 0}
-                  onClick={() => setStressFactor(0)}
-                  className="tab-pill"
-                >
-                  Baseline (0.0x)
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={stressFactor === 0.55}
-                  onClick={() => setStressFactor(0.55)}
-                  className="tab-pill"
-                >
-                  Adverse (0.55x)
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={stressFactor === 1}
-                  onClick={() => setStressFactor(1)}
-                  className="tab-pill"
-                >
-                  Basel III severe (1.0x)
-                </button>
-                <a
-                  href="https://github.com/Yashveer-dev/Financial-Risk-Engine"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-quiet !min-h-[36px] !px-3.5 !text-[13px]"
-                >
-                  <span>Repository</span>
-                  <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-rule py-6">
-              <div>
-                <div className="text-[13px] text-muted">Wholesale EAD valuation</div>
-                <div className="mt-1 text-[34px] sm:text-[44px] leading-none text-ink">
-                  <NumberTicker
-                    value={currentPortfolioTotal}
-                    decimals={2}
-                    prefix="$"
-                    suffix="M USD"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="text-[13px] text-muted">Mark-to-market shock</div>
-                <div
-                  className={`mt-1 text-[34px] sm:text-[44px] leading-none ${
-                    stressFactor > 0 ? 'text-accent' : 'text-ink-2'
-                  }`}
-                >
-                  <NumberTicker value={currentMtmDelta} decimals={2} suffix="%" />
-                </div>
-              </div>
-
-              <div>
-                <div className="text-[13px] text-muted">Capital loss absorbed</div>
-                <div className="mt-1 text-[34px] sm:text-[44px] leading-none text-ink-2">
-                  <NumberTicker
-                    value={baselineTotal - currentPortfolioTotal}
-                    decimals={2}
-                    prefix="$"
-                    suffix="M"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[14px]">
-                <thead>
-                  <tr className="border-b border-rule text-muted">
-                    <th className="py-3 font-normal">Wholesale asset class</th>
-                    <th className="py-3 font-normal hidden sm:table-cell">Exposure retention</th>
-                    <th className="py-3 text-right font-normal whitespace-nowrap">Valuation ($M)</th>
-                    <th className="py-3 text-right font-normal whitespace-nowrap">PD shift</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-rule">
-                  {BASEL_PORTFOLIO_ROWS.map((row) => {
-                    const val =
-                      row.baselineM - (row.baselineM - row.stressedM) * stressFactor;
-                    const ratio = val / row.baselineM;
-                    const bps = Math.round(row.pdShiftBps * stressFactor);
-                    return (
-                      <tr key={row.assetClass}>
-                        <td className="py-3.5 text-ink">{row.assetClass}</td>
-                        <td className="py-3.5 hidden sm:table-cell w-[220px] pr-6">
-                          <div className="h-[3px] w-full bg-rule overflow-hidden">
-                            <div
-                              className="h-full bg-accent origin-left transition-transform duration-200"
-                              style={{ transform: `scaleX(${ratio.toFixed(3)})` }}
-                            />
-                          </div>
-                        </td>
-                        <td className="py-3.5 text-right num text-ink">{val.toFixed(2)}</td>
-                        <td className="py-3.5 text-right num text-muted">
-                          {bps > 0 ? `+${bps} bps` : '0 bps'}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-         * SECTION 04: SHIPPED PRODUCTION, EDGE ML & TRANSACTIONAL LEDGERS
-         * =================================================================== */}
-        <section id="systems" className="section-band-surface">
-          <div className="container space-y-12">
-            <div className="space-y-3">
-              <h2>Four production deployments and national hackathon winners.</h2>
-              <p className="text-[15.5px] text-ink-2 max-w-[60ch]">
-                Every system below runs in production or won national competitive evaluation, from WebGL chemical telemetry globes to sub-2-second offline ONNX inference and ACID inventory ledgers.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="min-w-0 space-y-4">
-                <OpticalLoupeFigure
-                  src="/captures/aeropulse.webp"
-                  alt="Live capture of AeroPulse Observatory 3D WebGL environmental telemetry interface"
-                  caption="Three.js WebGL + Open-Meteo chemical feeds + Gemini 2.5 synthesis"
-                />
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <div className="space-y-1">
-                    <h3>AeroPulse Observatory</h3>
-                    <p className="text-[14.5px] text-ink-2 max-w-[46ch]">
-                      Streams live PM2.5, NO2, O3, SO2, and CO telemetry into a 1,500-node geodesic globe and horological tourbillon dial with 2D HEPA particle simulation.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-4 text-[13.5px]">
-                    <a
-                      href="https://aero-pulse-one.vercel.app"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1 text-ink no-underline hover:text-accent"
-                    >
-                      <span>Live app</span>
-                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                    </a>
-                    <a
-                      href="https://github.com/Yashveer-dev/AeroPulse"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1 text-muted no-underline hover:text-ink"
-                    >
-                      <span>Source</span>
-                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="min-w-0 space-y-4">
-                <OpticalLoupeFigure
-                  src="/captures/odin.webp"
-                  alt="Live capture of ODIN Systems B2B WhatsApp retention automation platform"
-                  caption="Next.js 15 + Gemini 30m TTL cache + Node.js MCP + deterministic fallback"
-                />
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <div className="space-y-1">
-                    <h3>ODIN Systems Storefront &amp; Loss Engine</h3>
-                    <p className="text-[14.5px] text-ink-2 max-w-[46ch]">
-                      Interactive WhatsApp retention simulator and zero-prefill revenue leakage calculator serving clinics, gyms, and salons with 24x7 automated check-ins.
-                    </p>
-                  </div>
                   <a
-                    href="https://odinsystems.in"
+                    href="https://www.linkedin.com/in/yashveer-dev/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink no-underline hover:text-accent"
+                    className="inline-flex min-h-[32px] items-center gap-1 text-ink-2 no-underline hover:text-ink"
                   >
-                    <span>Visit live</span>
-                    <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="divide-y divide-rule border-y border-rule">
-              <div className="grid grid-cols-1 md:grid-cols-12 items-baseline gap-4 py-7">
-                <div className="md:col-span-3 num text-[28px] text-ink">
-                  &lt;2.0 <span className="text-[14px] text-muted">sec offline</span>
-                </div>
-                <div className="md:col-span-7 space-y-1.5">
-                  <h3>KrishimitraAI (Smart India Hackathon SIH25076)</h3>
-                  <p className="text-[14.5px] text-ink-2">
-                    Offline-first bilingual (English and Odia) advisory platform covering 30 Odisha districts (4.2M farming households) using local ONNX Runtime EfficientNet-B0 vision across 38 crop pathologies and a 65/35 XGBoost-Random Forest yield ensemble.
-                  </p>
-                </div>
-                <div className="md:col-span-2 md:text-right">
                   <a
-                    href="https://github.com/Yashveer-dev/Krishimitra"
+                    href="https://studio.odinsystems.in"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink-2 no-underline hover:text-ink"
+                    className="inline-flex min-h-[32px] items-center gap-1 text-ink-2 no-underline hover:text-ink"
                   >
-                    <span>Repository</span>
-                    <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    <span>VISION Studios</span>
+                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-12 items-baseline gap-4 py-7">
-                <div className="md:col-span-3 num text-[28px] text-accent">
-                  1st <span className="text-[14px] text-muted">place V-TAPP</span>
-                </div>
-                <div className="md:col-span-7 space-y-1.5">
-                  <h3>Smart India AgriMonitor (V-TAPP 2026 Winner, VIT)</h3>
-                  <p className="text-[14.5px] text-ink-2">
-                    Real-time multi-sensor telemetry engine in MATLAB synchronizing 5 environmental data channels into a deterministic 4-tier agronomic hazard and anomaly triage pipeline.
-                  </p>
-                </div>
-                <div className="md:col-span-2 md:text-right">
-                  <a
-                    href="https://github.com/Yashveer-dev/agrimonitor"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink-2 no-underline hover:text-ink"
-                  >
-                    <span>Repository</span>
-                    <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-12 items-baseline gap-4 py-7">
-                <div className="md:col-span-3 num text-[28px] text-ink">
-                  {redisCached ? '46 ms' : '84 ms'}{' '}
-                  <span className="text-[14px] text-muted whitespace-nowrap">p95 read</span>
-                </div>
-                <div className="md:col-span-6 space-y-3">
-                  <div className="space-y-1.5">
-                    <h3>Spring Boot Transactional E-Commerce Ledger</h3>
-                    <p className="text-[14.5px] text-ink-2">
-                      Java Spring Boot microservice architecture with ACID PostgreSQL row-locked stock reservation, Redis read-aside caching (-45% catalog p95 latency), stateless JWT RBAC, and Docker Compose orchestration.
-                    </p>
-                  </div>
-                  <div className="h-[3px] w-full max-w-[340px] bg-rule overflow-hidden">
-                    <div
-                      className="h-full bg-accent origin-left transition-transform duration-200"
-                      style={{ transform: redisCached ? 'scaleX(0.55)' : 'scaleX(1)' }}
-                    />
-                  </div>
-                </div>
-                <div className="md:col-span-3 flex flex-wrap md:justify-end gap-2">
-                  <button
-                    type="button"
-                    aria-pressed={!redisCached}
-                    onClick={() => setRedisCached(false)}
-                    className="tab-pill"
-                  >
-                    SQL scan (84 ms)
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={redisCached}
-                    onClick={() => setRedisCached(true)}
-                    className="tab-pill"
-                  >
-                    Redis cache (46 ms)
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-         * SECTION 05: HETEROGENEOUS GPU COMPUTE WORKBENCH
-         * =================================================================== */}
-        <section id="compute" className="section-band">
-          <div className="container space-y-8">
-            <div className="space-y-3">
-              <h2>Cross-vendor GPU kernels verified against FP64 reference.</h2>
-              <p className="text-[15.5px] text-ink-2 max-w-[60ch]">
-                Active heterogeneous systems study across NVIDIA CUDA, AMD ROCm HIP (Certified ROCm Associate &amp; Level 6 Top 0.4% globally), WebGPU WGSL shaders, and RAII C++20 host orchestration.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-              <div className="lg:col-span-7 min-w-0 space-y-5">
-                <div
-                  role="tablist"
-                  aria-label="GPU compute backend targets"
-                  className="flex flex-wrap gap-2"
-                >
-                  {KERNEL_SPECS.map((spec) => (
-                    <button
-                      key={spec.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selectedKernel.id === spec.id}
-                      onClick={() => setSelectedKernel(spec)}
-                      className="tab-pill"
-                    >
-                      {spec.label}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="space-y-1.5">
-                  <h3>{selectedKernel.target}</h3>
-                  <p className="text-[14.5px] text-ink-2">{selectedKernel.focus}</p>
-                </div>
-
-                <pre className="code-specimen">
-                  <code>{selectedKernel.code}</code>
-                </pre>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 text-[13.5px] text-muted">
-                  <span>Verification invariant</span>
-                  <span className="num text-ink">{selectedKernel.invariant}</span>
-                </div>
-              </div>
-
+              {/* Right Studio Portrait Plate */}
               <div className="lg:col-span-5 min-w-0">
-                <HairlineSculpture
-                  captionPrefix="Compute blade"
-                  renderFigure={(onRead) => (
-                    <Cabinet
-                      intensity={0.68}
-                      label="Isometric rack of twelve GPU compute server blades responding to pointer elevation"
-                      onRead={onRead}
+                <figure className="m-0 mx-auto max-w-[400px] lg:max-w-none space-y-2.5">
+                  <div className="portrait-plate aspect-[4/4.4]">
+                    <img
+                      ref={portraitImgRef}
+                      src={portraitSrc}
+                      alt="Studio portrait of Yashveer Shukla, Founder at ODIN Systems and VISION Studios"
+                      width={722}
+                      height={722}
+                      className="portrait-img"
                     />
-                  )}
-                />
+                  </div>
+                  <figcaption className="flex items-baseline justify-between gap-3 text-[13px] text-muted">
+                    <span className="text-ink-2">Yashveer Shukla</span>
+                    <span className="num">Amaravati &amp; Deoria, India</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-         * SECTION 06: 5-TRACK ENGINEERING RESUME MATRIX & VERIFIED RECORD
+         * CHAPTER II — PINNED SCROLL-SCRUBBED THESIS SPREAD
          * =================================================================== */}
-        <section id="resumes" className="section-band-surface">
-          <div className="container space-y-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="space-y-3">
-                <h2>Five one-page resumes tailored by engineering discipline.</h2>
-                <p className="text-[15.5px] text-ink-2 max-w-[58ch]">
-                  Select the exact ATS-verified one-page PDF matching your team, from production LLM and MCP infrastructure to Java Spring Boot backends, quantitative risk, or GPU systems.
-                </p>
+        <ScrollThesis />
+
+        {/* ===================================================================
+         * CHAPTER III — SPLIT-STICKY Z-DEPTH BOOK PLATES & CASE DRAWER
+         * =================================================================== */}
+        <SelectedWorksChapter />
+
+        {/* ===================================================================
+         * CHAPTER IV — INTERACTIVE PROOF APPENDIX (UNIFIED LAB SPREAD)
+         * =================================================================== */}
+        <InteractiveAppendix />
+
+        {/* ===================================================================
+         * CHAPTER V — ASYMMETRIC DOUBLE-SPREAD: RECORD & FIVE RESUMES
+         * =================================================================== */}
+        <section id="record" className="section-band">
+          <div className="container space-y-10">
+            <div className="flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-6">
+              <div className="space-y-2">
+                <div className="text-[13.5px] text-muted">
+                  Chapter V, Career record and discipline resumes
+                </div>
+                <h2>Verified competitive record and five tailored resumes.</h2>
               </div>
 
               <a
                 href="/Yashveer_Shukla_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary self-start md:self-auto"
+                className="btn-primary"
               >
                 <FileText size={15} strokeWidth={1.6} aria-hidden="true" />
-                <span>Open primary resume PDF</span>
+                <span>Download primary CV</span>
               </a>
             </div>
 
-            <div className="divide-y divide-rule border-y border-rule">
-              {RESUME_TRACKS.map((track) => (
-                <a
-                  key={track.code}
-                  href={track.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group grid grid-cols-1 md:grid-cols-12 items-baseline gap-3 py-5 no-underline transition-colors duration-150 hover:bg-paper-3 px-3 -mx-3 rounded-card"
-                >
-                  <div className="md:col-span-1 num text-[14px] text-accent">
-                    {track.code}
-                  </div>
-                  <div className="md:col-span-4 text-[16px] font-medium text-ink">
-                    {track.title}
-                  </div>
-                  <div className="md:col-span-5 text-[14px] text-ink-2">
-                    {track.focus}
-                  </div>
-                  <div className="md:col-span-2 md:text-right inline-flex items-center md:justify-end gap-1.5 text-[13.5px] text-ink-2 group-hover:text-ink">
-                    <span>Open PDF</span>
-                    <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            <div className="space-y-6 pt-4">
-              <h3>Verified honors, leadership, and credentials</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-                {VERIFIED_CREDENTIALS.map((cred) => (
-                  <div
-                    key={cred.title}
-                    className="space-y-1 border-t border-rule pt-4"
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-[15px] font-medium text-ink">
-                        {cred.title}
-                      </span>
-                      <span className="num text-[12.5px] text-muted shrink-0">
-                        {cred.year}
-                      </span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              {/* Left Folio: Chronological Career & Honors Spine */}
+              <div className="lg:col-span-5 space-y-6">
+                <h3>Honors, ventures, and education</h3>
+                <div className="divide-y divide-rule border-y border-rule">
+                  {VERIFIED_CREDENTIALS.map((cred) => (
+                    <div key={cred.title} className="py-4 space-y-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[14.5px] font-medium text-ink">
+                          {cred.title}
+                        </span>
+                        <span className="num text-[12px] text-accent shrink-0">
+                          {cred.year}
+                        </span>
+                      </div>
+                      <p className="text-[13.5px] text-ink-2">{cred.detail}</p>
                     </div>
-                    <p className="text-[13.5px] text-ink-2">{cred.detail}</p>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Folio: Five Discipline-Specific 1-Page ATS PDFs */}
+              <div className="lg:col-span-7 space-y-6">
+                <h3>One-page resumes by engineering track</h3>
+                <div className="divide-y divide-rule border-y border-rule">
+                  {RESUME_TRACKS.map((track) => (
+                    <a
+                      key={track.code}
+                      href={track.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-5 px-3 -mx-3 rounded-card no-underline transition-colors duration-150 hover:bg-paper-2"
+                    >
+                      <div className="space-y-1 max-w-[46ch]">
+                        <div className="flex items-baseline gap-3">
+                          <span className="num text-[13px] text-accent">
+                            {track.code}
+                          </span>
+                          <span className="text-[16px] font-medium text-ink">
+                            {track.title}
+                          </span>
+                        </div>
+                        <p className="text-[13.5px] text-ink-2 sm:pl-7">
+                          {track.focus}
+                        </p>
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 text-[13px] text-ink-2 group-hover:text-ink shrink-0 sm:pl-0 pl-7">
+                        <span>Open PDF</span>
+                        <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -798,15 +478,19 @@ export function App() {
       </main>
 
       {/* =====================================================================
-       * SECTION 07: HALF-SUBMERGED FROSTED GIANT WORDMARK FOOTER
+       * CHAPTER VI — SHRINKING COLOPHON & HALF-SUBMERGED FROSTED WORDMARK
        * ===================================================================== */}
-      <footer id="contact" className="submerged-footer-wrap">
-        <div className="container pb-12">
+      <footer id="colophon" className="submerged-footer-wrap">
+        <div ref={colophonCardRef} className="container pb-12 will-change-transform">
+          <div className="mb-6 text-[13.5px] text-muted">
+            Chapter VI, Colophon and direct dispatch
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 items-end justify-between gap-8">
             <div className="lg:col-span-7 space-y-4">
               <h2>Direct engineering inbox and studio commissions.</h2>
               <p className="text-[15.5px] text-ink-2 max-w-[54ch]">
-                Open to Summer 2027 SWE, Backend, Applied AI, and FinTech internships, as well as 48-hour bespoke web builds through VISION Studios.
+                Open to Summer 2027 SWE, Backend, Applied AI, and FinTech internships, alongside 48-hour bespoke digital builds through VISION Studios.
               </p>
 
               <div className="pt-2">
@@ -904,6 +588,7 @@ export function App() {
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         onCopyEmail={handleCopyEmail}
+        onJumpSection={jumpToSection}
       />
     </div>
   );

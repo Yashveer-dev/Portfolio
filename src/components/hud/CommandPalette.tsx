@@ -6,31 +6,30 @@ interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   onCopyEmail: () => void;
+  onJumpSection: (id: string) => void;
 }
 
-const SECTION_JUMPS = [
-  { label: 'Jump to Hero & Live Deployments', note: '#top', href: '#top', keywords: 'hero top deployments vision odin' },
-  { label: 'Jump to Venture Infrastructure & MCP Bench', note: '#ventures', href: '#ventures', keywords: 'odin vision preneurx mcp failover' },
-  { label: 'Jump to Basel III Wholesale Risk Simulator', note: '#risk', href: '#risk', keywords: 'basel risk crisil s&p finbert' },
-  { label: 'Jump to Shipped Systems & Hackathon Winners', note: '#systems', href: '#systems', keywords: 'krishimitra agrimonitor spring boot redis' },
-  { label: 'Jump to Heterogeneous GPU Kernel Workbench', note: '#compute', href: '#compute', keywords: 'cuda rocm hip webgpu c++20' },
-  { label: 'Jump to 5-Track Engineering Resumes & Honors', note: '#resumes', href: '#resumes', keywords: 'resumes cv pdf download honors credentials' },
+const CHAPTER_JUMPS = [
+  { label: 'Chapter I: Cover & Portrait', note: 'Folio I', id: 'cover', keywords: 'cover hero portrait yashveer' },
+  { label: 'Chapter II: Engineering Thesis', note: 'Folio II', id: 'thesis', keywords: 'thesis manifesto invariants metrics' },
+  { label: 'Chapter III: Selected Works & Case Studies', note: 'Folio III', id: 'works', keywords: 'works case studies odin vision basel aeropulse krishimitra' },
+  { label: 'Chapter IV: Interactive Proof Appendix', note: 'Folio IV', id: 'lab', keywords: 'lab proof mcp failover basel stress gpu cuda rocm' },
+  { label: 'Chapter V: Career Record & Five Resumes', note: 'Folio V', id: 'record', keywords: 'record resumes cv pdf honors vit amd' },
+  { label: 'Chapter VI: Colophon & Direct Inbox', note: 'Folio VI', id: 'colophon', keywords: 'colophon contact email studio llms' },
 ];
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   open,
   onClose,
   onCopyEmail,
+  onJumpSection,
 }) => {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (open) onClose();
-      } else if (e.key === 'Escape' && open) {
+      if (e.key === 'Escape' && open) {
         onClose();
       }
     };
@@ -45,14 +44,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     }
   }, [open]);
 
-  const results = useMemo(() => {
+  const filteredChapters = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const all = [
-      ...SECTION_JUMPS.map((s) => ({ ...s, external: false })),
-      ...VERIFIED_ENDPOINTS.map((e) => ({ ...e, external: true })),
-    ];
-    if (!q) return all;
-    return all.filter((item) =>
+    if (!q) return CHAPTER_JUMPS;
+    return CHAPTER_JUMPS.filter((item) =>
+      `${item.label} ${item.note} ${item.keywords}`.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  const filteredExternal = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return VERIFIED_ENDPOINTS;
+    return VERIFIED_ENDPOINTS.filter((item) =>
       `${item.label} ${item.note} ${item.keywords}`.toLowerCase().includes(q)
     );
   }, [query]);
@@ -64,7 +67,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       className="cmd-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Quick navigation and engineering index"
+      aria-label="Monograph index and quick navigation"
       onClick={onClose}
     >
       <div className="cmd-panel" onClick={(e) => e.stopPropagation()}>
@@ -75,14 +78,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter ventures, repositories, or 1-page resume PDFs..."
-            aria-label="Filter ventures, repositories, or resume PDFs"
+            placeholder="Turn to chapter, live deployment, repository, or 1-page resume..."
+            aria-label="Filter chapters, deployments, repositories, or resume PDFs"
             className="w-full bg-transparent text-[15px] text-ink placeholder:text-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close command index"
+            aria-label="Close monograph index"
             className="inline-flex h-8 w-8 items-center justify-center rounded-pill text-muted hover:text-ink"
           >
             <X size={16} strokeWidth={1.6} aria-hidden="true" />
@@ -102,26 +105,41 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <span className="num text-[12.5px] text-muted">{CONTACT_EMAIL}</span>
           </button>
 
-          {results.map((item) => (
+          {filteredChapters.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              onClick={() => {
+                onClose();
+                onJumpSection(ch.id);
+              }}
+              className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-[14px] hover:bg-paper-2"
+            >
+              <span className="text-ink">{ch.label}</span>
+              <span className="num text-[12.5px] text-accent">{ch.note}</span>
+            </button>
+          ))}
+
+          {filteredExternal.map((item) => (
             <a
               key={`${item.label}-${item.href}`}
               href={item.href}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noreferrer' : undefined}
+              target="_blank"
+              rel="noreferrer"
               onClick={onClose}
               className="flex items-center justify-between gap-4 px-4 py-3 text-[14px] no-underline hover:bg-paper-2"
             >
               <span className="text-ink">{item.label}</span>
               <span className="inline-flex items-center gap-1.5 text-[12.5px] text-muted shrink-0">
                 <span>{item.note}</span>
-                {item.external && <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />}
+                <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
               </span>
             </a>
           ))}
 
-          {results.length === 0 && (
+          {filteredChapters.length === 0 && filteredExternal.length === 0 && (
             <p className="px-4 py-6 text-[14px] text-muted">
-              No matching systems or resume tracks for that query.
+              No matching chapters or systems for that query.
             </p>
           )}
         </div>

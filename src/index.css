@@ -1,9 +1,9 @@
-/* Hallmark · shape: Editorial Systems Monograph · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "An interactive engineering monograph where every claim is backed by a live capture, stress simulator, or downloadable discipline-specific resume." · vibe: "obsidian horology, sharp serif, verified systems"
- * paper: oklch(11.8% 0.008 65) · accent: oklch(78.5% 0.132 70) · display: Erode · body: Switzer · hero: 12-column editorial stage pairing silk-decoded headline with optical-loupe live production captures · nav: sticky edge-aligned mast with mode toggle and command index · footer: half-submerged frosted giant wordmark horizon · imagery: the product · signature: optical watchmaker loupe over live production captures plus interactive MCP failover and Basel III stress workbenches
+/* Hallmark · shape: Six-Chapter Book Monograph · genre: editorial · theme: custom · redesign: full · job: hire · idea: "A weighted six-chapter hardcover engineering monograph opening with a stepped folio curtain onto Yashveer's studio portrait, word-scrubbed thesis, Z-stacking case-study plates, and interactive proof appendix." · vibe: "hardcover monograph, weighted pages, studio portrait"
+ * paper: oklch(11.8% 0.008 65) · accent: oklch(78.5% 0.132 70) · display: Erode · body: Switzer · hero: book-cover spread pairing monumental Erode serif lockup with studio portrait plate and chapter colophon · nav: sticky folio mast plus right-edge Roman chapter spine · footer: shrinking pre-footer over half-submerged frosted giant wordmark · imagery: photographs and the product · signature: stepped 00-100 folio curtain lifting onto portrait cover, pinned word-scrubbed thesis, and split-sticky Z-depth stacking case-study plates
  * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut the scroll-hijacked Z-depth camera tunnel so recruiters scan every live system natively at 120fps without trapped scrollbars */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: V, replaced uniform stacked SaaS sections with six distinct book spreads so no two chapters share a layout */
 /* Hallmark · waive 80 · one @lucasmarkes/hairline isometric compute rack diagram and one request-routing diagram both carrying explicit aria-label · interactive systems architecture diagrams show real MCP failover and GPU blade topology */
-/* Hallmark · dismissed 29 · one frosted glass horizon deck refracting the lower half of the monumental YASHVEER serif wordmark in the footer */
+/* Hallmark · dismissed 29 · one frosted glass horizon deck refracting the lower half of the monumental YASHVEER serif wordmark in the colophon */
 @import url("./styles/tokens.css");
 @import url("./styles/base.css");
 
@@ -17,15 +17,15 @@ h1, h2, h3 {
   font-weight: var(--display-weight, 500);
   font-synthesis: none;
   letter-spacing: var(--tracking-display);
-  line-height: 1.04;
+  line-height: 1.02;
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
 
 h1 {
-  max-width: 15ch;
-  font-size: var(--text-display);
+  max-width: 14ch;
+  font-size: clamp(2.85rem, 5.4vw + 0.7rem, 5.4rem);
 }
 
 h2 {
@@ -48,7 +48,30 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* Sticky edge-aligned mast */
+/* =========================================================================
+ * 0. AUTHORED STEPPED FOLIO PRELOADER CURTAIN
+ * ========================================================================= */
+.preloader-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  will-change: transform;
+  transition: transform 820ms var(--ease-out);
+}
+
+.preloader-figure {
+  font-size: clamp(4.8rem, 15vw, 11.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+}
+
+/* =========================================================================
+ * 1. STICKY FOLIO MAST & RIGHT-EDGE ROMAN CHAPTER SPINE
+ * ========================================================================= */
 .site-mast {
   position: sticky;
   top: 0;
@@ -58,21 +81,214 @@ h3 {
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Hero fills first screen cleanly without overflow at 1280x800 or 1440x900 */
-.hero-stage {
+.book-spine-rail {
+  position: fixed;
+  right: var(--space-lg);
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  z-index: var(--z-sticky);
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.spine-node {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.spine-node:hover,
+.spine-node.is-active {
+  color: var(--color-ink);
+}
+
+.spine-node.is-active {
+  color: var(--color-accent);
+}
+
+.spine-label {
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3xs) var(--space-xs);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  pointer-events: none;
+}
+
+html.js .spine-label {
+  opacity: 0;
+  transform: translate3d(6px, 0, 0);
+}
+
+html.js .spine-node:hover .spine-label,
+html.js .spine-node:focus-visible .spine-label {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* =========================================================================
+ * 2. CHAPTER I — BOOK COVER PLATE & STUDIO PORTRAIT
+ * ========================================================================= */
+.cover-stage {
   min-height: calc(100svh - var(--banner-height));
   display: flex;
   align-items: center;
   padding-block: var(--space-xl);
 }
 
-.section-band {
-  padding-block: var(--section-gap);
+.portrait-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper-2);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  will-change: transform;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.portrait-plate:hover .portrait-img {
+  transform: scale(1.025);
+}
+
+/* =========================================================================
+ * 3. CHAPTER II — PINNED SCROLL-SCRUBBED THESIS SPREAD
+ * ========================================================================= */
+.thesis-track {
+  position: relative;
+  min-height: 185svh;
+  background: var(--color-paper-2);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.section-band-compact {
-  padding-block: var(--section-gap-s);
+.thesis-sticky {
+  position: sticky;
+  top: var(--banner-height);
+  min-height: calc(100svh - var(--banner-height));
+  display: flex;
+  align-items: stretch;
+}
+
+.thesis-statement {
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.1vw + 0.5rem, 3.35rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 60rem) {
+  .thesis-track {
+    min-height: auto;
+  }
+  .thesis-sticky {
+    position: relative;
+    top: auto;
+    min-height: auto;
+  }
+}
+
+/* =========================================================================
+ * 4. CHAPTER III — SPLIT-STICKY Z-DEPTH BOOK PLATES & CASE DRAWER
+ * ========================================================================= */
+.chapter-works {
+  padding-block: var(--section-gap);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.plate-stack-slot {
+  position: relative;
+}
+
+@media (min-width: 64rem) {
+  .plate-stack-slot {
+    position: sticky;
+    padding-bottom: var(--space-xl);
+  }
+}
+
+.plate-folio-card {
+  width: 100%;
+  transform-origin: top center;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  padding: var(--space-lg);
+  will-change: transform;
+}
+
+@keyframes folioReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.archive-grid-enter,
+.lab-panel-enter {
+  animation: folioReveal var(--dur-long) var(--ease-out) both;
+}
+
+.case-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-overlay);
+  display: flex;
+  justify-content: flex-end;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.case-drawer-sheet {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--color-paper);
+  border-left: var(--rule-hair) solid var(--color-rule-2);
+  padding: var(--space-xl);
+  animation: drawerSlideIn 360ms var(--ease-out) both;
+}
+
+@media (max-width: 40rem) {
+  .case-drawer-sheet {
+    padding: var(--space-lg);
+  }
+}
+
+/* =========================================================================
+ * 5. BANDS, CONTROLS, CODE, LOUPE & SUBMERGED COLOPHON
+ * ========================================================================= */
+.section-band {
+  padding-block: var(--section-gap);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
@@ -82,7 +298,6 @@ h3 {
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Tactile controls — explicit properties only, never transition: all */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -142,7 +357,7 @@ h3 {
 
 .btn-quiet:hover {
   border-color: var(--color-ink-2);
-  background: var(--color-paper-2);
+  background: var(--color-paper-3);
 }
 
 .btn-quiet:active {
@@ -188,7 +403,6 @@ h3 {
   background: var(--color-paper-3);
 }
 
-/* Code specimen */
 .code-specimen {
   margin: 0;
   padding: var(--space-md);
@@ -203,13 +417,12 @@ h3 {
   max-width: 100%;
 }
 
-/* Optical Watchmaker Loupe Figure */
 .loupe-frame {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-card);
   border: var(--rule-hair) solid var(--color-rule);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
   user-select: none;
 }
 
@@ -224,9 +437,8 @@ h3 {
   will-change: transform, opacity;
 }
 
-/* Hairline sculpture GPU optimization */
 .hairline-monograph {
-  --hairline-plate: var(--color-paper);
+  --hairline-plate: var(--color-paper-2);
   --hairline-hi: var(--color-ink);
   --hairline-edge: var(--color-ink-2);
   --hairline-mid: var(--color-muted);
@@ -251,13 +463,12 @@ h3 {
   vector-effect: none;
 }
 
-/* Half-Submerged Frosted Giant Wordmark Footer (@kopp / visuvate architecture) */
 .submerged-footer-wrap {
   position: relative;
   overflow: clip;
   padding-top: var(--section-gap-s);
   border-top: var(--rule-hair) solid var(--color-rule);
-  background: var(--color-paper);
+  background: var(--color-paper-2);
 }
 
 .submerged-wordmark-layer {
@@ -286,7 +497,6 @@ h3 {
   padding-block: var(--space-xl);
 }
 
-/* Command palette dialog */
 .cmd-backdrop {
   position: fixed;
   inset: 0;
