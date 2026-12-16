@@ -478,107 +478,121 @@ export function App() {
       </main>
 
       {/* =====================================================================
-       * CHAPTER VI — SHRINKING COLOPHON & HALF-SUBMERGED FROSTED WORDMARK
+       * CHAPTER VI — ARCHITECTURAL SWISS COLOPHON & FULL SIGNATURE LOCKUP
        * ===================================================================== */}
-      <footer id="colophon" className="submerged-footer-wrap">
-        <div ref={colophonCardRef} className="container pb-12 will-change-transform">
-          <div className="mb-6 text-[13.5px] text-muted">
-            Chapter VI, Colophon and direct dispatch
+      <footer id="colophon" className="colophon-footer">
+        <div ref={colophonCardRef} className="container will-change-transform">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 text-[13.5px] text-muted">
+            <span>Chapter VI, Colophon and direct dispatch</span>
+            <LiveClocks />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-end justify-between gap-8">
-            <div className="lg:col-span-7 space-y-4">
-              <h2>Direct engineering inbox and studio commissions.</h2>
-              <p className="text-[15.5px] text-ink-2 max-w-[54ch]">
-                Open to Summer 2027 SWE, Backend, Applied AI, and FinTech internships, alongside 48-hour bespoke digital builds through VISION Studios.
-              </p>
+          <div className="space-y-4 pb-10">
+            <h2>Direct engineering inbox and studio commissions.</h2>
+            <p className="text-[15.5px] text-ink-2 max-w-[56ch]">
+              Open to Summer 2027 SWE, Backend, Applied AI, and FinTech internships, alongside 48-hour bespoke digital builds through VISION Studios.
+            </p>
 
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="group inline-flex min-h-[44px] max-w-full items-center gap-3 text-left text-[20px] sm:text-[28px] font-normal tracking-tight text-ink hover:text-accent"
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="group inline-flex min-h-[44px] max-w-full items-center gap-3 text-left text-[20px] sm:text-[28px] font-normal tracking-tight text-ink hover:text-accent"
+              >
+                <span className="truncate">
+                  {copiedEmail ? 'Copied to clipboard' : CONTACT_EMAIL}
+                </span>
+                {copiedEmail ? (
+                  <Check size={20} strokeWidth={1.7} className="shrink-0 text-accent" aria-hidden="true" />
+                ) : (
+                  <Copy size={18} strokeWidth={1.5} className="shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Swiss 3-Column Hairline Colophon Ledger */}
+          <div className="colophon-grid grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule">
+            <div className="py-6 md:pr-8 space-y-2 text-[14px]">
+              <div className="text-[12.5px] text-muted">Ventures</div>
+              <div className="flex flex-col gap-1.5 pt-1">
+                <a
+                  href="https://odinsystems.in"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
                 >
-                  <span className="truncate">
-                    {copiedEmail ? 'Copied to clipboard' : CONTACT_EMAIL}
-                  </span>
-                  {copiedEmail ? (
-                    <Check size={20} strokeWidth={1.7} className="shrink-0 text-accent" aria-hidden="true" />
-                  ) : (
-                    <Copy size={18} strokeWidth={1.5} className="shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
-                  )}
-                </button>
+                  <span>ODIN Systems</span>
+                  <span className="num text-[12.5px] text-muted">odinsystems.in</span>
+                </a>
+                <a
+                  href="https://studio.odinsystems.in"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
+                >
+                  <span>VISION Studios</span>
+                  <span className="num text-[12.5px] text-muted">studio.odinsystems.in</span>
+                </a>
+                <a
+                  href={`mailto:${STUDIO_EMAIL}`}
+                  className="inline-flex items-center justify-between text-ink-2 no-underline hover:text-ink"
+                >
+                  <span>Studio commissions</span>
+                  <span className="num text-[12.5px] text-muted">{STUDIO_EMAIL}</span>
+                </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col lg:items-end gap-3 text-[14px] text-ink-2">
-              <div className="flex flex-wrap items-center gap-5">
+            <div className="py-6 md:px-8 space-y-2 text-[14px]">
+              <div className="text-[12.5px] text-muted">Profiles &amp; machine index</div>
+              <div className="flex flex-col gap-1.5 pt-1">
                 <a
-                  href={`mailto:${STUDIO_EMAIL}`}
-                  className="inline-flex min-h-[36px] items-center gap-1 no-underline hover:text-ink"
+                  href="https://github.com/Yashveer-dev"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
                 >
-                  <span>Studio desk ({STUDIO_EMAIL})</span>
-                  <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                  <span>GitHub</span>
+                  <span className="num text-[12.5px] text-muted">@Yashveer-dev</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/yashveer-dev/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-between text-ink no-underline hover:text-accent"
+                >
+                  <span>LinkedIn</span>
+                  <span className="num text-[12.5px] text-muted">in/yashveer-dev</span>
                 </a>
                 <a
                   href="/llms.txt"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[36px] items-center gap-1 no-underline hover:text-ink"
+                  className="inline-flex items-center justify-between text-ink-2 no-underline hover:text-ink"
                 >
-                  <span>Agent spec (/llms.txt)</span>
-                  <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Plain-text agent spec</span>
+                  <span className="num text-[12.5px] text-muted">/llms.txt</span>
                 </a>
               </div>
-              <LiveClocks />
+            </div>
+
+            <div className="py-6 md:pl-8 space-y-2 text-[14px]">
+              <div className="text-[12.5px] text-muted">Academic &amp; direct line</div>
+              <div className="space-y-1.5 pt-1 text-ink-2">
+                <div className="text-ink">Vellore Institute of Technology</div>
+                <div>Computer Science (2024 to 2028)</div>
+                <div className="num text-[13px] text-muted">{CONTACT_PHONE}</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div aria-hidden="true" className="submerged-wordmark-layer">
-          YASHVEER
-        </div>
-
-        <div className="submerged-glass-deck">
-          <div className="container flex flex-wrap items-center justify-between gap-4 text-[13.5px] text-ink-2">
-            <div className="flex flex-wrap items-center gap-4">
-              <span>Vellore Institute of Technology (CS, 2024 to 2028)</span>
-              <span className="num text-muted">{CONTACT_PHONE}</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6">
-              <a
-                href="https://odinsystems.in"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[36px] items-center no-underline hover:text-ink"
-              >
-                odinsystems.in
-              </a>
-              <a
-                href="https://studio.odinsystems.in"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[36px] items-center no-underline hover:text-ink"
-              >
-                studio.odinsystems.in
-              </a>
-              <a
-                href="https://github.com/Yashveer-dev"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[36px] items-center no-underline hover:text-ink"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/yashveer-dev/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[36px] items-center no-underline hover:text-ink"
-              >
-                LinkedIn
-              </a>
+          {/* Un-chopped, crisp editorial colophon wordmark */}
+          <div className="colophon-wordmark-band">
+            <div className="colophon-signature">Yashveer Shukla</div>
+            <div className="hidden sm:flex flex-col items-end text-[12.5px] text-muted shrink-0">
+              <span className="num text-ink-2">Edition 2026</span>
+              <span>Amaravati &amp; Deoria, India</span>
             </div>
           </div>
         </div>

@@ -3,7 +3,6 @@
  * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: V, replaced uniform stacked SaaS sections with six distinct book spreads so no two chapters share a layout */
 /* Hallmark · waive 80 · one @lucasmarkes/hairline isometric compute rack diagram and one request-routing diagram both carrying explicit aria-label · interactive systems architecture diagrams show real MCP failover and GPU blade topology */
-/* Hallmark · dismissed 29 · one frosted glass horizon deck refracting the lower half of the monumental YASHVEER serif wordmark in the colophon */
 @import url("./styles/tokens.css");
 @import url("./styles/base.css");
 
@@ -463,38 +462,38 @@ html.js .spine-node:focus-visible .spine-label {
   vector-effect: none;
 }
 
-.submerged-footer-wrap {
+.colophon-footer {
   position: relative;
   overflow: clip;
   padding-top: var(--section-gap-s);
+  padding-bottom: var(--space-xl);
   border-top: var(--rule-hair) solid var(--color-rule);
   background: var(--color-paper-2);
 }
 
-.submerged-wordmark-layer {
+.colophon-grid {
   position: relative;
-  z-index: var(--z-base);
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(3.6rem, 15.8vw, 13.8rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
-  color: var(--color-ink);
-  margin-bottom: -0.36em;
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
 }
 
-.submerged-glass-deck {
-  position: relative;
-  z-index: var(--z-raised);
-  background: var(--color-glass);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
-  padding-block: var(--space-xl);
+.colophon-wordmark-band {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-md);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.colophon-signature {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 8.6vw, 7.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+  user-select: none;
 }
 
 .cmd-backdrop {
