@@ -11,22 +11,23 @@ import {
   Sun,
 } from 'lucide-react';
 import {
+  BOOK_CHAPTERS,
   CONTACT_EMAIL,
-  CONTACT_PHONE,
   RESUME_TRACKS,
-  STUDIO_EMAIL,
   VERIFIED_CREDENTIALS,
 } from './data/engineeringData';
 import {
-  LiveClocks,
   MagneticAction,
   SilkDecodeHeading,
 } from './components/magic/MagicPrimitives';
 import { FolioPreloader } from './components/book/FolioPreloader';
 import { BookSpineRail } from './components/book/BookSpineRail';
+import { InteractiveFieldCanvas } from './components/book/InteractiveFieldCanvas';
+import { VelocityRibbon } from './components/book/VelocityRibbon';
 import { ScrollThesis } from './components/book/ScrollThesis';
 import { SelectedWorksChapter } from './components/book/SelectedWorksChapter';
 import { InteractiveAppendix } from './components/book/InteractiveAppendix';
+import { LivingGlyphColophon } from './components/book/LivingGlyphColophon';
 import { CommandPalette } from './components/hud/CommandPalette';
 
 type ThemeMode = 'obsidian' | 'paper';
@@ -73,7 +74,7 @@ export function App() {
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const lenisRef = useRef<Lenis | null>(null);
   const portraitImgRef = useRef<HTMLImageElement | null>(null);
-  const colophonCardRef = useRef<HTMLDivElement | null>(null);
+  const portraitFrameRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.add('js');
@@ -85,7 +86,7 @@ export function App() {
     }
   }, [theme]);
 
-  /* Weighted book-page scroll inertia via Lenis */
+  /* Weighted hardcover book-page scroll inertia via Lenis */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
@@ -108,7 +109,7 @@ export function App() {
     };
   }, []);
 
-  /* Subtle GPU cover portrait parallax & colophon scale-back curtain */
+  /* Subtle GPU frontispiece portrait parallax */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
@@ -118,17 +119,8 @@ export function App() {
         raf = 0;
         const sy = window.scrollY;
         if (portraitImgRef.current && sy < window.innerHeight * 1.2) {
-          const shift = Math.min(28, sy * 0.055);
+          const shift = Math.min(26, sy * 0.05);
           portraitImgRef.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.04)`;
-        }
-        if (colophonCardRef.current) {
-          const rect = colophonCardRef.current.getBoundingClientRect();
-          const progress = Math.min(
-            1,
-            Math.max(0, (window.innerHeight - rect.top) / window.innerHeight)
-          );
-          const sc = 0.965 + progress * 0.035;
-          colophonCardRef.current.style.transform = `scale3d(${sc.toFixed(4)}, ${sc.toFixed(4)}, 1)`;
         }
       });
     };
@@ -164,7 +156,7 @@ export function App() {
     const el = document.getElementById(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -64, duration: 1.05 });
+      lenisRef.current.scrollTo(el, { offset: -54, duration: 1.05 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -174,7 +166,7 @@ export function App() {
     theme === 'paper' ? '/portrait-light.webp' : '/portrait-dark.webp';
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="monograph-paper-grain min-h-screen bg-paper text-ink">
       {/* =====================================================================
        * 0. OPENING FOLIO PRELOADER CURTAIN (00 -> 100)
        * ===================================================================== */}
@@ -186,65 +178,55 @@ export function App() {
       <BookSpineRail onJump={jumpToSection} />
 
       {/* =====================================================================
-       * STICKY MONOGRAPH FOLIO MAST
+       * SEGMENTED ARCHITECTURAL FOLIO MASTHEAD (ZERO GENERIC SAAS PILLS)
        * ===================================================================== */}
       <header className="site-mast">
-        <div className="container flex h-full items-center justify-between gap-4">
-          <a
-            href="#cover"
-            onClick={(e) => {
-              e.preventDefault();
-              jumpToSection('cover');
-            }}
-            className="wordmark whitespace-nowrap text-[17px] sm:text-[19px] text-ink no-underline"
-          >
-            Yashveer Shukla
-          </a>
+        <div className="container flex h-full items-stretch justify-between">
+          <div className="flex items-center gap-3 pr-4 border-r border-rule">
+            <a
+              href="#cover"
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToSection('cover');
+              }}
+              className="wordmark whitespace-nowrap text-[17px] sm:text-[18.5px] text-ink no-underline"
+            >
+              Yashveer Shukla
+            </a>
+            <span className="num hidden sm:inline text-[11.5px] text-accent">
+              Vol. 26
+            </span>
+          </div>
 
           <nav
-            aria-label="Monograph chapters"
-            className="hidden lg:flex items-center gap-7 text-[14px] text-ink-2"
+            aria-label="Monograph folios"
+            className="hidden lg:flex items-stretch divide-x divide-rule border-r border-rule text-[13px] text-ink-2"
           >
-            <button
-              type="button"
-              onClick={() => jumpToSection('thesis')}
-              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
-            >
-              II. Thesis
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToSection('works')}
-              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
-            >
-              III. Works
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToSection('lab')}
-              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
-            >
-              IV. Proof lab
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToSection('record')}
-              className="border-0 bg-transparent p-0 text-inherit cursor-pointer hover:text-ink"
-            >
-              V. Record &amp; resumes
-            </button>
+            {BOOK_CHAPTERS.slice(1).map((ch) => (
+              <button
+                key={ch.id}
+                type="button"
+                onClick={() => jumpToSection(ch.id)}
+                className="mast-cell-link"
+              >
+                <span className="num text-[11px] text-accent">{ch.roman}</span>
+                <span>{ch.label}</span>
+              </button>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 pl-3">
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open monograph index"
-              className="tab-pill"
+              className="folio-tab"
             >
-              <Search size={14} strokeWidth={1.6} aria-hidden="true" />
+              <Search size={13} strokeWidth={1.6} aria-hidden="true" />
               <span className="hidden sm:inline">Index</span>
-              <span className="num hidden md:inline text-[11px] text-muted">Ctrl+K</span>
+              <span className="num hidden md:inline text-[11px] text-muted">
+                Ctrl+K
+              </span>
             </button>
 
             <button
@@ -255,12 +237,12 @@ export function App() {
                   ? 'Switch to limestone paper edition'
                   : 'Switch to obsidian night edition'
               }
-              className="tab-pill"
+              className="folio-tab"
             >
               {theme === 'obsidian' ? (
-                <Sun size={14} strokeWidth={1.6} aria-hidden="true" />
+                <Sun size={13} strokeWidth={1.6} aria-hidden="true" />
               ) : (
-                <Moon size={14} strokeWidth={1.6} aria-hidden="true" />
+                <Moon size={13} strokeWidth={1.6} aria-hidden="true" />
               )}
               <span className="hidden sm:inline">
                 {theme === 'obsidian' ? 'Paper' : 'Night'}
@@ -270,14 +252,19 @@ export function App() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="btn-quiet !min-h-[36px] !px-3.5 !text-[13px]"
+              className="folio-tab !border-rule-2 !text-ink"
             >
               {copiedEmail ? (
-                <Check size={13} strokeWidth={1.7} className="text-accent" aria-hidden="true" />
+                <Check
+                  size={13}
+                  strokeWidth={1.7}
+                  className="text-accent"
+                  aria-hidden="true"
+                />
               ) : (
                 <Copy size={13} strokeWidth={1.5} aria-hidden="true" />
               )}
-              <span>{copiedEmail ? 'Copied' : 'Copy email'}</span>
+              <span>{copiedEmail ? 'Copied' : 'Email'}</span>
             </button>
           </div>
         </div>
@@ -285,80 +272,63 @@ export function App() {
 
       <main>
         {/* ===================================================================
-         * CHAPTER I — THE BOOK COVER PLATE & STUDIO PORTRAIT
+         * FOLIO I — HARDCOVER FRONTISPIECE (VERSO PORTRAIT) & TITLE PAGE (RECTO)
+         * OVER LIVE 60FPS ELECTROMAGNETIC ISOLINE DRAFTING FIELD
          * =================================================================== */}
-        <section id="cover" className="cover-stage">
-          <div className="container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
-              {/* Left Cover Typography & Colophon */}
-              <div className="lg:col-span-7 min-w-0 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-3 text-[13.5px] text-muted">
-                  <span>Chapter I, Engineering monograph</span>
-                  <span className="num text-ink-2">Edition 2026</span>
-                </div>
+        <section id="cover" className="cover-stage book-sheet relative overflow-hidden">
+          <InteractiveFieldCanvas theme={theme} />
 
-                <SilkDecodeHeading
-                  key={folioReady ? 'ready' : 'init'}
-                  text="Systems engineered to hold under load."
-                />
-
-                <p className="lead">
-                  Founder at ODIN Systems and VISION Studios. Computer Science undergraduate at VIT building deterministic AI backends, wholesale risk engines, and GPU compute kernels.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <MagneticAction
-                    onClick={() => jumpToSection('works')}
-                    className="btn-primary"
-                  >
-                    <span>Turn to selected works</span>
-                    <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
-                  </MagneticAction>
-
-                  <MagneticAction
-                    onClick={() => jumpToSection('record')}
-                    className="btn-quiet"
-                  >
-                    <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
-                    <span>Open resume folio</span>
-                  </MagneticAction>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-6 border-t border-rule pt-4 text-[13.5px] text-muted">
-                  <a
-                    href="https://github.com/Yashveer-dev"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[32px] items-center gap-1 text-ink-2 no-underline hover:text-ink"
-                  >
-                    <span>GitHub (@Yashveer-dev)</span>
-                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/yashveer-dev/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[32px] items-center gap-1 text-ink-2 no-underline hover:text-ink"
-                  >
-                    <span>LinkedIn</span>
-                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                  <a
-                    href="https://studio.odinsystems.in"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[32px] items-center gap-1 text-ink-2 no-underline hover:text-ink"
-                  >
-                    <span>VISION Studios</span>
-                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                </div>
+          <div className="container relative z-10 flex flex-col justify-between gap-8 py-4">
+            {/* Top Architectural Specification Strip */}
+            <div className="folio-running-head">
+              <span className="num text-[12px] text-accent">
+                Folio I / VI: Frontispiece &amp; Title Page
+              </span>
+              <div className="hidden md:flex items-center gap-6 text-[12.5px] text-muted">
+                <span>ODIN Systems &amp; VISION Studios</span>
+                <span className="num text-ink-2">16.49°N, 80.50°E</span>
               </div>
+            </div>
 
-              {/* Right Studio Portrait Plate */}
-              <div className="lg:col-span-5 min-w-0">
-                <figure className="m-0 mx-auto max-w-[400px] lg:max-w-none space-y-2.5">
-                  <div className="portrait-plate aspect-[4/4.4]">
+            {/* Open-Book Frontispiece Spread: Verso Portrait | Central Binding Spine | Recto Title & TOC */}
+            <div className="book-spread-grid items-center">
+              {/* VERSO PAGE (LEFT 38%): Archival Passe-Partout Portrait Plate */}
+              <div className="book-verso order-2 lg:order-1 space-y-5">
+                <div
+                  ref={portraitFrameRef}
+                  className="passe-partout-mat plate-3d-stage mx-auto max-w-[390px] lg:max-w-none"
+                  onPointerMove={(e) => {
+                    if (
+                      e.pointerType !== 'mouse' ||
+                      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ) {
+                      return;
+                    }
+                    const el = portraitFrameRef.current;
+                    if (!el) return;
+                    const r = el.getBoundingClientRect();
+                    const nx = (e.clientX - r.left) / r.width - 0.5;
+                    const ny = (e.clientY - r.top) / r.height - 0.5;
+                    el.style.transform = `perspective(1100px) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 4).toFixed(2)}deg)`;
+                  }}
+                  onPointerLeave={() => {
+                    if (portraitFrameRef.current) {
+                      portraitFrameRef.current.style.transform =
+                        'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+                    }
+                  }}
+                >
+                  <span aria-hidden="true" className="crop-mark crop-tl" />
+                  <span aria-hidden="true" className="crop-mark crop-tr" />
+                  <span aria-hidden="true" className="crop-mark crop-bl" />
+                  <span aria-hidden="true" className="crop-mark crop-br" />
+
+                  <div className="mb-2.5 flex items-baseline justify-between text-[11.5px] text-muted">
+                    <span className="num text-accent">Plate 00</span>
+                    <span>Author frontispiece</span>
+                  </div>
+
+                  <div className="portrait-plate aspect-[4/4.3]">
                     <img
                       ref={portraitImgRef}
                       src={portraitSrc}
@@ -368,69 +338,150 @@ export function App() {
                       className="portrait-img"
                     />
                   </div>
-                  <figcaption className="flex items-baseline justify-between gap-3 text-[13px] text-muted">
-                    <span className="text-ink-2">Yashveer Shukla</span>
-                    <span className="num">Amaravati &amp; Deoria, India</span>
-                  </figcaption>
-                </figure>
+
+                  <div className="mt-3 flex items-baseline justify-between gap-2 text-[12.5px]">
+                    <span className="font-medium text-ink">Yashveer Shukla</span>
+                    <span className="num text-muted">VIT CS (2024 to 2028)</span>
+                  </div>
+                </div>
+
+                {/* Engraved Verso Colophon Stamp */}
+                <div className="grid grid-cols-2 gap-3 border-t border-rule pt-4 text-[12.5px]">
+                  <div className="border-l border-accent pl-3">
+                    <div className="text-muted">AMD AI Global</div>
+                    <div className="num text-[15px] text-ink">Top 0.4% (Lvl 6)</div>
+                  </div>
+                  <div className="border-l border-rule-2 pl-3">
+                    <div className="text-muted">S&amp;P / CRISIL &apos;26</div>
+                    <div className="num text-[15px] text-ink">National Finalist</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* RECTO PAGE (RIGHT 62%): Monumental Monograph Title & Interactive Book TOC */}
+              <div className="book-recto order-1 lg:order-2 space-y-7">
+                <div className="space-y-5">
+                  <SilkDecodeHeading
+                    key={folioReady ? 'ready' : 'init'}
+                    text="Systems engineered to hold under load."
+                  />
+
+                  <p className="lead">
+                    Founder at ODIN Systems and VISION Studios. Computer Science undergraduate at VIT architecting deterministic AI backends, $278.5M wholesale risk engines, and GPU compute kernels.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <MagneticAction
+                      onClick={() => jumpToSection('works')}
+                      className="btn-primary"
+                    >
+                      <span>Turn to exhibition plates</span>
+                      <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
+                    </MagneticAction>
+
+                    <MagneticAction
+                      onClick={() => jumpToSection('record')}
+                      className="btn-quiet"
+                    >
+                      <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
+                      <span>Open 1-page CVs</span>
+                    </MagneticAction>
+                  </div>
+                </div>
+
+                {/* Interactive Monograph Table of Contents with Dotted Book Leaders */}
+                <div className="space-y-2 border-t border-rule pt-5">
+                  <div className="flex items-baseline justify-between text-[12px] text-muted">
+                    <span>Table of contents</span>
+                    <span className="num">Six folios</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
+                    {BOOK_CHAPTERS.map((ch, idx) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => jumpToSection(ch.id)}
+                        className="toc-jump-row group"
+                      >
+                        <span className="num text-[12px] text-accent w-6 text-left shrink-0">
+                          {ch.roman}
+                        </span>
+                        <span className="text-[13.5px] text-ink-2 group-hover:text-ink truncate">
+                          {ch.label}
+                        </span>
+                        <span aria-hidden="true" className="toc-leader" />
+                        <span className="num text-[12px] text-muted shrink-0">
+                          p.0{idx + 1}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ===================================================================
-         * CHAPTER II — PINNED SCROLL-SCRUBBED THESIS SPREAD
+         * SCROLL-VELOCITY OPTICAL MOTION-BLUR TYPOGRAPHY RIBBON
          * =================================================================== */}
-        <ScrollThesis />
+        <VelocityRibbon />
 
         {/* ===================================================================
-         * CHAPTER III — SPLIT-STICKY Z-DEPTH BOOK PLATES & CASE DRAWER
+         * FOLIO II — VERSO HOROLOGICAL ASTROLABE + RECTO WORD-SCRUBBED THESIS
+         * =================================================================== */}
+        <ScrollThesis theme={theme} />
+
+        {/* ===================================================================
+         * FOLIO III — OPEN-BOOK EXHIBITION CATALOGUE & 3D ART PLATE STAGE
          * =================================================================== */}
         <SelectedWorksChapter />
 
         {/* ===================================================================
-         * CHAPTER IV — INTERACTIVE PROOF APPENDIX (UNIFIED LAB SPREAD)
+         * FOLIO IV — OPEN-BOOK INTERACTIVE PROOF APPENDIX
          * =================================================================== */}
         <InteractiveAppendix />
 
         {/* ===================================================================
-         * CHAPTER V — ASYMMETRIC DOUBLE-SPREAD: RECORD & FIVE RESUMES
+         * FOLIO V — OPEN-BOOK ARCHIVAL LEDGER & PULL-OUT RESUME INSERTS
          * =================================================================== */}
-        <section id="record" className="section-band">
+        <section id="record" className="section-band book-sheet">
           <div className="container space-y-10">
-            <div className="flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-6">
-              <div className="space-y-2">
-                <div className="text-[13.5px] text-muted">
-                  Chapter V, Career record and discipline resumes
-                </div>
-                <h2>Verified competitive record and five tailored resumes.</h2>
-              </div>
-
+            <div className="folio-running-head">
+              <span className="num text-[12px] text-accent">Folio V / VI</span>
               <a
                 href="/Yashveer_Shukla_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary"
+                className="folio-tab no-underline !text-ink !border-rule-2"
               >
-                <FileText size={15} strokeWidth={1.6} aria-hidden="true" />
+                <FileText size={13} strokeWidth={1.6} aria-hidden="true" />
                 <span>Download primary CV</span>
               </a>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              {/* Left Folio: Chronological Career & Honors Spine */}
-              <div className="lg:col-span-5 space-y-6">
-                <h3>Honors, ventures, and education</h3>
+            <div className="book-spread-grid items-start">
+              {/* VERSO PAGE: Chronological Honors & Venture Ledger */}
+              <div className="book-verso space-y-6">
+                <div className="space-y-2">
+                  <div className="num text-[12px] text-muted">
+                    Chronological ledger (2024 to 2026)
+                  </div>
+                  <h2>Verified competitive record.</h2>
+                </div>
+
                 <div className="divide-y divide-rule border-y border-rule">
                   {VERIFIED_CREDENTIALS.map((cred) => (
-                    <div key={cred.title} className="py-4 space-y-1">
+                    <div key={cred.title} className="py-4 space-y-1.5">
                       <div className="flex items-baseline justify-between gap-3">
-                        <span className="text-[14.5px] font-medium text-ink">
-                          {cred.title}
-                        </span>
                         <span className="num text-[12px] text-accent shrink-0">
                           {cred.year}
                         </span>
+                        <span className="h-[1px] flex-1 bg-rule" aria-hidden="true" />
+                      </div>
+                      <div className="text-[14.5px] font-medium text-ink">
+                        {cred.title}
                       </div>
                       <p className="text-[13.5px] text-ink-2">{cred.detail}</p>
                     </div>
@@ -438,9 +489,15 @@ export function App() {
                 </div>
               </div>
 
-              {/* Right Folio: Five Discipline-Specific 1-Page ATS PDFs */}
-              <div className="lg:col-span-7 space-y-6">
-                <h3>One-page resumes by engineering track</h3>
+              {/* RECTO PAGE: Five Pull-Out Discipline Resume Inserts */}
+              <div className="book-recto space-y-6">
+                <div className="space-y-2">
+                  <div className="num text-[12px] text-muted">
+                    Archival inserts 01 to 05
+                  </div>
+                  <h2>One-page resumes by engineering track.</h2>
+                </div>
+
                 <div className="divide-y divide-rule border-y border-rule">
                   {RESUME_TRACKS.map((track) => (
                     <a
@@ -448,26 +505,24 @@ export function App() {
                       href={track.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-5 px-3 -mx-3 rounded-card no-underline transition-colors duration-150 hover:bg-paper-2"
+                      className="resume-insert-row group"
                     >
-                      <div className="space-y-1 max-w-[46ch]">
-                        <div className="flex items-baseline gap-3">
-                          <span className="num text-[13px] text-accent">
-                            {track.code}
-                          </span>
-                          <span className="text-[16px] font-medium text-ink">
-                            {track.title}
-                          </span>
-                        </div>
-                        <p className="text-[13.5px] text-ink-2 sm:pl-7">
-                          {track.focus}
-                        </p>
+                      <div className="flex items-baseline gap-3 w-full">
+                        <span className="num text-[12.5px] text-accent shrink-0">
+                          Insert {track.code}
+                        </span>
+                        <span className="font-display text-[21px] sm:text-[24px] leading-tight text-ink group-hover:text-accent">
+                          {track.title}
+                        </span>
+                        <span aria-hidden="true" className="toc-leader" />
+                        <span className="inline-flex items-center gap-1 num text-[12px] text-ink-2 group-hover:text-ink shrink-0">
+                          <span>PDF</span>
+                          <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                        </span>
                       </div>
-
-                      <span className="inline-flex items-center gap-1.5 text-[13px] text-ink-2 group-hover:text-ink shrink-0 sm:pl-0 pl-7">
-                        <span>Open PDF</span>
-                        <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                      </span>
+                      <p className="text-[13.5px] text-muted sm:pl-[4.5rem]">
+                        {track.focus}
+                      </p>
                     </a>
                   ))}
                 </div>
@@ -478,125 +533,12 @@ export function App() {
       </main>
 
       {/* =====================================================================
-       * CHAPTER VI — ARCHITECTURAL SWISS COLOPHON & FULL SIGNATURE LOCKUP
+       * FOLIO VI — THE BACK COVER: PER-GLYPH LIVING PROJECT PORTAL MONOGRAM
        * ===================================================================== */}
-      <footer id="colophon" className="colophon-footer">
-        <div ref={colophonCardRef} className="container will-change-transform">
-          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 text-[13.5px] text-muted">
-            <span>Chapter VI, Colophon and direct dispatch</span>
-            <LiveClocks />
-          </div>
-
-          <div className="space-y-4 pb-10">
-            <h2>Direct engineering inbox and studio commissions.</h2>
-            <p className="text-[15.5px] text-ink-2 max-w-[56ch]">
-              Open to Summer 2027 SWE, Backend, Applied AI, and FinTech internships, alongside 48-hour bespoke digital builds through VISION Studios.
-            </p>
-
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="group inline-flex min-h-[44px] max-w-full items-center gap-3 text-left text-[20px] sm:text-[28px] font-normal tracking-tight text-ink hover:text-accent"
-              >
-                <span className="truncate">
-                  {copiedEmail ? 'Copied to clipboard' : CONTACT_EMAIL}
-                </span>
-                {copiedEmail ? (
-                  <Check size={20} strokeWidth={1.7} className="shrink-0 text-accent" aria-hidden="true" />
-                ) : (
-                  <Copy size={18} strokeWidth={1.5} className="shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Swiss 3-Column Hairline Colophon Ledger */}
-          <div className="colophon-grid grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-            <div className="py-6 lg:pr-8 space-y-2 text-[14px]">
-              <div className="text-[12.5px] text-muted">Ventures</div>
-              <div className="flex flex-col gap-2 pt-1">
-                <a
-                  href="https://odinsystems.in"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
-                >
-                  <span className="whitespace-nowrap">ODIN Systems</span>
-                  <span className="num text-[12.5px] text-muted truncate">odinsystems.in</span>
-                </a>
-                <a
-                  href="https://studio.odinsystems.in"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
-                >
-                  <span className="whitespace-nowrap">VISION Studios</span>
-                  <span className="num text-[12.5px] text-muted truncate">studio.odinsystems.in</span>
-                </a>
-                <a
-                  href={`mailto:${STUDIO_EMAIL}`}
-                  className="inline-flex items-baseline justify-between gap-3 text-ink-2 no-underline hover:text-ink"
-                >
-                  <span className="whitespace-nowrap">Studio desk</span>
-                  <span className="num text-[12.5px] text-muted truncate">{STUDIO_EMAIL}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="py-6 lg:px-8 space-y-2 text-[14px]">
-              <div className="text-[12.5px] text-muted">Profiles &amp; machine index</div>
-              <div className="flex flex-col gap-2 pt-1">
-                <a
-                  href="https://github.com/Yashveer-dev"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
-                >
-                  <span className="whitespace-nowrap">GitHub</span>
-                  <span className="num text-[12.5px] text-muted truncate">@Yashveer-dev</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/yashveer-dev/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-baseline justify-between gap-3 text-ink no-underline hover:text-accent"
-                >
-                  <span className="whitespace-nowrap">LinkedIn</span>
-                  <span className="num text-[12.5px] text-muted truncate">in/yashveer-dev</span>
-                </a>
-                <a
-                  href="/llms.txt"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-baseline justify-between gap-3 text-ink-2 no-underline hover:text-ink"
-                >
-                  <span className="whitespace-nowrap">Agent spec</span>
-                  <span className="num text-[12.5px] text-muted truncate">/llms.txt</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="py-6 lg:pl-8 space-y-2 text-[14px]">
-              <div className="text-[12.5px] text-muted">Academic &amp; direct line</div>
-              <div className="space-y-1.5 pt-1 text-ink-2">
-                <div className="text-ink">Vellore Institute of Technology</div>
-                <div>Computer Science (2024 to 2028)</div>
-                <div className="num text-[13px] text-muted">{CONTACT_PHONE}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Un-chopped, crisp editorial colophon wordmark */}
-          <div className="colophon-wordmark-band">
-            <div className="colophon-signature whitespace-nowrap">Yashveer Shukla</div>
-            <div className="hidden sm:flex flex-col items-end text-[12.5px] text-muted shrink-0">
-              <span className="num text-ink-2">Edition 2026</span>
-              <span>Amaravati &amp; Deoria, India</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <LivingGlyphColophon
+        copiedEmail={copiedEmail}
+        onCopyEmail={handleCopyEmail}
+      />
 
       <CommandPalette
         open={commandOpen}

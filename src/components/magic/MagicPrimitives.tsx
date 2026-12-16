@@ -564,12 +564,12 @@ export const LiveClocks: React.FC = React.memo(() => {
   }).format(now);
 
   return (
-    <div className="flex flex-wrap items-center gap-6 text-[13.5px] text-muted">
+    <div className="flex flex-wrap items-center gap-6 text-[13.5px]">
       <span>
-        India IST <time className="num text-ink ml-1">{ist}</time>
+        India IST <time className="num text-accent ml-1">{ist}</time>
       </span>
       <span>
-        UTC <time className="num text-ink-2 ml-1">{utc}</time>
+        UTC <time className="num opacity-85 ml-1">{utc}</time>
       </span>
     </div>
   );

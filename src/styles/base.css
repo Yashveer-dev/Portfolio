@@ -10,7 +10,6 @@ html, body {
 html {
   scrollbar-color: var(--color-rule-2) var(--color-paper);
   scroll-padding-top: var(--space-3xl);
-  scroll-behavior: smooth;
 }
 
 body {

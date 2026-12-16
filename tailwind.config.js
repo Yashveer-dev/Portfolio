@@ -15,6 +15,12 @@ export default {
         accent: 'var(--color-accent)',
         'accent-hi': 'var(--color-accent-hi)',
         'accent-ink': 'var(--color-accent-ink)',
+        'backcover-bg': 'var(--color-backcover-bg)',
+        'backcover-surface': 'var(--color-backcover-surface)',
+        'backcover-ink': 'var(--color-backcover-ink)',
+        'backcover-ink-2': 'var(--color-backcover-ink-2)',
+        'backcover-muted': 'var(--color-backcover-muted)',
+        'backcover-rule': 'var(--color-backcover-rule)',
       },
       fontFamily: {
         display: ['var(--font-display)'],
