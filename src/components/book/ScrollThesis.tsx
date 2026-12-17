@@ -16,8 +16,11 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
     useEffect(() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
-        wordRefs.current.forEach((el) => {
-          if (el) el.style.opacity = '1';
+        wordRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          el.style.color = MANIFESTO_TOKENS[idx]?.accent
+            ? 'var(--color-accent)'
+            : 'var(--color-ink)';
         });
         return;
       }
@@ -42,7 +45,16 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
           const start = (i / n) * 0.82;
           const end = start + 0.18;
           const local = Math.min(1, Math.max(0, (p - start) / (end - start)));
-          el.style.opacity = (0.52 + local * 0.48).toFixed(3);
+          const pct = Math.round(local * 100);
+          const target = MANIFESTO_TOKENS[i]?.accent
+            ? 'var(--color-accent)'
+            : 'var(--color-ink)';
+          el.style.color =
+            pct <= 0
+              ? 'var(--color-muted)'
+              : pct >= 100
+                ? target
+                : `color-mix(in oklab, ${target} ${pct}%, var(--color-muted))`;
         }
       };
 
@@ -131,8 +143,7 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
                         ref={(el) => {
                           wordRefs.current[idx] = el;
                         }}
-                        className={token.accent ? 'text-accent' : 'text-ink'}
-                        style={{ opacity: 0.52 }}
+                        style={{ color: 'var(--color-muted)' }}
                       >
                         {token.word}
                       </span>
