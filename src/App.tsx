@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -72,7 +71,6 @@ export function App() {
   const [folioReady, setFolioReady] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
-  const lenisRef = useRef<Lenis | null>(null);
   const portraitImgRef = useRef<HTMLImageElement | null>(null);
   const portraitFrameRef = useRef<HTMLDivElement | null>(null);
 
@@ -85,29 +83,6 @@ export function App() {
       // ignore
     }
   }, [theme]);
-
-  /* Weighted hardcover book-page scroll inertia via Lenis */
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({
-      lerp: 0.095,
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
-
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = window.requestAnimationFrame(loop);
-    };
-    raf = window.requestAnimationFrame(loop);
-
-    return () => {
-      window.cancelAnimationFrame(raf);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
 
   /* Subtle GPU frontispiece portrait parallax */
   useEffect(() => {
@@ -155,11 +130,7 @@ export function App() {
   const jumpToSection = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -54, duration: 1.05 });
-    } else {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    el.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
   const portraitSrc =

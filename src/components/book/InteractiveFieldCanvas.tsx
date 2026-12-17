@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * 60fps Procedural Magnetic Topographic Field (<canvas>):
- * Draws ultra-fine architectural isolines & coordinate ticks that subtly warp
- * around the reader's cursor like an electromagnetic field on heavy book paper.
+ * Procedural Magnetic Topographic Field (<canvas>):
+ * Automatically pauses via IntersectionObserver and visibilitychange so it uses
+ * 0% CPU/GPU whenever scrolled out of view or in a background tab.
  */
 export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
   React.memo(({ theme }) => {
@@ -22,12 +22,13 @@ export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
       let dpr = 1;
       let raf = 0;
       let t = 0;
+      let visible = true;
 
       const resize = () => {
         const parent = canvas.parentElement;
         if (!parent) return;
         const rect = parent.getBoundingClientRect();
-        dpr = Math.min(2, window.devicePixelRatio || 1);
+        dpr = Math.min(1.5, window.devicePixelRatio || 1);
         width = rect.width;
         height = rect.height;
         canvas.width = Math.round(width * dpr);
@@ -36,6 +37,7 @@ export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
       };
 
       const onMove = (e: PointerEvent) => {
+        if (!visible) return;
         const rect = canvas.getBoundingClientRect();
         pointerRef.current.x = e.clientX - rect.left;
         pointerRef.current.y = e.clientY - rect.top;
@@ -46,7 +48,7 @@ export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
         pointerRef.current.y = -9999;
       };
 
-      const render = () => {
+      const drawFrame = () => {
         t += 0.008;
         const p = pointerRef.current;
         if (p.x < -1000) {
@@ -73,12 +75,11 @@ export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
             ? 'rgba(154, 82, 22, 0.22)'
             : 'rgba(226, 172, 84, 0.22)';
 
-        const cols = Math.max(12, Math.floor(width / 56));
-        const rows = Math.max(8, Math.floor(height / 56));
+        const cols = Math.max(10, Math.floor(width / 64));
+        const rows = Math.max(7, Math.floor(height / 64));
         const stepX = width / cols;
         const stepY = height / rows;
 
-        // Subtle warped horizontal topographic isolines
         ctx.lineWidth = 1;
         for (let r = 1; r < rows; r++) {
           const baseY = r * stepY;
@@ -109,7 +110,6 @@ export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
           ctx.stroke();
         }
 
-        // Fine precision crosshair ticks at sparse intersections
         ctx.strokeStyle = strokeAccent;
         for (let r = 2; r < rows; r += 3) {
           for (let c = 2; c < cols; c += 4) {
@@ -123,23 +123,60 @@ export const InteractiveFieldCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
             ctx.stroke();
           }
         }
+      };
 
-        if (!reduced) {
-          raf = window.requestAnimationFrame(render);
+      const loop = () => {
+        if (!visible || document.hidden || reduced) {
+          raf = 0;
+          return;
+        }
+        drawFrame();
+        raf = window.requestAnimationFrame(loop);
+      };
+
+      const start = () => {
+        if (!raf && visible && !document.hidden && !reduced) {
+          raf = window.requestAnimationFrame(loop);
+        }
+      };
+
+      const stop = () => {
+        if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = 0;
         }
       };
 
       resize();
-      render();
+      drawFrame();
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = Boolean(entries[0]?.isIntersecting);
+          if (visible) start();
+          else stop();
+        },
+        { threshold: 0 }
+      );
+      io.observe(canvas);
+
+      const onVis = () => {
+        if (document.hidden) stop();
+        else start();
+      };
+
       window.addEventListener('resize', resize, { passive: true });
       window.addEventListener('pointermove', onMove, { passive: true });
       window.addEventListener('pointerleave', onLeave, { passive: true });
+      document.addEventListener('visibilitychange', onVis);
 
       return () => {
+        io.disconnect();
         window.removeEventListener('resize', resize);
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerleave', onLeave);
-        if (raf) window.cancelAnimationFrame(raf);
+        document.removeEventListener('visibilitychange', onVis);
+        stop();
       };
     }, [theme]);
 

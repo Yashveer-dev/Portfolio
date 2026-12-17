@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * 60fps Procedural Horological Tensor Calibre (<canvas>):
- * Precision concentric rings, degree ticks, and vernier needles rotating
- * directly with scroll progress and pointer angle for Spread II (The Thesis).
+ * Procedural Vernier Calibre (<canvas>):
+ * Pauses automatically via IntersectionObserver and visibilitychange so it consumes
+ * 0% CPU/GPU whenever scrolled offscreen or in a background tab.
  */
 export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
   React.memo(({ theme }) => {
@@ -22,21 +22,22 @@ export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
       let angle = 0;
       let targetVel = 0;
       let lastScroll = window.scrollY;
+      let visible = false;
 
       const resize = () => {
         const parent = canvas.parentElement;
         if (!parent) return;
         const rect = parent.getBoundingClientRect();
         size = Math.min(340, Math.max(220, Math.floor(rect.width)));
-        dpr = Math.min(2, window.devicePixelRatio || 1);
-        canvas.width = size * dpr;
-        canvas.height = size * dpr;
+        dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        canvas.width = Math.round(size * dpr);
+        canvas.height = Math.round(size * dpr);
         canvas.style.width = `${size}px`;
         canvas.style.height = `${size}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      const render = () => {
+      const drawFrame = () => {
         const curScroll = window.scrollY;
         const delta = curScroll - lastScroll;
         lastScroll = curScroll;
@@ -64,7 +65,6 @@ export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
 
         ctx.clearRect(0, 0, size, size);
 
-        // Outer degree circle & 72 vernier ticks
         ctx.strokeStyle = rule;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -86,7 +86,6 @@ export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
         }
         ctx.restore();
 
-        // Counter-rotating eccentric tensor ring
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(-angle * 1.15);
@@ -97,7 +96,6 @@ export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Cardinal chord square inside rMid
         ctx.strokeStyle = accent;
         ctx.lineWidth = 0.9;
         ctx.beginPath();
@@ -112,7 +110,6 @@ export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
         ctx.stroke();
         ctx.restore();
 
-        // Inner precision ring & crosshair needle
         ctx.strokeStyle = ink;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -134,18 +131,56 @@ export const AstrolabeCanvas: React.FC<{ theme: 'obsidian' | 'paper' }> =
         ctx.arc(0, 0, 3, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
+      };
 
-        if (!reduced) {
-          raf = window.requestAnimationFrame(render);
+      const loop = () => {
+        if (!visible || document.hidden || reduced) {
+          raf = 0;
+          return;
+        }
+        drawFrame();
+        raf = window.requestAnimationFrame(loop);
+      };
+
+      const start = () => {
+        if (!raf && visible && !document.hidden && !reduced) {
+          lastScroll = window.scrollY;
+          raf = window.requestAnimationFrame(loop);
+        }
+      };
+
+      const stop = () => {
+        if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = 0;
         }
       };
 
       resize();
-      render();
+      drawFrame();
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = Boolean(entries[0]?.isIntersecting);
+          if (visible) start();
+          else stop();
+        },
+        { threshold: 0 }
+      );
+      io.observe(canvas);
+
+      const onVis = () => {
+        if (document.hidden) stop();
+        else start();
+      };
+
       window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', onVis);
       return () => {
+        io.disconnect();
         window.removeEventListener('resize', resize);
-        if (raf) window.cancelAnimationFrame(raf);
+        document.removeEventListener('visibilitychange', onVis);
+        stop();
       };
     }, [theme]);
 
