@@ -69,7 +69,7 @@ const LAB_CATALOG: {
     title: 'OpenELIS Spring Validator (#5553)',
     metric: '8 / 8 green',
     summary:
-      'Interactive walkthrough of the 4 edge cases fixed and tested with MockMvc in DIGI-UW/OpenELIS-Global-2 PR #5553 (approved by maintainer).',
+      'Interactive walkthrough of the 4 edge cases fixed and tested with MockMvc in DIGI-UW/OpenELIS-Global-2 PR #5553 (open upstream PR targeting develop, 8/8 MockMvc tests green).',
   },
   {
     id: 'failover',
@@ -200,7 +200,7 @@ export const InteractiveAppendix: React.FC = () => {
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-3">
                   <div>
                     <div className="num text-[12px] text-accent">
-                      OpenELIS Global &middot; Issue #5552 &amp; PR #5553 (Approved)
+                      OpenELIS Global: Issue #5552 &amp; PR #5553 (Open, 8/8 MockMvc green)
                     </div>
                     <h3 className="mt-0.5">
                       BatchTestReassignmentFormValidator edge cases
@@ -364,7 +364,7 @@ export const InteractiveAppendix: React.FC = () => {
                 <div className="grid grid-cols-3 gap-4 border-y border-rule py-5">
                   <div>
                     <div className="text-[12px] text-muted">Sample portfolio</div>
-                    <div className="mt-1 text-[24px] sm:text-[34px] leading-none text-ink">
+                    <div className="num tabular-nums mt-1 text-[24px] sm:text-[34px] leading-none text-ink">
                       <NumberTicker
                         value={currentPortfolioTotal}
                         decimals={2}
@@ -377,7 +377,7 @@ export const InteractiveAppendix: React.FC = () => {
                   <div>
                     <div className="text-[12px] text-muted">Simulated drawdown</div>
                     <div
-                      className={`mt-1 text-[24px] sm:text-[34px] leading-none ${
+                      className={`num tabular-nums mt-1 text-[24px] sm:text-[34px] leading-none ${
                         stressFactor > 0 ? 'text-accent' : 'text-ink-2'
                       }`}
                     >
@@ -391,7 +391,7 @@ export const InteractiveAppendix: React.FC = () => {
 
                   <div>
                     <div className="text-[12px] text-muted">Simulated loss</div>
-                    <div className="mt-1 text-[24px] sm:text-[34px] leading-none text-ink-2">
+                    <div className="num tabular-nums mt-1 text-[24px] sm:text-[34px] leading-none text-ink-2">
                       <NumberTicker
                         value={Math.max(0, baselineTotal - currentPortfolioTotal)}
                         decimals={2}

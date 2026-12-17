@@ -10,12 +10,12 @@ interface CommandPaletteProps {
 }
 
 const CHAPTER_JUMPS = [
-  { label: 'Chapter I: Cover & Portrait', note: 'Folio I', id: 'cover', keywords: 'cover hero portrait yashveer' },
-  { label: 'Chapter II: Engineering Approach', note: 'Folio II', id: 'thesis', keywords: 'approach validation testing metrics' },
-  { label: 'Chapter III: Projects & Open Source', note: 'Folio III', id: 'works', keywords: 'works openelis java spring risk college krishimitra odin' },
-  { label: 'Chapter IV: Technical Notes', note: 'Folio IV', id: 'lab', keywords: 'lab notes mcp cache stress cuda rocm' },
-  { label: 'Chapter V: Record & Five Resumes', note: 'Folio V', id: 'record', keywords: 'record resumes cv pdf honors vit' },
-  { label: 'Chapter VI: Contact & Direct Links', note: 'Folio VI', id: 'colophon', keywords: 'contact email github linkedin llms' },
+  { label: 'Section I: Overview & Portrait', note: 'Section I', id: 'cover', keywords: 'cover hero portrait yashveer' },
+  { label: 'Section II: Engineering Approach', note: 'Section II', id: 'thesis', keywords: 'approach validation testing metrics' },
+  { label: 'Section III: Projects & Open Source', note: 'Section III', id: 'works', keywords: 'works openelis java spring risk college krishimitra odin' },
+  { label: 'Section IV: Technical Notes', note: 'Section IV', id: 'lab', keywords: 'lab notes mcp cache stress cuda rocm' },
+  { label: 'Section V: Record & Five Resumes', note: 'Section V', id: 'record', keywords: 'record resumes cv pdf honors vit' },
+  { label: 'Section VI: Contact & Direct Links', note: 'Section VI', id: 'colophon', keywords: 'contact email github linkedin llms' },
 ];
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({

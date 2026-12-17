@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, LayoutGrid, Layers, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  LayoutGrid,
+  Layers,
+  X,
+} from 'lucide-react';
 import {
   BASEL_PORTFOLIO_ROWS,
   CASE_STUDY_PLATES,
@@ -26,9 +34,9 @@ const SystemArchitectureVisual: React.FC<{ plate: CaseStudyPlate }> = React.memo
         <div className="border border-rule-2 bg-paper p-6 space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
             <span className="text-[13px] text-muted">
-              DIGI-UW/OpenELIS-Global-2 · Spring MVC Validator &amp; MockMvc
+              DIGI-UW/OpenELIS-Global-2 (Spring MVC Validator &amp; MockMvc)
             </span>
-            <span className="num text-[14px] text-accent">PR #5553 · 8/8 Green</span>
+            <span className="num text-[14px] text-accent">PR #5553, 8/8 Green</span>
           </div>
           <div className="grid grid-cols-3 gap-4 pt-1">
             <div className="border-l border-accent pl-3">
@@ -181,10 +189,10 @@ export const SelectedWorksChapter: React.FC = () => {
   return (
     <section id="works" className="chapter-works book-sheet">
       <div className="container space-y-10">
-        {/* Running Folio Header */}
+        {/* Running Section Header */}
         <div className="folio-running-head">
-          <span className="num text-[12px] text-accent">Folio III / VI</span>
-          <div className="flex items-center gap-2" role="group" aria-label="Catalogue display mode">
+          <span className="num text-[12px] text-accent">Section III / VI</span>
+          <div className="flex items-center gap-2" role="group" aria-label="Project layout view">
             <button
               type="button"
               aria-pressed={viewMode === 'spread'}
@@ -192,7 +200,7 @@ export const SelectedWorksChapter: React.FC = () => {
               className="folio-tab"
             >
               <Layers size={13} strokeWidth={1.6} aria-hidden="true" />
-              <span>Folio spread</span>
+              <span>Split view</span>
             </button>
             <button
               type="button"
@@ -201,7 +209,7 @@ export const SelectedWorksChapter: React.FC = () => {
               className="folio-tab"
             >
               <LayoutGrid size={13} strokeWidth={1.6} aria-hidden="true" />
-              <span>Contact sheet</span>
+              <span>Grid view</span>
             </button>
           </div>
         </div>
@@ -292,6 +300,18 @@ export const SelectedWorksChapter: React.FC = () => {
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
                   )}
+
+                  {activePlate.id === 'openelis' && (
+                    <a
+                      href="https://github.com/DIGI-UW/OpenELIS-Global-2"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-quiet"
+                    >
+                      <span>Repository</span>
+                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -321,10 +341,10 @@ export const SelectedWorksChapter: React.FC = () => {
                   </div>
                 </PerspectivePlateStage>
 
-                {/* Next / Prev Plate Turn Strip for Mobile & Keyboard Readers */}
+                {/* Next / Prev Project Strip for Mobile & Keyboard Readers */}
                 <div className="flex items-center justify-between border-t border-rule pt-3 text-[13px] text-muted">
-                  <span>
-                    Plate {activeIdx + 1} of {CASE_STUDY_PLATES.length}
+                  <span className="num">
+                    Project {activeIdx + 1} of {CASE_STUDY_PLATES.length}
                   </span>
                   <div className="flex items-center gap-4">
                     <button
@@ -336,18 +356,20 @@ export const SelectedWorksChapter: React.FC = () => {
                             CASE_STUDY_PLATES.length
                         )
                       }
-                      className="border-0 bg-transparent p-0 text-ink-2 cursor-pointer hover:text-accent"
+                      className="inline-flex items-center gap-1 border-0 bg-transparent p-0 text-ink-2 cursor-pointer hover:text-accent"
                     >
-                      Previous plate
+                      <ArrowLeft size={13} strokeWidth={1.6} aria-hidden="true" />
+                      <span>Previous</span>
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         setActiveIdx((i) => (i + 1) % CASE_STUDY_PLATES.length)
                       }
-                      className="border-0 bg-transparent p-0 text-ink cursor-pointer hover:text-accent"
+                      className="inline-flex items-center gap-1 border-0 bg-transparent p-0 text-ink cursor-pointer hover:text-accent"
                     >
-                      Turn to next plate
+                      <span>Next project</span>
+                      <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -383,19 +405,36 @@ export const SelectedWorksChapter: React.FC = () => {
                     className="btn-quiet"
                   >
                     <BookOpen size={13} strokeWidth={1.6} aria-hidden="true" />
-                    <span>Open 4-beat dossier</span>
+                    <span>Read project notes</span>
                   </button>
-                  {plate.href && (
-                    <a
-                      href={plate.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink no-underline hover:text-accent"
-                    >
-                      <span>Live</span>
-                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-4">
+                    {plate.href && (
+                      <a
+                        href={plate.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink no-underline hover:text-accent"
+                      >
+                        <span>
+                          {plate.id === 'openelis' ? 'View PR #5553' : 'Live deployment'}
+                        </span>
+                        <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                      </a>
+                    )}
+                    {plate.repoHref && (
+                      <a
+                        href={plate.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink-2 no-underline hover:text-accent"
+                      >
+                        <span>
+                          {plate.id === 'openelis' ? 'Issue #5552' : 'Repository'}
+                        </span>
+                        <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -421,7 +460,7 @@ export const SelectedWorksChapter: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOpenStudy(null)}
-                aria-label="Close case study"
+                aria-label="Close project notes"
                 className="folio-tab"
               >
                 <X size={14} strokeWidth={1.6} aria-hidden="true" />
@@ -451,7 +490,11 @@ export const SelectedWorksChapter: React.FC = () => {
                       rel="noreferrer"
                       className="btn-primary"
                     >
-                      <span>Open live system</span>
+                      <span>
+                        {openStudy.id === 'openelis'
+                          ? 'View PR #5553'
+                          : 'Live deployment'}
+                      </span>
                       <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
                     </a>
                   )}
@@ -462,7 +505,22 @@ export const SelectedWorksChapter: React.FC = () => {
                       rel="noreferrer"
                       className="btn-quiet"
                     >
-                      <span>Inspect repository</span>
+                      <span>
+                        {openStudy.id === 'openelis'
+                          ? 'Issue #5552'
+                          : 'Repository'}
+                      </span>
+                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  )}
+                  {openStudy.id === 'openelis' && (
+                    <a
+                      href="https://github.com/DIGI-UW/OpenELIS-Global-2"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-quiet"
+                    >
+                      <span>Repository</span>
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
                   )}

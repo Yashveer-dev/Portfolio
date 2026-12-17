@@ -3,9 +3,10 @@ import React, { useEffect, useState } from 'react';
 const PRELOAD_ASSETS = [
   '/portrait-dark.webp',
   '/portrait-light.webp',
-  '/captures/odin.webp',
+  '/captures/openelis.webp',
   '/captures/college.webp',
-  '/captures/aeropulse.webp',
+  '/captures/odin.webp',
+  '/captures/finbert.webp',
 ];
 
 /**

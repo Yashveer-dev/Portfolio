@@ -70,9 +70,13 @@ export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [folioReady, setFolioReady] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const [toastPhase, setToastPhase] = useState<'closed' | 'open' | 'exiting'>(
+    'closed'
+  );
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const portraitImgRef = useRef<HTMLImageElement | null>(null);
   const portraitFrameRef = useRef<HTMLDivElement | null>(null);
+  const toastTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     document.documentElement.classList.add('js');
@@ -83,6 +87,12 @@ export function App() {
       // ignore
     }
   }, [theme]);
+
+  useEffect(() => {
+    return () => {
+      toastTimersRef.current.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
 
   /* Subtle GPU frontispiece portrait parallax */
   useEffect(() => {
@@ -119,8 +129,19 @@ export function App() {
 
   const handleCopyEmail = useCallback(() => {
     copyTextWithFallback(CONTACT_EMAIL);
+    toastTimersRef.current.forEach((id) => window.clearTimeout(id));
+    toastTimersRef.current = [];
     setCopiedEmail(true);
-    window.setTimeout(() => setCopiedEmail(false), 2400);
+    setToastPhase('open');
+
+    const t1 = window.setTimeout(() => {
+      setToastPhase('exiting');
+      setCopiedEmail(false);
+    }, 2600);
+    const t2 = window.setTimeout(() => {
+      setToastPhase('closed');
+    }, 2770);
+    toastTimersRef.current.push(t1, t2);
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -144,16 +165,16 @@ export function App() {
       <FolioPreloader onComplete={() => setFolioReady(true)} />
 
       {/* =====================================================================
-       * RIGHT-EDGE ROMAN CHAPTER SPINE MINIMAP
+       * RIGHT-EDGE ROMAN SECTION SPINE MINIMAP
        * ===================================================================== */}
       <BookSpineRail onJump={jumpToSection} />
 
       {/* =====================================================================
-       * SEGMENTED ARCHITECTURAL FOLIO MASTHEAD (ZERO GENERIC SAAS PILLS)
+       * STICKY ARCHITECTURAL MASTHEAD WITH 1-CLICK RECRUITER FAST-PATH
        * ===================================================================== */}
       <header className="site-mast">
         <div className="container flex h-full items-stretch justify-between">
-          <div className="flex items-center gap-3 pr-4 border-r border-rule">
+          <div className="flex items-center gap-2.5 pr-4 border-r border-rule shrink-0">
             <a
               href="#cover"
               onClick={(e) => {
@@ -164,14 +185,14 @@ export function App() {
             >
               Yashveer Shukla
             </a>
-            <span className="num hidden sm:inline text-[11.5px] text-accent">
+            <span className="num hidden sm:inline whitespace-nowrap text-[11.5px] text-accent">
               CSE &apos;28
             </span>
           </div>
 
           <nav
-            aria-label="Monograph folios"
-            className="hidden lg:flex items-stretch divide-x divide-rule border-r border-rule text-[13px] text-ink-2"
+            aria-label="Portfolio sections"
+            className="hidden xl:flex items-stretch divide-x divide-rule border-r border-rule text-[13px] text-ink-2"
           >
             {BOOK_CHAPTERS.slice(1).map((ch) => (
               <button
@@ -186,16 +207,47 @@ export function App() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 pl-3">
+          <div className="flex items-center gap-1.5 pl-2 sm:pl-3 shrink-0">
+            <a
+              href="/resumes/02_Yashveer_Shukla_Backend_SWE.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="folio-tab hidden md:inline-flex no-underline !border-rule-2 !text-ink"
+            >
+              <FileText size={13} strokeWidth={1.6} aria-hidden="true" />
+              <span>Resume PDF</span>
+              <ArrowUpRight size={12} strokeWidth={1.6} aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://github.com/Yashveer-dev"
+              target="_blank"
+              rel="noreferrer"
+              className="folio-tab hidden md:inline-flex no-underline"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight size={12} strokeWidth={1.6} aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/yashveer-dev/"
+              target="_blank"
+              rel="noreferrer"
+              className="folio-tab hidden 2xl:inline-flex no-underline"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight size={12} strokeWidth={1.6} aria-hidden="true" />
+            </a>
+
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              aria-label="Open monograph index"
+              aria-label="Index (Ctrl+K)"
               className="folio-tab"
             >
               <Search size={13} strokeWidth={1.6} aria-hidden="true" />
               <span className="hidden sm:inline">Index</span>
-              <span className="num hidden md:inline text-[11px] text-muted">
+              <span className="num hidden 2xl:inline text-[11px] text-muted">
                 Ctrl+K
               </span>
             </button>
@@ -203,18 +255,25 @@ export function App() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={
-                theme === 'obsidian'
-                  ? 'Switch to limestone paper edition'
-                  : 'Switch to obsidian night edition'
-              }
+              aria-label={theme === 'obsidian' ? 'Paper theme' : 'Night theme'}
               className="folio-tab"
             >
-              {theme === 'obsidian' ? (
-                <Sun size={13} strokeWidth={1.6} aria-hidden="true" />
-              ) : (
-                <Moon size={13} strokeWidth={1.6} aria-hidden="true" />
-              )}
+              <span className="icon-swap-slot" aria-hidden="true">
+                <Sun
+                  size={13}
+                  strokeWidth={1.6}
+                  className={`icon-swap-glyph ${
+                    theme === 'obsidian' ? 'is-visible' : 'is-hidden'
+                  }`}
+                />
+                <Moon
+                  size={13}
+                  strokeWidth={1.6}
+                  className={`icon-swap-glyph ${
+                    theme === 'paper' ? 'is-visible' : 'is-hidden'
+                  }`}
+                />
+              </span>
               <span className="hidden sm:inline">
                 {theme === 'obsidian' ? 'Paper' : 'Night'}
               </span>
@@ -223,19 +282,26 @@ export function App() {
             <button
               type="button"
               onClick={handleCopyEmail}
+              aria-label="Email (copy address)"
               className="folio-tab !border-rule-2 !text-ink"
             >
-              {copiedEmail ? (
+              <span className="icon-swap-slot" aria-hidden="true">
+                <Copy
+                  size={13}
+                  strokeWidth={1.5}
+                  className={`icon-swap-glyph ${
+                    copiedEmail ? 'is-hidden' : 'is-visible'
+                  }`}
+                />
                 <Check
                   size={13}
                   strokeWidth={1.7}
-                  className="text-accent"
-                  aria-hidden="true"
+                  className={`icon-swap-glyph text-accent ${
+                    copiedEmail ? 'is-visible' : 'is-hidden'
+                  }`}
                 />
-              ) : (
-                <Copy size={13} strokeWidth={1.5} aria-hidden="true" />
-              )}
-              <span>{copiedEmail ? 'Copied' : 'Email'}</span>
+              </span>
+              <span>Email</span>
             </button>
           </div>
         </div>
@@ -243,7 +309,7 @@ export function App() {
 
       <main>
         {/* ===================================================================
-         * FOLIO I — HARDCOVER FRONTISPIECE (VERSO PORTRAIT) & TITLE PAGE (RECTO)
+         * SECTION I — OVERVIEW (VERSO PORTRAIT) & TITLE PAGE (RECTO)
          * OVER LIVE 60FPS ELECTROMAGNETIC ISOLINE DRAFTING FIELD
          * =================================================================== */}
         <section id="cover" className="cover-stage book-sheet relative overflow-hidden">
@@ -257,11 +323,11 @@ export function App() {
               </span>
               <div className="hidden md:flex items-center gap-6 text-[12.5px] text-muted">
                 <span>3rd-Year B.Tech CSE @ VIT-AP (&apos;28)</span>
-                <span className="num text-ink-2">Java 21 · Spring · Python · TypeScript</span>
+                <span className="num text-ink-2">Java 21, Spring, Python, TypeScript</span>
               </div>
             </div>
 
-            {/* Open-Book Frontispiece Spread: Verso Portrait | Central Binding Spine | Recto Title & TOC */}
+            {/* Open-Book Spread: Verso Portrait | Central Binding Spine | Recto Title & Sections */}
             <div className="book-spread-grid items-center">
               {/* VERSO PAGE (LEFT 38%): Archival Passe-Partout Portrait Plate */}
               <div className="book-verso order-2 lg:order-1 space-y-5">
@@ -329,8 +395,8 @@ export function App() {
                 </div>
               </div>
 
-              {/* RECTO PAGE (RIGHT 62%): Monumental Monograph Title & Interactive Book TOC */}
-              <div className="book-recto order-1 lg:order-2 space-y-7">
+              {/* RECTO PAGE (RIGHT 62%): Title, Split-Screen Proof Strip, Fast-Path Links & TOC */}
+              <div className="book-recto order-1 lg:order-2 space-y-6">
                 <div className="space-y-5">
                   <SilkDecodeHeading
                     key={folioReady ? 'ready' : 'init'}
@@ -340,6 +406,16 @@ export function App() {
                   <p className="lead">
                     3rd-year B.Tech Computer Science student at VIT-AP (&apos;28) learning and building backend services, REST APIs, and practical ML tools in Java 21, Spring, Python, TypeScript, and PostgreSQL. Open-source contributor to OpenELIS Global.
                   </p>
+
+                  {/* Split-Screen (900-1023px) & Mobile Above-the-Fold Proof Strip */}
+                  <div className="lg:hidden flex flex-wrap items-center gap-2 pt-0.5 text-[12.5px]">
+                    <span className="border border-accent bg-paper-2 px-2.5 py-1 text-ink">
+                      <span className="num text-accent">OpenELIS Global:</span> Java 21 / Spring
+                    </span>
+                    <span className="border border-rule-2 bg-paper-2 px-2.5 py-1 text-ink">
+                      <span className="num text-accent">S&amp;P Global &amp; CRISIL &apos;26:</span> Phase II Finalist
+                    </span>
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <MagneticAction
@@ -351,16 +427,57 @@ export function App() {
                     </MagneticAction>
 
                     <MagneticAction
-                      onClick={() => jumpToSection('record')}
+                      href="/resumes/02_Yashveer_Shukla_Backend_SWE.pdf"
+                      target="_blank"
+                      rel="noreferrer"
                       className="btn-quiet"
                     >
                       <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
-                      <span>Open 1-page CVs</span>
+                      <span>Resume PDF</span>
+                      <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </MagneticAction>
+
+                    <MagneticAction
+                      onClick={() => jumpToSection('record')}
+                      className="btn-quiet"
+                    >
+                      <span>All 5 role CVs</span>
+                    </MagneticAction>
+                  </div>
+
+                  {/* Direct Above-the-Fold Profile Strip */}
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-[13.5px] text-ink-2">
+                    <a
+                      href="https://github.com/Yashveer-dev"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[32px] items-center gap-1 no-underline hover:text-accent"
+                    >
+                      <span>GitHub (@Yashveer-dev)</span>
+                      <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/yashveer-dev/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[32px] items-center gap-1 no-underline hover:text-accent"
+                    >
+                      <span>LinkedIn</span>
+                      <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[32px] items-center gap-1 no-underline hover:text-accent"
+                    >
+                      <span>OpenELIS PR #5553</span>
+                      <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
 
-                {/* Interactive Table of Contents with Dotted Leaders */}
+                {/* Interactive Section Index with Dotted Leaders */}
                 <div className="space-y-2 border-t border-rule pt-5">
                   <div className="flex items-baseline justify-between text-[12px] text-muted">
                     <span>Sections</span>
@@ -383,7 +500,7 @@ export function App() {
                         </span>
                         <span aria-hidden="true" className="toc-leader" />
                         <span className="num text-[12px] text-muted shrink-0">
-                          p.0{idx + 1}
+                          0{idx + 1}
                         </span>
                       </button>
                     ))}
@@ -395,32 +512,32 @@ export function App() {
         </section>
 
         {/* ===================================================================
-         * SCROLL-VELOCITY OPTICAL MOTION-BLUR TYPOGRAPHY RIBBON
+         * KINETIC CORE STACK RIBBON
          * =================================================================== */}
         <VelocityRibbon />
 
         {/* ===================================================================
-         * FOLIO II — VERSO HOROLOGICAL ASTROLABE + RECTO WORD-SCRUBBED THESIS
+         * SECTION II — ENGINEERING APPROACH
          * =================================================================== */}
         <ScrollThesis theme={theme} />
 
         {/* ===================================================================
-         * FOLIO III — OPEN-BOOK EXHIBITION CATALOGUE & 3D ART PLATE STAGE
+         * SECTION III — PROJECTS & OPEN SOURCE
          * =================================================================== */}
         <SelectedWorksChapter />
 
         {/* ===================================================================
-         * FOLIO IV — OPEN-BOOK INTERACTIVE PROOF APPENDIX
+         * SECTION IV — INTERACTIVE TECHNICAL NOTES
          * =================================================================== */}
         <InteractiveAppendix />
 
         {/* ===================================================================
-         * FOLIO V — OPEN-BOOK ARCHIVAL LEDGER & PULL-OUT RESUME INSERTS
+         * SECTION V — MILESTONES & ROLE-FOCUSED RESUMES
          * =================================================================== */}
         <section id="record" className="section-band book-sheet">
           <div className="container space-y-10">
             <div className="folio-running-head">
-              <span className="num text-[12px] text-accent">Folio V / VI</span>
+              <span className="num text-[12px] text-accent">Section V / VI</span>
               <a
                 href="/Yashveer_Shukla_Resume.pdf"
                 target="_blank"
@@ -433,7 +550,7 @@ export function App() {
             </div>
 
             <div className="book-spread-grid items-start">
-              {/* VERSO PAGE: Chronological Honors & Venture Ledger */}
+              {/* VERSO PAGE: Chronological Milestones */}
               <div className="book-verso space-y-6">
                 <div className="space-y-2">
                   <div className="num text-[12px] text-muted">
@@ -460,7 +577,7 @@ export function App() {
                 </div>
               </div>
 
-              {/* RECTO PAGE: Five Pull-Out Discipline Resume Inserts */}
+              {/* RECTO PAGE: Five Role-Focused 1-Page Resumes */}
               <div className="book-recto space-y-6">
                 <div className="space-y-2">
                   <div className="num text-[12px] text-muted">
@@ -480,7 +597,7 @@ export function App() {
                     >
                       <div className="flex items-baseline gap-3 w-full">
                         <span className="num text-[12.5px] text-accent shrink-0">
-                          Insert {track.code}
+                          Track {track.code}
                         </span>
                         <span className="font-display text-[21px] sm:text-[24px] leading-tight text-ink group-hover:text-accent">
                           {track.title}
@@ -504,12 +621,24 @@ export function App() {
       </main>
 
       {/* =====================================================================
-       * FOLIO VI — THE BACK COVER: PER-GLYPH LIVING PROJECT PORTAL MONOGRAM
+       * SECTION VI — CONTACT & PER-GLYPH PROJECT PORTAL MONOGRAM
        * ===================================================================== */}
       <LivingGlyphColophon
         copiedEmail={copiedEmail}
         onCopyEmail={handleCopyEmail}
       />
+
+      {/* QUIET NON-BLOCKING BOTTOM-RIGHT COPY TOAST (Asymmetric 150ms exit) */}
+      {toastPhase !== 'closed' && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`copy-toast ${toastPhase === 'exiting' ? 'is-exiting' : ''}`}
+        >
+          <Check size={14} strokeWidth={1.8} className="text-accent shrink-0" aria-hidden="true" />
+          <span>Copied {CONTACT_EMAIL}</span>
+        </div>
+      )}
 
       <CommandPalette
         open={commandOpen}

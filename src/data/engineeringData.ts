@@ -23,7 +23,7 @@ export interface CaseStudyPlate {
 export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   {
     id: 'openelis',
-    plateRoman: 'Plate I',
+    plateRoman: 'Project I',
     code: '01',
     title: 'OpenELIS Global (Open Source)',
     role: 'Java 21 / Spring MVC Contributor',
@@ -50,7 +50,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'risk',
-    plateRoman: 'Plate II',
+    plateRoman: 'Project II',
     code: '02',
     title: 'Financial News NLP & Stress-Test Service',
     role: 'Backend & NLP Developer (S&P Global & CRISIL Finalist)',
@@ -75,7 +75,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'krishimitra',
-    plateRoman: 'Plate III',
+    plateRoman: 'Project III',
     code: '03',
     title: 'Krishimitra & AgriMonitor',
     role: 'Backend & ML Developer (SIH & 1st Place V-TAPP)',
@@ -100,7 +100,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'college',
-    plateRoman: 'Plate IV',
+    plateRoman: 'Project IV',
     code: '04',
     title: 'College Discovery Platform',
     role: 'Full-Stack Developer',
@@ -333,8 +333,8 @@ export interface CredentialRow {
 export const VERIFIED_CREDENTIALS: CredentialRow[] = [
   {
     year: '2026',
-    title: 'Open-Source Contributor, OpenELIS Global (PR #5553 — Approved)',
-    detail: 'Java 21 & Spring MVC backend validator fixes and MockMvc / Mockito unit tests approved by lead maintainer.',
+    title: 'Open-Source Contributor, OpenELIS Global (Issue #5552 & PR #5553)',
+    detail: 'Submitted Java 21 & Spring MVC backend validator fixes and 8 standalone MockMvc / Mockito unit tests targeting develop.',
   },
   {
     year: '2026',

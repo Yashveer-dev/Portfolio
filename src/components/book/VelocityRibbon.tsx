@@ -112,7 +112,7 @@ export const VelocityRibbon: React.FC = React.memo(() => {
         </span>
       </div>
 
-      <div className="overflow-hidden">
+      <div className="overflow-hidden py-1.5">
         <div
           ref={trackRef}
           className="flex w-max items-baseline whitespace-nowrap will-change-transform"
@@ -122,7 +122,7 @@ export const VelocityRibbon: React.FC = React.memo(() => {
               {RIBBON_ITEMS.map((item, idx) => (
                 <React.Fragment key={`${dup}-${item}`}>
                   <span
-                    className={`px-5 font-display text-[32px] sm:text-[46px] leading-none tracking-tight ${
+                    className={`px-5 font-display text-[32px] sm:text-[46px] leading-[1.24] tracking-tight ${
                       idx % 2 === 0 ? 'text-ink' : 'text-muted'
                     }`}
                   >

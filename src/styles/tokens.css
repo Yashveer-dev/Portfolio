@@ -53,7 +53,7 @@ html[data-theme="obsidian"] {
   --color-paper-3: oklch(18.8% 0.012 62);
   --color-ink: oklch(95.2% 0.009 78);
   --color-ink-2: oklch(78.5% 0.012 74);
-  --color-muted: oklch(62% 0.014 70);
+  --color-muted: oklch(69% 0.014 70);
   --color-rule: oklch(23.5% 0.012 62);
   --color-rule-2: oklch(34% 0.016 62);
 
@@ -69,7 +69,7 @@ html[data-theme="obsidian"] {
   --color-backcover-surface: oklch(14.5% 0.011 60);
   --color-backcover-ink: oklch(95.5% 0.009 78);
   --color-backcover-ink-2: oklch(77% 0.012 74);
-  --color-backcover-muted: oklch(58% 0.013 70);
+  --color-backcover-muted: oklch(68% 0.013 70);
   --color-backcover-rule: oklch(23% 0.012 60);
 
   --color-overlay: oklch(8% 0.008 62 / 0.86);
@@ -98,7 +98,7 @@ html[data-theme="paper"] {
   --color-paper-3: oklch(88.4% 0.017 78);
   --color-ink: oklch(15.2% 0.012 56);
   --color-ink-2: oklch(30.5% 0.014 56);
-  --color-muted: oklch(46% 0.014 58);
+  --color-muted: oklch(39% 0.014 58);
   --color-rule: oklch(82.5% 0.015 78);
   --color-rule-2: oklch(70% 0.018 75);
 

@@ -27,8 +27,8 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
         const track = trackRef.current;
         if (!track) return;
         const rect = track.getBoundingClientRect();
-        const total = Math.max(1, rect.height - window.innerHeight * 0.85);
-        const scrolled = -rect.top + window.innerHeight * 0.2;
+        const total = Math.max(1, rect.height - window.innerHeight * 0.62);
+        const scrolled = -rect.top + window.innerHeight * 0.35;
         const p = Math.min(1, Math.max(0, scrolled / total));
 
         if (progressBarRef.current) {
@@ -42,7 +42,7 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
           const start = (i / n) * 0.82;
           const end = start + 0.18;
           const local = Math.min(1, Math.max(0, (p - start) / (end - start)));
-          el.style.opacity = (0.14 + local * 0.86).toFixed(3);
+          el.style.opacity = (0.52 + local * 0.48).toFixed(3);
         }
       };
 
@@ -74,11 +74,11 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
       >
         <div className="thesis-sticky">
           <div className="container flex h-full flex-col justify-between py-10">
-            {/* Running Folio Header */}
+            {/* Running Section Header */}
             <div className="folio-running-head">
-              <span className="num text-[12px] text-accent">Folio II / VI</span>
+              <span className="num text-[12px] text-accent">Section II / VI</span>
               <div className="flex items-center gap-3">
-                <span className="text-[12.5px] text-muted">Engineering thesis</span>
+                <span className="text-[12.5px] text-muted">Engineering approach</span>
                 <div className="h-[2px] w-20 bg-rule overflow-hidden">
                   <div
                     ref={progressBarRef}
@@ -90,13 +90,13 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
             </div>
 
             {/* Open Book Spread: 38% Verso | Spine | 62% Recto */}
-            <div className="book-spread-grid my-auto py-8">
-              {/* VERSO PAGE: Live Rotating Horological Tensor Calibre + Marginalia */}
-              <div className="book-verso flex flex-col justify-between gap-8">
+            <div className="book-spread-grid my-auto py-6">
+              {/* VERSO PAGE: Engineering Focus + Key Metrics */}
+              <div className="book-verso flex flex-col justify-between gap-6">
                 <div className="space-y-1">
-                  <div className="num text-[12px] text-muted">Fig. 02, Invariant Calibre</div>
-                  <p className="text-[13.5px] text-ink-2 max-w-[30ch]">
-                    Vernier ring velocity tracks scroll inertia; cardinal square locks system bounds.
+                  <div className="num text-[12px] text-muted">Engineering focus</div>
+                  <p className="text-[13.5px] text-ink-2 max-w-[32ch]">
+                    Input validation, timeout fallbacks, and automated regression tests.
                   </p>
                 </div>
 
@@ -132,7 +132,7 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
                           wordRefs.current[idx] = el;
                         }}
                         className={token.accent ? 'text-accent' : 'text-ink'}
-                        style={{ opacity: 0.14 }}
+                        style={{ opacity: 0.52 }}
                       >
                         {token.word}
                       </span>
@@ -144,8 +144,8 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
             </div>
 
             <div className="flex items-baseline justify-between border-t border-rule pt-3 text-[12px] text-muted">
-              <span>Verso: Precision Calibre</span>
-              <span className="num">p. 02</span>
+              <span>Java 21, Python, and TypeScript</span>
+              <span className="num">02 / 06</span>
             </div>
           </div>
         </div>

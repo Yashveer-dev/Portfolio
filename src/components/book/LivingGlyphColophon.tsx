@@ -20,7 +20,7 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     char: 'Y',
     code: '01',
     title: 'Yashveer Shukla',
-    detail: 'CS Undergraduate at VIT-AP (2024 – 2028)',
+    detail: 'CS Undergraduate at VIT-AP (2024 to 2028)',
     image: '/portrait-dark.webp',
     href: 'https://www.linkedin.com/in/yashveer-dev/',
   },
@@ -37,16 +37,16 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     code: '03',
     title: 'Spring MVC & Java 21',
     detail: 'OpenELIS Global contributor (Issue #5552, PR #5553)',
-    image: '/captures/college.webp',
+    image: '/captures/openelis.webp',
     href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553',
   },
   {
     char: 'H',
     code: '04',
-    title: 'HIP & CUDA Study',
-    detail: 'AMD Certified ROCm Associate & C++20 practice kernels',
-    image: '/captures/aeropulse.webp',
-    href: 'https://github.com/Yashveer-dev',
+    title: 'HTTP REST & Prisma SQL',
+    detail: 'College Discovery decoupled Express + PostgreSQL API',
+    image: '/captures/college.webp',
+    href: 'https://github.com/Yashveer-dev/college-discovery',
   },
   {
     char: 'V',
@@ -61,7 +61,7 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     code: '06',
     title: 'Event & News NLP',
     detail: 'FastAPI + FinBERT (S&P Global & CRISIL 2026 Phase II)',
-    image: '/captures/college.webp',
+    image: '/captures/finbert.webp',
     href: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
   },
   {
@@ -69,7 +69,7 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     code: '07',
     title: 'Edge ONNX Krishimitra',
     detail: '<2.0s local CPU inference across 38 plant disease classes',
-    image: '/captures/college.webp',
+    image: '/captures/krishimitra.webp',
     href: 'https://github.com/Yashveer-dev/Krishimitra',
   },
   {
@@ -77,18 +77,14 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     code: '08',
     title: 'Real-Time AgriMonitor',
     detail: '1st Place Winner at V-TAPP 2026 (VIT-AP)',
-    image: '/captures/odin.webp',
+    image: '/captures/agrimonitor.webp',
     href: 'https://github.com/Yashveer-dev/agrimonitor',
   },
 ];
 
 /**
- * CHAPTER VI — THE BACK COVER: PER-GLYPH LIVING PORTAL WORDMARK
- * Inspired by @kopp / agencyhabitat.com Awwwards SOTD:
- * - Always renders in rich darkroom obsidian velvet (like the cloth back cover of a hardcover book)
- * - Sweeping the cursor across Y-A-S-H-V-E-E-R transforms each monumental letter into a living
- *   photographic window of Yashveer's work with trailing 520ms decay and a live telemetry readout!
- * - Zero clipped/chopped baselines, zero muddy blur smudges.
+ * SECTION VI — CONTACT & PER-GLYPH PROJECT PORTAL MONOGRAM
+ * Every letter Y-A-S-H-V-E-E-R opens its own authentic project plate.
  */
 export const LivingGlyphColophon: React.FC<{
   copiedEmail: boolean;
@@ -136,9 +132,9 @@ export const LivingGlyphColophon: React.FC<{
   return (
     <footer id="colophon" className="backcover-colophon">
       <div className="container space-y-12">
-        {/* Top Folio Bar */}
+        {/* Top Section Bar */}
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-backcover-rule pb-5 text-[13.5px] text-backcover-muted">
-          <span>Chapter VI, Back cover and direct dispatch</span>
+          <span>Section VI / VI: Contact &amp; direct links</span>
           <LiveClocks />
         </div>
 
@@ -154,18 +150,39 @@ export const LivingGlyphColophon: React.FC<{
                 onClick={onCopyEmail}
                 className="backcover-cta-primary"
               >
-                {copiedEmail ? (
-                  <Check size={15} strokeWidth={1.8} aria-hidden="true" />
-                ) : (
-                  <Copy size={15} strokeWidth={1.6} aria-hidden="true" />
-                )}
-                <span>
-                  {copiedEmail ? 'Copied to clipboard' : CONTACT_EMAIL}
+                <span className="icon-swap-slot" aria-hidden="true">
+                  <Copy
+                    size={15}
+                    strokeWidth={1.6}
+                    className={`icon-swap-glyph ${
+                      copiedEmail ? 'is-hidden' : 'is-visible'
+                    }`}
+                  />
+                  <Check
+                    size={15}
+                    strokeWidth={1.8}
+                    className={`icon-swap-glyph text-accent ${
+                      copiedEmail ? 'is-visible' : 'is-hidden'
+                    }`}
+                  />
                 </span>
+                <span>{CONTACT_EMAIL}</span>
+              </MagneticAction>
+
+              <MagneticAction
+                href="/resumes/02_Yashveer_Shukla_Backend_SWE.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="backcover-cta-quiet"
+              >
+                <span>Backend SWE Resume PDF</span>
+                <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
               </MagneticAction>
 
               <MagneticAction
                 href="https://github.com/Yashveer-dev"
+                target="_blank"
+                rel="noreferrer"
                 className="backcover-cta-quiet"
               >
                 <span>GitHub (@Yashveer-dev)</span>
@@ -218,7 +235,7 @@ export const LivingGlyphColophon: React.FC<{
               </a>
             </div>
             <div className="text-[13px] text-backcover-muted">
-              Vellore Institute of Technology (CS, 2024 to 2028) &nbsp;|&nbsp;{' '}
+              VIT-AP University (B.Tech CSE, 2024 to 2028) &nbsp;|&nbsp;{' '}
               <span className="num">{CONTACT_PHONE}</span>
             </div>
           </div>
@@ -237,18 +254,18 @@ export const LivingGlyphColophon: React.FC<{
               </div>
             ) : (
               <span className="text-backcover-muted">
-                Sweep across the monogram below to open each project portal
+                Hover across the letters below to preview each project
               </span>
             )}
             <span className="num text-[12px] text-backcover-muted">
-              8 interactive glyph portals
+              8 project portals
             </span>
           </div>
 
           {/* MONUMENTAL PER-GLYPH HOVER-TO-PHOTO WORDMARK (Y A S H V E E R) */}
           <div
             role="group"
-            aria-label="Interactive YASHVEER project portal monogram"
+            aria-label="Interactive YASHVEER project links"
             className="grid grid-cols-8 gap-1.5 sm:gap-3 pt-1"
           >
             {GLYPH_PORTALS.map((portal, idx) => {
@@ -259,21 +276,20 @@ export const LivingGlyphColophon: React.FC<{
                   href={portal.href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`${portal.title}: ${portal.detail}`}
                   onPointerEnter={() => activateGlyph(idx)}
                   onPointerLeave={() => releaseGlyph(idx)}
                   onFocus={() => activateGlyph(idx)}
                   onBlur={() => releaseGlyph(idx)}
                   className={`glyph-portal-cell ${isLit ? 'is-lit' : ''}`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="num absolute left-2 top-1.5 z-10 hidden sm:inline text-[10.5px] text-backcover-muted"
-                  >
+                  <span className="num absolute left-2 top-1.5 z-10 hidden sm:inline text-[10.5px] text-backcover-muted">
                     {portal.code}
                   </span>
-                  <span aria-hidden="true" className="glyph-portal-letter">
+                  <span className="glyph-portal-letter">
                     {portal.char}
+                  </span>
+                  <span className="visually-hidden">
+                    {`: ${portal.title}, ${portal.detail}`}
                   </span>
 
                   <span aria-hidden="true" className="glyph-portal-window">
