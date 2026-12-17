@@ -212,8 +212,8 @@ export const SelectedWorksChapter: React.FC = () => {
             {/* VERSO PAGE: Monumental Numbered Book Index */}
             <div className="book-verso space-y-8">
               <div className="space-y-2">
-                <div className="num text-[12px] text-muted">Exhibition Plates I to V</div>
-                <h2>Selected engineering works.</h2>
+                <div className="num text-[12px] text-muted">Projects 01 to 05</div>
+                <h2>Open source &amp; student projects.</h2>
               </div>
 
               <div className="divide-y divide-rule border-y border-rule">
@@ -262,7 +262,7 @@ export const SelectedWorksChapter: React.FC = () => {
                     className="btn-primary"
                   >
                     <BookOpen size={14} strokeWidth={1.6} aria-hidden="true" />
-                    <span>Open 4-beat dossier</span>
+                    <span>Read project notes</span>
                   </button>
 
                   {activePlate.href && (

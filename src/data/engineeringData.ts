@@ -129,10 +129,10 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'odin',
-    plateRoman: 'Plate V',
+    plateRoman: 'Project V',
     code: '05',
-    title: 'ODIN Systems',
-    role: 'Creator & Backend Developer',
+    title: 'ODIN Systems (Personal Project)',
+    role: 'Independent Student Project',
     year: '2026',
     domain: 'odinsystems.in',
     href: 'https://odinsystems.in',
@@ -333,32 +333,32 @@ export interface CredentialRow {
 export const VERIFIED_CREDENTIALS: CredentialRow[] = [
   {
     year: '2026',
-    title: 'Open-Source Contributor, OpenELIS Global (DIGI-UW/OpenELIS-Global-2)',
-    detail: 'Java 21 & Spring MVC backend validator fixes and MockMvc / Mockito unit tests (Issue #5552, PR #5553).',
+    title: 'Open-Source Contributor, OpenELIS Global (PR #5553 — Approved)',
+    detail: 'Java 21 & Spring MVC backend validator fixes and MockMvc / Mockito unit tests approved by lead maintainer.',
   },
   {
     year: '2026',
-    title: 'Phase II Finalist (2,000+ Teams), S&P Global & CRISIL Code to Connect',
+    title: 'Phase II Finalist (Case Study Round), S&P Global & CRISIL Code to Connect',
     detail: 'Built async FastAPI + ProsusAI/FinBERT financial news sentiment and portfolio stress-testing service.',
   },
   {
     year: '2026',
-    title: '1st Place Winner, Smart India AgriMonitor Hackathon at V-TAPP (VIT-AP)',
+    title: '1st Place, Smart India AgriMonitor Hackathon at V-TAPP (VIT-AP)',
     detail: 'Built 5-channel agricultural sensor telemetry and 4-tier threshold alert dashboard in MATLAB.',
   },
   {
     year: '2026',
-    title: 'Creator & Backend Developer, ODIN Systems (odinsystems.in)',
-    detail: 'Built WhatsApp booking/reminder webhooks, HMAC-SHA256 auth, and cached LLM API routes.',
+    title: 'Independent Student Project — ODIN Systems (odinsystems.in)',
+    detail: 'Built WhatsApp booking/reminder webhooks, HMAC-SHA256 auth, and TTL-cached LLM API routes.',
   },
   {
     year: '2025',
     title: 'Backend Developer Intern, PreneurX (Jun 2025 – Jul 2025)',
-    detail: 'Developed server-side REST endpoints integrated with React.js and handled cloud deployment.',
+    detail: 'Developed server-side REST endpoints integrated with React.js and assisted with cloud deployment.',
   },
   {
     year: '2024 – 2028',
-    title: 'B.Tech Computer Science & Engineering, VIT-AP University',
+    title: '3rd-Year B.Tech Computer Science Student, VIT-AP University',
     detail: 'AWS Academy Cloud Developing, Oracle Agentic AI Foundations Associate, AMD Certified ROCm Associate.',
   },
 ];

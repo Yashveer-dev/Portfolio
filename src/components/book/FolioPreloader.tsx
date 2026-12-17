@@ -4,7 +4,7 @@ const PRELOAD_ASSETS = [
   '/portrait-dark.webp',
   '/portrait-light.webp',
   '/captures/odin.webp',
-  '/captures/studio.webp',
+  '/captures/college.webp',
   '/captures/aeropulse.webp',
 ];
 
@@ -78,7 +78,7 @@ export const FolioPreloader: React.FC<{ onComplete: () => void }> = ({
       <div className="container flex h-full flex-col justify-between py-10">
         <div className="flex items-baseline justify-between gap-4 border-b border-rule pb-4 text-[13.5px] text-muted">
           <span className="wordmark text-[18px] text-ink">Yashveer Shukla</span>
-          <span>Engineering Monograph, Edition 2026</span>
+          <span>3rd-Year B.Tech CSE &middot; VIT-AP (&apos;28)</span>
         </div>
 
         <div className="my-auto py-8">
@@ -94,8 +94,8 @@ export const FolioPreloader: React.FC<{ onComplete: () => void }> = ({
         </div>
 
         <div className="flex items-baseline justify-between gap-4 border-t border-rule pt-4 text-[13px] text-muted">
-          <span>Six chapters: AI systems, wholesale risk, GPU compute</span>
-          <span className="num text-ink-2">Folio I to VI</span>
+          <span>Open source, backend APIs &amp; applied ML projects</span>
+          <span className="num text-ink-2">Portfolio</span>
         </div>
       </div>
     </div>

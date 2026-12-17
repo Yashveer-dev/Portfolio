@@ -165,7 +165,7 @@ export function App() {
               Yashveer Shukla
             </a>
             <span className="num hidden sm:inline text-[11.5px] text-accent">
-              Vol. 26
+              CSE &apos;28
             </span>
           </div>
 
@@ -250,13 +250,13 @@ export function App() {
           <InteractiveFieldCanvas theme={theme} />
 
           <div className="container relative z-10 flex flex-col justify-between gap-8 py-4">
-            {/* Top Architectural Specification Strip */}
+            {/* Top Specification Strip */}
             <div className="folio-running-head">
               <span className="num text-[12px] text-accent">
-                Folio I / VI: Frontispiece &amp; Title Page
+                Section I / VI: Overview
               </span>
               <div className="hidden md:flex items-center gap-6 text-[12.5px] text-muted">
-                <span>B.Tech CSE @ VIT-AP (&apos;28)</span>
+                <span>3rd-Year B.Tech CSE @ VIT-AP (&apos;28)</span>
                 <span className="num text-ink-2">Java 21 · Spring · Python · TypeScript</span>
               </div>
             </div>
@@ -295,15 +295,15 @@ export function App() {
                   <span aria-hidden="true" className="crop-mark crop-br" />
 
                   <div className="mb-2.5 flex items-baseline justify-between text-[11.5px] text-muted">
-                    <span className="num text-accent">Plate 00</span>
-                    <span>Author frontispiece</span>
+                    <span className="num text-accent">VIT-AP</span>
+                    <span>3rd-Year CSE Student</span>
                   </div>
 
                   <div className="portrait-plate aspect-[4/4.3]">
                     <img
                       ref={portraitImgRef}
                       src={portraitSrc}
-                      alt="Studio portrait of Yashveer Shukla, Founder at ODIN Systems and VISION Studios"
+                      alt="Yashveer Shukla, 3rd-year Computer Science student at VIT-AP University"
                       width={722}
                       height={722}
                       className="portrait-img"
@@ -338,7 +338,7 @@ export function App() {
                   />
 
                   <p className="lead">
-                    Computer Science undergraduate at VIT-AP (&apos;28) building backend services, REST APIs, and applied ML pipelines in Java 21, Spring, Python, TypeScript, and PostgreSQL. Open-source contributor to OpenELIS Global.
+                    3rd-year B.Tech Computer Science student at VIT-AP (&apos;28) learning and building backend services, REST APIs, and practical ML tools in Java 21, Spring, Python, TypeScript, and PostgreSQL. Open-source contributor to OpenELIS Global.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -346,7 +346,7 @@ export function App() {
                       onClick={() => jumpToSection('works')}
                       className="btn-primary"
                     >
-                      <span>Turn to exhibition plates</span>
+                      <span>Explore projects</span>
                       <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
                     </MagneticAction>
 
@@ -360,11 +360,11 @@ export function App() {
                   </div>
                 </div>
 
-                {/* Interactive Monograph Table of Contents with Dotted Book Leaders */}
+                {/* Interactive Table of Contents with Dotted Leaders */}
                 <div className="space-y-2 border-t border-rule pt-5">
                   <div className="flex items-baseline justify-between text-[12px] text-muted">
-                    <span>Table of contents</span>
-                    <span className="num">Six folios</span>
+                    <span>Sections</span>
+                    <span className="num">01 to 06</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
@@ -437,9 +437,9 @@ export function App() {
               <div className="book-verso space-y-6">
                 <div className="space-y-2">
                   <div className="num text-[12px] text-muted">
-                    Chronological ledger (2024 to 2026)
+                    Timeline (2024 to 2026)
                   </div>
-                  <h2>Verified competitive record.</h2>
+                  <h2>Milestones &amp; open source.</h2>
                 </div>
 
                 <div className="divide-y divide-rule border-y border-rule">
@@ -464,9 +464,9 @@ export function App() {
               <div className="book-recto space-y-6">
                 <div className="space-y-2">
                   <div className="num text-[12px] text-muted">
-                    Archival inserts 01 to 05
+                    Role-focused PDFs (01 to 05)
                   </div>
-                  <h2>One-page resumes by engineering track.</h2>
+                  <h2>One-page resumes by track.</h2>
                 </div>
 
                 <div className="divide-y divide-rule border-y border-rule">
