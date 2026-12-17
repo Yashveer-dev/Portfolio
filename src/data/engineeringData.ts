@@ -1,5 +1,5 @@
 export interface CaseStudyPlate {
-  id: 'openelis' | 'risk' | 'krishimitra' | 'college' | 'odin';
+  id: 'openelis' | 'krishimitra' | 'risk' | 'aeropulse' | 'odin';
   plateRoman: string;
   code: string;
   title: string;
@@ -49,83 +49,83 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     stack: ['Java 21', 'Spring MVC', 'Spring Validator', 'JUnit 4', 'Mockito', 'MockMvc'],
   },
   {
-    id: 'risk',
+    id: 'krishimitra',
     plateRoman: 'Project II',
     code: '02',
-    title: 'Financial News NLP & Stress-Test Service',
+    title: 'Krishimitra (Pan-India Flagship)',
+    role: 'Backend & ML Developer (1+ Year Build)',
+    year: '2026',
+    repoHref: 'https://github.com/Yashveer-dev/Krishimitra',
+    headlineMetric: '~21 ms',
+    metricContext: 'Local ONNX CPU inference · 12 Indian languages',
+    thesis:
+      'Pan-India agricultural advisory platform across 28 states with local CPU ONNX leaf disease detection, Open-Meteo weather, and a 12-language Indic chatbot.',
+    problem:
+      'Rural farmers need crop disease triage, localized weather, and subsidy guidance in their native Indian language without relying on heavy cloud GPUs.',
+    architecture:
+      'Built a threadpool-offloaded FastAPI backend running EfficientNet-B0 on ONNX Runtime (~21 ms p50 CPU latency, 55% confidence safety gate), live zero-key Open-Meteo meteorology across 66 districts in 28 states, and a 12-language Indic chatbot with script auto-detection, browser voice input, and pytest CI.',
+    invariants: [
+      '~20.7 ms p50 / ~26.8 ms p95 local ONNX CPU inference across 38 classes',
+      '12 Indian languages (Hindi, Odia, Telugu, Tamil, Bengali, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Assamese, English) + voice mic',
+      '10/10 automated pytest API & ONNX tests running in GitHub Actions CI',
+    ],
+    outcome:
+      'Scaled from a single-state SIH prototype to a 28-state Pan-India agricultural assistant alongside 1st Place Smart India AgriMonitor (V-TAPP 2026).',
+    stack: ['Python', 'FastAPI', 'ONNX Runtime', 'XGBoost', 'Open-Meteo', 'React', 'Pytest'],
+  },
+  {
+    id: 'risk',
+    plateRoman: 'Project III',
+    code: '03',
+    title: 'Financial News NLP & Stress-Test API',
     role: 'Backend & NLP Developer (S&P Global & CRISIL Finalist)',
     year: '2026',
     repoHref: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
-    headlineMetric: 'Phase II',
-    metricContext: 'Finalist out of 2,000+ teams',
+    headlineMetric: '11 / 11',
+    metricContext: 'Pytest suite green · Phase II Finalist',
     thesis:
-      'Async FastAPI service ingesting live financial news feeds through ProsusAI/FinBERT to score sentiment and simulate portfolio drawdowns.',
+      'Async FastAPI + Pydantic V2 service ingesting live financial news feeds through ProsusAI/FinBERT to score sentiment and simulate portfolio drawdowns.',
     problem:
-      'Manual risk spreadsheets lag behind live macro news events and provide inconsistent sentiment scoring across breaking headlines.',
+      'Manual risk spreadsheets lag behind breaking macro headlines and provide inconsistent sentiment scoring across global wires.',
     architecture:
-      'Built an asynchronous FastAPI + Pydantic V2 pipeline pulling GDELT 2.0, Finnhub, NewsAPI, and RSS feeds, classifying sentiment polarity with ProsusAI/FinBERT, and running scenario shock calculations across a 5-asset portfolio model.',
+      'Built an async FastAPI pipeline pulling Google News RSS and GDELT 2.0 feeds (5-min TTL cache), scoring sentiment via HuggingFace FinBERT API with transparent lexicon fallback, and running scenario shock simulations across a 5-asset portfolio.',
     invariants: [
-      'Schema-validated news ingestion across 4 external market data feeds',
-      'Simulates mark-to-market drawdowns (-8.97% severe scenario) and PD shifts',
-      'Served to both a Streamlit analytics view and a React/Three.js dashboard',
+      'Explicit scoring_engine reporting (ProsusAI/finbert-hf-api vs financial_lexicon)',
+      'Models Expected Loss (EL = EAD * PD * LGD) and sovereign safe-haven shifts',
+      '11/11 pytest unit & TestClient API tests verified in GitHub Actions CI',
     ],
     outcome:
-      'Reached the National Case Study Round (Phase II out of 2,000+ teams) in S&P Global and CRISIL Code to Connect 2026.',
-    stack: ['Python', 'FastAPI', 'Pydantic V2', 'ProsusAI/FinBERT', 'React', 'TypeScript'],
+      'Reached the Case Study Round (Phase II) in S&P Global and CRISIL Code to Connect 2026.',
+    stack: ['Python', 'FastAPI', 'Pydantic V2', 'ProsusAI/FinBERT', 'React', 'Pytest'],
   },
   {
-    id: 'krishimitra',
-    plateRoman: 'Project III',
-    code: '03',
-    title: 'Krishimitra & AgriMonitor',
-    role: 'Backend & ML Developer (SIH & 1st Place V-TAPP)',
-    year: '2026',
-    repoHref: 'https://github.com/Yashveer-dev/Krishimitra',
-    headlineMetric: '<2.0 s',
-    metricContext: 'Local ONNX CPU inference (38 classes)',
-    thesis:
-      'Offline-capable bilingual crop disease classification and multi-sensor agricultural alert dashboards built for low-connectivity field use.',
-    problem:
-      'Cloud-only vision endpoints fail when rural mobile data drops, leaving users without plant disease diagnostics or threshold alerts.',
-    architecture:
-      'Exported an EfficientNet-B0 model to ONNX Runtime for sub-2-second local CPU inference across 38 plant disease classes with a rule-based fallback questionnaire, alongside a 5-channel MATLAB sensor alert dashboard.',
-    invariants: [
-      'Sub-2.0-second local ONNX Runtime CPU inference without internet access',
-      'Bilingual English and Odia interface paired with weather and mandi REST APIs',
-      '1st Place Winner at V-TAPP 2026 (VIT-AP) for 4-tier sensor threshold triage',
-    ],
-    outcome:
-      'Won 1st Place at V-TAPP 2026 for Smart India AgriMonitor and shipped the full bilingual Krishimitra repository for Smart India Hackathon.',
-    stack: ['Python', 'ONNX Runtime', 'EfficientNet-B0', 'FastAPI', 'React', 'MATLAB'],
-  },
-  {
-    id: 'college',
+    id: 'aeropulse',
     plateRoman: 'Project IV',
     code: '04',
-    title: 'College Discovery Platform',
-    role: 'Full-Stack Developer',
+    title: 'AeroPulse Air Quality Dashboard',
+    role: 'Frontend Developer',
     year: '2026',
-    domain: 'college-discovery-bice.vercel.app',
-    href: 'https://college-discovery-bice.vercel.app/',
-    repoHref: 'https://github.com/Yashveer-dev/college-discovery',
-    image: '/captures/college.webp',
-    alt: 'College Discovery university comparison web application',
-    headlineMetric: 'REST + SQL',
-    metricContext: 'Decoupled Express + PostgreSQL API',
+    domain: 'aero-pulse-one.vercel.app',
+    href: 'https://aero-pulse-one.vercel.app',
+    repoHref: 'https://github.com/Yashveer-dev/AeroPulse',
+    image: '/captures/aeropulse.webp',
+    alt: 'AeroPulse live air quality and pollutant dashboard',
+    headlineMetric: '5 feeds',
+    metricContext: 'Open-Meteo pollutant vectors live',
     thesis:
-      'Decoupled full-stack web application for filtering, comparing, and bookmarking Indian universities side by side.',
+      'Interactive air-quality dashboard visualizing live Open-Meteo chemical pollutant feeds across city stations with deterministic fallbacks.',
     problem:
-      'Students comparing tuition fees, placement medians, and intake metrics normally bounce across dozens of unstructured brochure PDFs.',
+      'Raw AQI numbers rarely explain hourly pollutant composition (PM2.5, NO2, O3, SO2, CO) or outdoor exposure windows clearly.',
     architecture:
-      'Built a normalized PostgreSQL schema managed with Prisma ORM behind an Express REST API with stateless JWT authentication, consumed by a typed Next.js and Tailwind CSS frontend.',
+      'Built a React and TypeScript dashboard with custom SVG telemetry dials streaming Open-Meteo chemical feeds and deterministic health-advisory fallbacks.',
     invariants: [
-      'Normalized PostgreSQL + Prisma relational schema for multi-criteria filtering',
-      'Stateless JWT authentication with CORS-scoped Express endpoints',
-      'Persisted side-by-side comparison matrices across user sessions',
+      'Live multi-pollutant polling from Open-Meteo without API key lock-in',
+      'Deterministic health-advisory fallback when optional LLM calls are absent',
+      'Deployed live on Vercel at aero-pulse-one.vercel.app',
     ],
     outcome:
-      'Deployed live across Vercel and Render with full TypeScript client-server type safety.',
-    stack: ['TypeScript', 'Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
+      'Deployed live at aero-pulse-one.vercel.app.',
+    stack: ['React', 'TypeScript', 'SVG Telemetry', 'Open-Meteo API', 'Tailwind CSS'],
   },
   {
     id: 'odin',
@@ -373,12 +373,10 @@ export interface ExternalEndpoint {
 
 export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
   { label: 'OpenELIS Global PR #5553', note: 'github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', category: 'repo', keywords: 'java 21 spring mvc validator mockmvc junit open source' },
-  { label: 'Financial Risk Engine repo', note: 'github.com/Yashveer-dev/Financial-Risk-Engine', href: 'https://github.com/Yashveer-dev/Financial-Risk-Engine', category: 'repo', keywords: 'finbert nlp fastapi s&p crisil stress' },
-  { label: 'Krishimitra repo', note: 'github.com/Yashveer-dev/Krishimitra', href: 'https://github.com/Yashveer-dev/Krishimitra', category: 'repo', keywords: 'onnx xgboost sih odia edge ml' },
-  { label: 'College Discovery repo', note: 'github.com/Yashveer-dev/college-discovery', href: 'https://github.com/Yashveer-dev/college-discovery', category: 'repo', keywords: 'nextjs prisma neon postgresql express jwt' },
+  { label: 'Krishimitra (Pan-India 12-Language)', note: 'github.com/Yashveer-dev/Krishimitra', href: 'https://github.com/Yashveer-dev/Krishimitra', category: 'repo', keywords: 'onnx xgboost pan-india 12 languages hindi odia telugu tamil fastapi pytest' },
+  { label: 'Financial Risk Engine repo', note: 'github.com/Yashveer-dev/Financial-Risk-Engine', href: 'https://github.com/Yashveer-dev/Financial-Risk-Engine', category: 'repo', keywords: 'finbert nlp fastapi s&p crisil stress pytest' },
   { label: 'Smart India AgriMonitor repo', note: 'github.com/Yashveer-dev/agrimonitor', href: 'https://github.com/Yashveer-dev/agrimonitor', category: 'repo', keywords: 'matlab vtapp winner sensor telemetry' },
-  { label: 'AeroPulse repo', note: 'github.com/Yashveer-dev/AeroPulse', href: 'https://github.com/Yashveer-dev/AeroPulse', category: 'repo', keywords: 'react typescript threejs open-meteo' },
-  { label: 'College Discovery live', note: 'college-discovery-bice.vercel.app', href: 'https://college-discovery-bice.vercel.app/', category: 'venture', keywords: 'nextjs prisma postgresql app' },
+  { label: 'AeroPulse live', note: 'aero-pulse-one.vercel.app', href: 'https://aero-pulse-one.vercel.app', category: 'venture', keywords: 'react typescript svg open-meteo' },
   { label: 'ODIN Systems live', note: 'odinsystems.in', href: 'https://odinsystems.in', category: 'venture', keywords: 'whatsapp webhooks mcp gemini hmac cache' },
   ...RESUME_TRACKS.map((r) => ({
     label: `Resume ${r.code}: ${r.title}`,

@@ -100,27 +100,27 @@ if (batchTest != null && !JSONUtils.isEmpty(batchTest)) {
       <div className="border border-rule-2 bg-paper p-6 space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
           <span className="text-[13px] text-muted">
-            Offline ONNX EfficientNet-B0 + 5-channel MATLAB hazard triage
+            Pan-India ONNX EfficientNet-B0 (~21 ms CPU) + 12 Indian languages
           </span>
-          <span className="num text-[14px] text-accent">1st Place V-TAPP 2026</span>
+          <span className="num text-[14px] text-accent">28 States · 10/10 Pytest</span>
         </div>
         <div className="grid grid-cols-3 gap-4 pt-1">
           <div className="border-l border-accent pl-3">
-            <div className="text-[12px] text-muted">Pathologies</div>
-            <div className="num mt-1 text-[26px] text-ink">38</div>
+            <div className="text-[12px] text-muted">CPU p50</div>
+            <div className="num mt-1 text-[26px] text-ink">21 ms</div>
           </div>
           <div className="border-l border-rule-2 pl-3">
-            <div className="text-[12px] text-muted">Districts</div>
-            <div className="num mt-1 text-[26px] text-ink">30</div>
+            <div className="text-[12px] text-muted">States</div>
+            <div className="num mt-1 text-[26px] text-ink">28</div>
           </div>
           <div className="border-l border-rule-2 pl-3">
-            <div className="text-[12px] text-muted">Ensemble</div>
-            <div className="num mt-1 text-[26px] text-ink">65/35</div>
+            <div className="text-[12px] text-muted">Languages</div>
+            <div className="num mt-1 text-[26px] text-ink">12</div>
           </div>
         </div>
         <pre className="code-specimen !p-3.5">
-          <code>{`onnx_session.run(['disease_logits'], {'rgb_tensor': crop_frame}) # < 1.85s CPU
-yield_pred = 0.65 * xgb_district.predict(x) + 0.35 * rf_soil.predict(x)`}</code>
+          <code>{`outputs = onnx_session.run([out_name], {in_name: rgb_tensor}) # ~20.7 ms p50 CPU
+lang = detect_indian_language(query) # hi | or | te | ta | bn | mr | gu | pa | kn | ml | as | en`}</code>
         </pre>
       </div>
     );

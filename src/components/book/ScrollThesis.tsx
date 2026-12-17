@@ -113,11 +113,11 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
                   </div>
                   <div>
                     <dt className="text-[12px] text-muted">Local ONNX CPU</dt>
-                    <dd className="num mt-0.5 text-[20px] text-ink">&lt;2.0 sec</dd>
+                    <dd className="num mt-0.5 text-[20px] text-ink">~21 ms</dd>
                   </div>
                   <div>
-                    <dt className="text-[12px] text-muted">S&amp;P / CRISIL &apos;26</dt>
-                    <dd className="num mt-0.5 text-[20px] text-ink">Phase II</dd>
+                    <dt className="text-[12px] text-muted">Indic languages</dt>
+                    <dd className="num mt-0.5 text-[20px] text-ink">12 + Voice</dd>
                   </div>
                 </dl>
               </div>

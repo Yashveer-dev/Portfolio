@@ -18,11 +18,9 @@ LinkedIn: https://www.linkedin.com/in/yashveer-dev/
 1. Financial Risk Engine (https://github.com/Yashveer-dev/Financial-Risk-Engine)
    - Recognition: Phase II Finalist (2,000+ teams), S&P Global & CRISIL Code to Connect 2026
    - Stack: Python, FastAPI, Pydantic V2, ProsusAI/FinBERT, React, TypeScript, Streamlit
-2. Krishimitra (https://github.com/Yashveer-dev/Krishimitra)
-   - Stack: Python, FastAPI, ONNX Runtime (EfficientNet-B0, <2s local CPU inference across 38 classes), XGBoost/scikit-learn, React
-3. College Discovery (https://college-discovery-bice.vercel.app/ | https://github.com/Yashveer-dev/college-discovery)
-   - Stack: TypeScript, Next.js, Express REST API, PostgreSQL (Neon), Prisma ORM, JWT
-4. Smart India AgriMonitor (https://github.com/Yashveer-dev/agrimonitor)
+2. Krishimitra — Pan-India Flagship (https://github.com/Yashveer-dev/Krishimitra)
+   - Stack: Python, FastAPI, ONNX Runtime (EfficientNet-B0, ~21ms p50 CPU inference across 38 classes with 55% safety gate), 12-language Indic chatbot + voice, Open-Meteo across 66 districts in 28 Indian states, React, Pytest CI
+3. Smart India AgriMonitor (https://github.com/Yashveer-dev/agrimonitor)
    - Recognition: 1st Place Winner, V-TAPP 2026 (VIT-AP)
    - Stack: MATLAB, multi-sensor telemetry, 4-tier threshold alert dashboard
 5. AeroPulse (https://aero-pulse-one.vercel.app | https://github.com/Yashveer-dev/AeroPulse)
