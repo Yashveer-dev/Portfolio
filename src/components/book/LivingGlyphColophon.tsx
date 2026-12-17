@@ -43,10 +43,10 @@ const GLYPH_PORTALS: GlyphPortal[] = [
   {
     char: 'H',
     code: '04',
-    title: 'HTTP REST & Prisma SQL',
-    detail: 'College Discovery decoupled Express + PostgreSQL API',
-    image: '/captures/college.webp',
-    href: 'https://github.com/Yashveer-dev/college-discovery',
+    title: 'Hindi & 11 Indic Voices',
+    detail: 'KrishiMitra 12-language Kisan Sahayak + GPS locator',
+    image: '/captures/krishimitra.webp',
+    href: 'https://yashveer-dev.github.io/Krishimitra/',
   },
   {
     char: 'V',
@@ -60,17 +60,17 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     char: 'E',
     code: '06',
     title: 'Event & News NLP',
-    detail: 'FastAPI + FinBERT (S&P Global & CRISIL 2026 Phase II)',
+    detail: 'Live 3D Risk Globe · FastAPI + FinBERT (S&P & CRISIL Phase II)',
     image: '/captures/finbert.webp',
-    href: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
+    href: 'https://yashveer-dev.github.io/Financial-Risk-Engine/',
   },
   {
     char: 'E',
     code: '07',
     title: 'Edge ONNX Krishimitra',
-    detail: '<2.0s local CPU inference across 38 plant disease classes',
+    detail: '~21 ms CPU inference · 28 States · 74 Districts Live',
     image: '/captures/krishimitra.webp',
-    href: 'https://github.com/Yashveer-dev/Krishimitra',
+    href: 'https://yashveer-dev.github.io/Krishimitra/',
   },
   {
     char: 'R',
@@ -192,14 +192,30 @@ export const LivingGlyphColophon: React.FC<{
           </div>
 
           <div className="lg:col-span-5 flex flex-col lg:items-end justify-between gap-3 text-[14px]">
-            <div className="flex flex-wrap lg:justify-end gap-x-6 gap-y-2 text-backcover-ink-2">
+            <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-2 text-backcover-ink-2">
               <a
-                href="https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553"
+                href="https://yashveer-dev.github.io/Krishimitra/"
                 target="_blank"
                 rel="noreferrer"
                 className="no-underline hover:text-backcover-ink"
               >
-                OpenELIS PR #5553
+                Krishimitra Live
+              </a>
+              <a
+                href="https://yashveer-dev.github.io/Financial-Risk-Engine/"
+                target="_blank"
+                rel="noreferrer"
+                className="no-underline hover:text-backcover-ink"
+              >
+                Risk Engine Live
+              </a>
+              <a
+                href="https://aero-pulse-one.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="no-underline hover:text-backcover-ink"
+              >
+                AeroPulse Live
               </a>
               <a
                 href="https://odinsystems.in"
@@ -208,6 +224,14 @@ export const LivingGlyphColophon: React.FC<{
                 className="no-underline hover:text-backcover-ink"
               >
                 odinsystems.in
+              </a>
+              <a
+                href="https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553"
+                target="_blank"
+                rel="noreferrer"
+                className="no-underline hover:text-backcover-ink"
+              >
+                OpenELIS PR #5553
               </a>
               <a
                 href="https://github.com/Yashveer-dev"

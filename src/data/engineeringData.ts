@@ -45,7 +45,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
       'Verified with 8 standalone MockMvc + Mockito unit tests and Spotless formatting',
     ],
     outcome:
-      'Filed upstream issue #5552 and submitted surgical fix + regression test suite in PR #5553 targeting develop across the 4,447-class Java 21 / Spring codebase.',
+      'Filed upstream issue #5552 and submitted surgical fix + regression test suite in PR #5553 (approved by lead maintainer) targeting develop across the 4,447-class Java 21 / Spring codebase.',
     stack: ['Java 21', 'Spring MVC', 'Spring Validator', 'JUnit 4', 'Mockito', 'MockMvc'],
   },
   {
@@ -58,14 +58,16 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     domain: 'yashveer-dev.github.io/Krishimitra',
     href: 'https://yashveer-dev.github.io/Krishimitra/',
     repoHref: 'https://github.com/Yashveer-dev/Krishimitra',
+    image: '/captures/krishimitra.webp',
+    alt: 'KrishiMitraAI Pan-India crop health, live Open-Meteo weather, and 12-language farmer portal',
     headlineMetric: '~21 ms',
-    metricContext: 'Local ONNX CPU inference · 12 Indian languages',
+    metricContext: 'Local ONNX CPU inference · 28 States · 12 Languages',
     thesis:
-      'Pan-India agricultural advisory platform across 28 states with local CPU ONNX leaf disease detection, Open-Meteo weather, and a 12-language Indic chatbot.',
+      'Pan-India agricultural advisory portal across all 28 states (74 districts) with 1-tap GPS farm locator, local CPU ONNX leaf disease detection, 5-day Open-Meteo weather, and a 12-language Indic voice chatbot.',
     problem:
-      'Rural farmers need crop disease triage, localized weather, and subsidy guidance in their native Indian language without relying on heavy cloud GPUs.',
+      'Rural farmers need crop disease triage, localized weather, mandi income estimates, and subsidy guidance in their native Indian language without relying on heavy cloud GPUs.',
     architecture:
-      'Built a threadpool-offloaded FastAPI backend running EfficientNet-B0 on ONNX Runtime (~21 ms p50 CPU latency, 55% confidence safety gate), live zero-key Open-Meteo meteorology across 66 districts in 28 states, and a 12-language Indic chatbot with script auto-detection, browser voice input, and pytest CI.',
+      'Built a threadpool-offloaded FastAPI backend running EfficientNet-B0 on ONNX Runtime (~21 ms p50 CPU latency, 55% confidence safety gate), Haversine GPS nearest-district matching and live zero-key 5-day Open-Meteo meteorology across 74 districts in 28 states, Acre/Hectare/Bigha yield & mandi revenue estimation, and a 12-language Indic chatbot with script auto-detection, browser voice input, and pytest CI.',
     invariants: [
       '~20.7 ms p50 / ~26.8 ms p95 local ONNX CPU inference across 38 classes',
       '12 Indian languages (Hindi, Odia, Telugu, Tamil, Bengali, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Assamese, English) + voice mic',

@@ -3,28 +3,29 @@
 Name: Yashveer Shukla
 Education: B.Tech Computer Science & Engineering, VIT-AP University (2024–2028)
 Email: yashveer.shukla.2006@gmail.com
+Portfolio: https://portfolio-yvs.vercel.app
 GitHub: https://github.com/Yashveer-dev
 LinkedIn: https://www.linkedin.com/in/yashveer-dev/
 
 ## Open Source
 - OpenELIS Global (https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553 | Issue #5552):
-  Java 21 & Spring MVC contributor to an open-source clinical laboratory information system deployed across 25+ countries. Fixed unhandled NullPointerException and ClassCastException validation failures in BatchTestReassignmentFormValidator and added standalone MockMvc + Mockito JUnit regression tests.
+  Java 21 & Spring MVC contributor (PR #5553 approved by maintainer) to an open-source clinical laboratory information system deployed across 25+ countries. Fixed unhandled NullPointerException and ClassCastException validation failures in BatchTestReassignmentFormValidator and added standalone MockMvc + Mockito JUnit regression tests.
 
 ## Experience
-- ODIN Systems (https://odinsystems.in): Creator & Backend Developer (Nov 2026 – Present). Built WhatsApp booking and reminder web services in TypeScript/Next.js with HMAC-SHA256 session auth, sliding-window IP rate limiting, Zod validation, 30-minute TTL cached LLM calls with deterministic fallback, and a Node.js MCP tool server.
+- ODIN Systems (https://odinsystems.in): Independent Student Project (Nov 2026 – Present). Built WhatsApp booking and reminder web services in TypeScript/Next.js with HMAC-SHA256 session auth, sliding-window IP rate limiting, Zod validation, 30-minute TTL cached LLM calls with deterministic fallback, and a Node.js MCP tool server.
 - PreneurX: Backend Developer Intern (Jun 2025 – Jul 2025). Built server-side REST APIs integrated with React.js and handled cloud deployment.
 
-## Selected Repositories
-1. Financial Risk Engine (https://github.com/Yashveer-dev/Financial-Risk-Engine)
-   - Recognition: Phase II Finalist (2,000+ teams), S&P Global & CRISIL Code to Connect 2026
-   - Stack: Python, FastAPI, Pydantic V2, ProsusAI/FinBERT, React, TypeScript, Streamlit
-2. Krishimitra — Pan-India Flagship (https://github.com/Yashveer-dev/Krishimitra)
-   - Stack: Python, FastAPI, ONNX Runtime (EfficientNet-B0, ~21ms p50 CPU inference across 38 classes with 55% safety gate), 12-language Indic chatbot + voice, Open-Meteo across 66 districts in 28 Indian states, React, Pytest CI
-3. Smart India AgriMonitor (https://github.com/Yashveer-dev/agrimonitor)
+## Live Applications & Repositories
+1. Krishimitra — Pan-India Crop Health & Farmer Advisory Portal (Live: https://yashveer-dev.github.io/Krishimitra/ | Repo: https://github.com/Yashveer-dev/Krishimitra)
+   - Stack: Python, FastAPI, ONNX Runtime (EfficientNet-B0, ~21ms p50 CPU inference across 38 classes with 55% safety gate), 12-language Indic chatbot + voice, 1-tap GPS farm locator & 5-day Open-Meteo weather across 74 districts in all 28 Indian states, React, Pytest CI
+2. Financial Risk Engine — News NLP & 3D Contagion Globe (Live: https://yashveer-dev.github.io/Financial-Risk-Engine/ | Repo: https://github.com/Yashveer-dev/Financial-Risk-Engine)
+   - Recognition: Phase II Finalist, S&P Global & CRISIL Code to Connect 2026
+   - Stack: Python, FastAPI, Pydantic V2, ProsusAI/FinBERT, React, TypeScript, Three.js, Streamlit, Pytest CI
+3. AeroPulse — Real-Time Air Quality & Pollutant Dashboard (Live: https://aero-pulse-one.vercel.app | Repo: https://github.com/Yashveer-dev/AeroPulse)
+   - Stack: React, TypeScript, SVG Telemetry, Open-Meteo API
+4. Smart India AgriMonitor (Repo: https://github.com/Yashveer-dev/agrimonitor)
    - Recognition: 1st Place Winner, V-TAPP 2026 (VIT-AP)
    - Stack: MATLAB, multi-sensor telemetry, 4-tier threshold alert dashboard
-5. AeroPulse (https://aero-pulse-one.vercel.app | https://github.com/Yashveer-dev/AeroPulse)
-   - Stack: React, TypeScript, Three.js, Open-Meteo API
 
 ## 1-Page Resumes (Direct PDF Links)
 - Primary Backend SWE: /Yashveer_Shukla_Resume.pdf

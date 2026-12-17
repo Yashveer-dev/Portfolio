@@ -200,7 +200,7 @@ export const InteractiveAppendix: React.FC = () => {
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-3">
                   <div>
                     <div className="num text-[12px] text-accent">
-                      OpenELIS Global: Issue #5552 &amp; PR #5553 (Open, 8/8 MockMvc green)
+                      OpenELIS Global: Issue #5552 &amp; PR #5553 (Approved, 8/8 MockMvc green)
                     </div>
                     <h3 className="mt-0.5">
                       BatchTestReassignmentFormValidator edge cases
@@ -307,15 +307,26 @@ export const InteractiveAppendix: React.FC = () => {
                     </h3>
                   </div>
 
-                  <a
-                    href="https://github.com/Yashveer-dev/Financial-Risk-Engine"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="folio-tab no-underline"
-                  >
-                    <span>Repository</span>
-                    <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href="https://yashveer-dev.github.io/Financial-Risk-Engine/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="folio-tab no-underline"
+                    >
+                      <span>Live 3D Globe</span>
+                      <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://github.com/Yashveer-dev/Financial-Risk-Engine"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="folio-tab no-underline"
+                    >
+                      <span>Repository</span>
+                      <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
 
                 <div className="border border-rule-2 bg-paper p-5 space-y-4">
