@@ -55,6 +55,8 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     title: 'Krishimitra (Pan-India Flagship)',
     role: 'Backend & ML Developer (1+ Year Build)',
     year: '2026',
+    domain: 'yashveer-dev.github.io/Krishimitra',
+    href: 'https://yashveer-dev.github.io/Krishimitra/',
     repoHref: 'https://github.com/Yashveer-dev/Krishimitra',
     headlineMetric: '~21 ms',
     metricContext: 'Local ONNX CPU inference · 12 Indian languages',
@@ -80,6 +82,8 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     title: 'Financial News NLP & Stress-Test API',
     role: 'Backend & NLP Developer (S&P Global & CRISIL Finalist)',
     year: '2026',
+    domain: 'yashveer-dev.github.io/Financial-Risk-Engine',
+    href: 'https://yashveer-dev.github.io/Financial-Risk-Engine/',
     repoHref: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
     headlineMetric: '11 / 11',
     metricContext: 'Pytest suite green · Phase II Finalist',
@@ -373,7 +377,9 @@ export interface ExternalEndpoint {
 
 export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
   { label: 'OpenELIS Global PR #5553', note: 'github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', category: 'repo', keywords: 'java 21 spring mvc validator mockmvc junit open source' },
-  { label: 'Krishimitra (Pan-India 12-Language)', note: 'github.com/Yashveer-dev/Krishimitra', href: 'https://github.com/Yashveer-dev/Krishimitra', category: 'repo', keywords: 'onnx xgboost pan-india 12 languages hindi odia telugu tamil fastapi pytest' },
+  { label: 'Krishimitra live app', note: 'yashveer-dev.github.io/Krishimitra', href: 'https://yashveer-dev.github.io/Krishimitra/', category: 'venture', keywords: 'pan-india 12 languages hindi odia telugu tamil live weather' },
+  { label: 'Krishimitra repo', note: 'github.com/Yashveer-dev/Krishimitra', href: 'https://github.com/Yashveer-dev/Krishimitra', category: 'repo', keywords: 'onnx xgboost pan-india 12 languages fastapi pytest' },
+  { label: 'Financial Risk Engine live 3D Globe', note: 'yashveer-dev.github.io/Financial-Risk-Engine', href: 'https://yashveer-dev.github.io/Financial-Risk-Engine/', category: 'venture', keywords: 'riskglobe webgl threejs finbert live' },
   { label: 'Financial Risk Engine repo', note: 'github.com/Yashveer-dev/Financial-Risk-Engine', href: 'https://github.com/Yashveer-dev/Financial-Risk-Engine', category: 'repo', keywords: 'finbert nlp fastapi s&p crisil stress pytest' },
   { label: 'Smart India AgriMonitor repo', note: 'github.com/Yashveer-dev/agrimonitor', href: 'https://github.com/Yashveer-dev/agrimonitor', category: 'repo', keywords: 'matlab vtapp winner sensor telemetry' },
   { label: 'AeroPulse live', note: 'aero-pulse-one.vercel.app', href: 'https://aero-pulse-one.vercel.app', category: 'venture', keywords: 'react typescript svg open-meteo' },
