@@ -12,7 +12,7 @@ interface CommandPaletteProps {
 const CHAPTER_JUMPS = [
   { label: 'Section I: Overview & Portrait', note: 'Section I', id: 'cover', keywords: 'cover hero portrait yashveer' },
   { label: 'Section II: Engineering Approach', note: 'Section II', id: 'thesis', keywords: 'approach validation testing metrics' },
-  { label: 'Section III: Projects & Open Source', note: 'Section III', id: 'works', keywords: 'works openelis java spring risk college krishimitra odin' },
+  { label: 'Section III: Projects & Open Source', note: 'Section III', id: 'works', keywords: 'works openelis java spring risk krishimitra aeropulse odin' },
   { label: 'Section IV: Technical Notes', note: 'Section IV', id: 'lab', keywords: 'lab notes mcp cache stress cuda rocm' },
   { label: 'Section V: Record & Five Resumes', note: 'Section V', id: 'record', keywords: 'record resumes cv pdf honors vit' },
   { label: 'Section VI: Contact & Direct Links', note: 'Section VI', id: 'colophon', keywords: 'contact email github linkedin llms' },

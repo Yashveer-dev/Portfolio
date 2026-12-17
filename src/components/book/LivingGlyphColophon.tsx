@@ -139,7 +139,7 @@ export const LivingGlyphColophon: React.FC<{
         </div>
 
         {/* Asymmetric Dispatch Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-end justify-between gap-10">
+        <div data-reveal="true" className="grid grid-cols-1 lg:grid-cols-12 items-end justify-between gap-10">
           <div className="lg:col-span-7 space-y-5">
             <h2 className="text-backcover-ink">
               Open to backend &amp; software engineering internships and open-source collaboration.
@@ -266,10 +266,13 @@ export const LivingGlyphColophon: React.FC<{
         </div>
 
         {/* Interactive Per-Glyph Portal Readout Bar */}
-        <div className="space-y-4 pt-4">
+        <div data-reveal="delay-1" className="space-y-4 pt-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-backcover-rule pt-4 text-[13px]">
             {activePortal ? (
-              <div className="flex flex-wrap items-baseline gap-3">
+              <div
+                key={activePortal.code}
+                className="stage-readout-enter flex flex-wrap items-baseline gap-3"
+              >
                 <span className="num text-accent">[{activePortal.code}/08]</span>
                 <span className="font-medium text-backcover-ink">
                   {activePortal.title}

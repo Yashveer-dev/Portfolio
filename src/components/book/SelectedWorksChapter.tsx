@@ -214,6 +214,7 @@ export const SelectedWorksChapter: React.FC = () => {
           </div>
         </div>
 
+        <div data-reveal="true">
         {viewMode === 'spread' ? (
           /* OPEN BOOK SPREAD: VERSO INDEX | SPINE | RECTO ART PLATE */
           <div className="book-spread-grid items-start">
@@ -440,6 +441,7 @@ export const SelectedWorksChapter: React.FC = () => {
             ))}
           </div>
         )}
+        </div>
       </div>
 
       {/* SLIDE-OVER 4-BEAT DOSSIER */}

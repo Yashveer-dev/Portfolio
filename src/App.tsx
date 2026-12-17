@@ -76,6 +76,7 @@ export function App() {
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const portraitImgRef = useRef<HTMLImageElement | null>(null);
   const portraitFrameRef = useRef<HTMLDivElement | null>(null);
+  const mastProgressRef = useRef<HTMLDivElement | null>(null);
   const toastTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
@@ -94,26 +95,60 @@ export function App() {
     };
   }, []);
 
-  /* Subtle GPU frontispiece portrait parallax */
+  /* Subtle GPU frontispiece portrait parallax + sticky masthead reading progress */
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         const sy = window.scrollY;
-        if (portraitImgRef.current && sy < window.innerHeight * 1.2) {
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const ratio = Math.min(1, Math.max(0, sy / maxScroll));
+        if (mastProgressRef.current) {
+          mastProgressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        if (!reduced && portraitImgRef.current && sy < window.innerHeight * 1.2) {
           const shift = Math.min(26, sy * 0.05);
           portraitImgRef.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.04)`;
         }
       });
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       if (raf) window.cancelAnimationFrame(raf);
     };
+  }, []);
+
+  /* Single IntersectionObserver for staggered chapter & spread reveal choreography */
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!nodes.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nodes.forEach((n) => n.classList.add('is-revealed'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    nodes.forEach((n) => io.observe(n));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -144,8 +179,32 @@ export function App() {
     toastTimersRef.current.push(t1, t2);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((t) => (t === 'obsidian' ? 'paper' : 'obsidian'));
+  const toggleTheme = useCallback((e?: React.MouseEvent<HTMLButtonElement>) => {
+    const nextTheme: ThemeMode = theme === 'obsidian' ? 'paper' : 'obsidian';
+    const docAny = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (docAny.startViewTransition && !reduced) {
+      const x = e ? e.clientX : window.innerWidth - 64;
+      const y = e ? e.clientY : 26;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      document.documentElement.style.setProperty('--vt-x', `${x}px`);
+      document.documentElement.style.setProperty('--vt-y', `${y}px`);
+      document.documentElement.style.setProperty('--vt-r', `${Math.ceil(endRadius)}px`);
+      docAny.startViewTransition(() => {
+        setTheme(nextTheme);
+      });
+      return;
+    }
+    setTheme(nextTheme);
+  }, [theme]);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setFolioReady(true);
   }, []);
 
   const jumpToSection = useCallback((id: string) => {
@@ -162,7 +221,7 @@ export function App() {
       {/* =====================================================================
        * 0. OPENING FOLIO PRELOADER CURTAIN (00 -> 100)
        * ===================================================================== */}
-      <FolioPreloader onComplete={() => setFolioReady(true)} />
+      <FolioPreloader onComplete={handlePreloaderComplete} />
 
       {/* =====================================================================
        * RIGHT-EDGE ROMAN SECTION SPINE MINIMAP
@@ -254,7 +313,7 @@ export function App() {
 
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={(e) => toggleTheme(e)}
               aria-label={theme === 'obsidian' ? 'Paper theme' : 'Night theme'}
               className="folio-tab"
             >
@@ -304,6 +363,9 @@ export function App() {
               <span>Email</span>
             </button>
           </div>
+        </div>
+        <div className="mast-progress-track" aria-hidden="true">
+          <div ref={mastProgressRef} className="mast-progress-fill" />
         </div>
       </header>
 
@@ -551,7 +613,7 @@ export function App() {
 
             <div className="book-spread-grid items-start">
               {/* VERSO PAGE: Chronological Milestones */}
-              <div className="book-verso space-y-6">
+              <div data-reveal="true" className="book-verso space-y-6">
                 <div className="space-y-2">
                   <div className="num text-[12px] text-muted">
                     Timeline (2024 to 2026)
@@ -578,7 +640,7 @@ export function App() {
               </div>
 
               {/* RECTO PAGE: Five Role-Focused 1-Page Resumes */}
-              <div className="book-recto space-y-6">
+              <div data-reveal="delay-1" className="book-recto space-y-6">
                 <div className="space-y-2">
                   <div className="num text-[12px] text-muted">
                     Role-focused PDFs (01 to 05)

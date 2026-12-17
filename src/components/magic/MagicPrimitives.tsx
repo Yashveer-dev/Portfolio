@@ -7,17 +7,6 @@ export const SilkDecodeHeading: React.FC<{
   text: string;
   className?: string;
 }> = React.memo(({ text, className = '' }) => {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setReady(true);
-      return;
-    }
-    const id = window.requestAnimationFrame(() => setReady(true));
-    return () => window.cancelAnimationFrame(id);
-  }, []);
-
   const words = text.split(' ');
 
   return (
@@ -25,15 +14,9 @@ export const SilkDecodeHeading: React.FC<{
       {words.map((word, idx) => (
         <React.Fragment key={`${word}-${idx}`}>
           <span
-            className="inline-block will-change-transform"
+            className="silk-word-decode inline-block will-change-transform"
             style={{
-              opacity: ready ? 1 : 0.01,
-              transform: ready ? 'translate3d(0, 0, 0)' : 'translate3d(0, 12px, 0)',
-              filter: ready ? 'blur(0px)' : 'blur(4px)',
-              transitionProperty: 'opacity, transform, filter',
-              transitionDuration: '540ms',
-              transitionTimingFunction: 'var(--ease-out)',
-              transitionDelay: `${idx * 55}ms`,
+              animationDelay: `${idx * 60}ms`,
             }}
           >
             {word}

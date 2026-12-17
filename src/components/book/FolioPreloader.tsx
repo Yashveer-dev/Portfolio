@@ -4,7 +4,7 @@ const PRELOAD_ASSETS = [
   '/portrait-dark.webp',
   '/portrait-light.webp',
   '/captures/openelis.webp',
-  '/captures/college.webp',
+  '/captures/krishimitra.webp',
   '/captures/odin.webp',
   '/captures/finbert.webp',
 ];

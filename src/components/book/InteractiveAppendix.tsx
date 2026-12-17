@@ -133,7 +133,7 @@ export const InteractiveAppendix: React.FC = () => {
 
         <div className="book-spread-grid items-start">
           {/* LEFT COLUMN: Topic Selector */}
-          <div className="book-verso space-y-8">
+          <div data-reveal="true" className="book-verso space-y-8">
             <div className="space-y-2">
               <div className="num text-[12px] text-muted">
                 Hands-on walkthroughs
@@ -193,7 +193,7 @@ export const InteractiveAppendix: React.FC = () => {
           </div>
 
           {/* RIGHT COLUMN: Active Sandbox */}
-          <div className="book-recto">
+          <div data-reveal="delay-1" className="book-recto">
             {/* 01: OPENELIS GLOBAL PR #5553 VALIDATOR EDGE-CASE SANDBOX */}
             {activeLab === 'openelis' && (
               <div key="lab-openelis" className="lab-panel-enter space-y-6">
