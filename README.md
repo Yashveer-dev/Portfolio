@@ -1,10 +1,5 @@
-# Yashveer Shukla — Spatial Engineering Monograph
+# Yashveer Shukla — Portfolio
 
-Live: [https://portfolio-yvs.vercel.app](https://portfolio-yvs.vercel.app) · Agent Spec: [`/llms.txt`](https://portfolio-yvs.vercel.app/llms.txt)
+Personal portfolio for Yashveer Shukla (3rd-year B.Tech Computer Science student at VIT-AP University, 2024–2028), built with React, TypeScript, Tailwind CSS, and Vite.
 
-Zero-render, 120Hz GPU-composited Z-scroll engineering monograph showcasing production AI systems, wholesale financial stress engines, offline edge ML, and bare-metal heterogeneous GPU kernels.
-
-## Stack
-- React 18, TypeScript, Vite, Tailwind CSS
-- Hallmark (`Vantage` OKLCH token architecture) + `@lucasmarkes/hairline` isometric figures
-- Native compositor scroll + framerate-independent exponential Z-projection (`0` scroll React renders, `0.0%` idle CPU/GPU)
+Live: https://portfolio-yvs.vercel.app

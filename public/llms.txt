@@ -12,7 +12,7 @@ LinkedIn: https://www.linkedin.com/in/yashveer-dev/
 
 ## Experience
 - ODIN Systems (https://odinsystems.in): Creator & Backend Developer (Nov 2026 – Present). Built WhatsApp booking and reminder web services in TypeScript/Next.js with HMAC-SHA256 session auth, sliding-window IP rate limiting, Zod validation, 30-minute TTL cached LLM calls with deterministic fallback, and a Node.js MCP tool server.
-- PreneurX (https://preneurx.in): Backend Developer Intern (Jun 2025 – Jul 2025). Built server-side REST APIs integrated with React.js and handled cloud deployment.
+- PreneurX: Backend Developer Intern (Jun 2025 – Jul 2025). Built server-side REST APIs integrated with React.js and handled cloud deployment.
 
 ## Selected Repositories
 1. Financial Risk Engine (https://github.com/Yashveer-dev/Financial-Risk-Engine)

@@ -102,8 +102,8 @@ if (batchTest != null && !JSONUtils.isEmpty(batchTest)) {
             <div className="num mt-1 text-[26px] text-ink">38</div>
           </div>
           <div className="border-l border-rule-2 pl-3">
-            <div className="text-[12px] text-muted">Households</div>
-            <div className="num mt-1 text-[26px] text-ink">4.2M</div>
+            <div className="text-[12px] text-muted">Districts</div>
+            <div className="num mt-1 text-[26px] text-ink">30</div>
           </div>
           <div className="border-l border-rule-2 pl-3">
             <div className="text-[12px] text-muted">Ensemble</div>
@@ -272,7 +272,9 @@ export const SelectedWorksChapter: React.FC = () => {
                       rel="noreferrer"
                       className="btn-quiet"
                     >
-                      <span>Live deployment</span>
+                      <span>
+                        {activePlate.id === 'openelis' ? 'View PR #5553' : 'Live deployment'}
+                      </span>
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
                   )}
@@ -284,7 +286,9 @@ export const SelectedWorksChapter: React.FC = () => {
                       rel="noreferrer"
                       className="btn-quiet"
                     >
-                      <span>Repository</span>
+                      <span>
+                        {activePlate.id === 'openelis' ? 'Issue #5552' : 'Repository'}
+                      </span>
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
                   )}
