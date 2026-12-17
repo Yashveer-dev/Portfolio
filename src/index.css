@@ -628,6 +628,7 @@ html.js .spine-node:focus-visible .spine-label {
  * 8. FOLIO VI — THE BACK COVER: PER-GLYPH LIVING PHOTOGRAPHIC PORTAL MONOGRAM
  * ========================================================================= */
 .backcover-colophon {
+  --color-accent: var(--color-backcover-accent);
   position: relative;
   overflow: clip;
   padding-top: var(--section-gap);

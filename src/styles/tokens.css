@@ -71,6 +71,7 @@ html[data-theme="obsidian"] {
   --color-backcover-ink-2: oklch(77% 0.012 74);
   --color-backcover-muted: oklch(68% 0.013 70);
   --color-backcover-rule: oklch(23% 0.012 60);
+  --color-backcover-accent: oklch(78% 0.138 68);
 
   --color-overlay: oklch(8% 0.008 62 / 0.86);
   --color-portal-tint: oklch(8% 0.008 62 / 0.24);
