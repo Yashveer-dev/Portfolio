@@ -101,7 +101,7 @@ export const AstrolabeCanvas: React.FC<{
       const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
-      size = Math.min(310, Math.max(220, Math.floor(rect.width - 24)));
+      size = Math.min(252, Math.max(196, Math.floor(rect.width - 164)));
       dpr = Math.min(1.75, window.devicePixelRatio || 1);
       canvas.width = Math.round(size * dpr);
       canvas.height = Math.round(size * dpr);
@@ -363,7 +363,7 @@ export const AstrolabeCanvas: React.FC<{
   }, [activeStage]);
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[350px] flex-col items-center justify-center py-5 select-none">
+    <div className="relative mx-auto flex w-full max-w-[420px] flex-col items-center justify-center py-3 select-none">
       {/* 12:00 Cardinal Gate Button */}
       <button
         type="button"
