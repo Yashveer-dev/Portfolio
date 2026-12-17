@@ -104,20 +104,20 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
 
                 <dl className="grid grid-cols-2 gap-4 border-t border-rule pt-4">
                   <div>
-                    <dt className="text-[12px] text-muted">Basel III EAD</dt>
-                    <dd className="num mt-0.5 text-[20px] text-ink">$278.5M</dd>
+                    <dt className="text-[12px] text-muted">OpenELIS Java</dt>
+                    <dd className="num mt-0.5 text-[20px] text-ink">4,447 files</dd>
                   </div>
                   <div>
-                    <dt className="text-[12px] text-muted">AMD AI global</dt>
-                    <dd className="num mt-0.5 text-[20px] text-accent">Top 0.4%</dd>
+                    <dt className="text-[12px] text-muted">MockMvc tests</dt>
+                    <dd className="num mt-0.5 text-[20px] text-accent">8 / 8 green</dd>
                   </div>
                   <div>
-                    <dt className="text-[12px] text-muted">Offline ONNX</dt>
+                    <dt className="text-[12px] text-muted">Local ONNX CPU</dt>
                     <dd className="num mt-0.5 text-[20px] text-ink">&lt;2.0 sec</dd>
                   </div>
                   <div>
-                    <dt className="text-[12px] text-muted">Redis read p95</dt>
-                    <dd className="num mt-0.5 text-[20px] text-ink">-45%</dd>
+                    <dt className="text-[12px] text-muted">S&amp;P / CRISIL &apos;26</dt>
+                    <dd className="num mt-0.5 text-[20px] text-ink">Phase II</dd>
                   </div>
                 </dl>
               </div>

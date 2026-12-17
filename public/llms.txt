@@ -1,49 +1,37 @@
-# Yashveer Shukla — Machine-Readable Engineering Index
+# Yashveer Shukla — Software Engineering Index
 
 Name: Yashveer Shukla
-Role: Founder & Lead Systems Engineer at ODIN Systems & VISION Studios
-Education: Computer Science Undergraduate, Vellore Institute of Technology (2024 to 2028)
+Education: B.Tech Computer Science & Engineering, VIT-AP University (2024–2028)
 Email: yashveer.shukla.2006@gmail.com
-Studio Desk: desk@odinsystems.in
-Phone: +91 7398201362
 GitHub: https://github.com/Yashveer-dev
 LinkedIn: https://www.linkedin.com/in/yashveer-dev/
 
-## Ventures & Production Infrastructure
-- ODIN Systems (https://odinsystems.in): Founder & Lead AI Systems Engineer (Nov 2026 to Present). B2B WhatsApp and AI retention SaaS engineered in Next.js 15 and TypeScript with server-side Gemini inference, 30-minute TTL cache, Zod validation, deterministic calibrated fallbacks (100% endpoint availability), custom Node.js Model Context Protocol (MCP) server, constant-time HMAC-SHA256 session auth, and sliding-window IP rate limiting.
-- VISION Studios (https://studio.odinsystems.in): Bespoke interactive web architecture, WCAG 2.2 AA civic/institutional prototypes (16 formal RFP submissions across US, Canada, and UK), conversion calculators, and 60fps walkthrough films for clinics, interior fit-out firms, and boutique hospitality.
-- PreneurX (https://preneurx.in): Co-Founder & Backend Engineer (Jun 2025 to Jul 2025). Modular REST APIs, React state integration, and cloud CI/CD pipelines.
+## Open Source
+- OpenELIS Global (https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553 | Issue #5552):
+  Java 21 & Spring MVC contributor to an open-source clinical laboratory information system deployed across 25+ countries. Fixed unhandled NullPointerException and ClassCastException validation failures in BatchTestReassignmentFormValidator and added standalone MockMvc + Mockito JUnit regression tests.
 
-## Selected Systems & Repositories
+## Experience
+- ODIN Systems (https://odinsystems.in): Creator & Backend Developer (Nov 2026 – Present). Built WhatsApp booking and reminder web services in TypeScript/Next.js with HMAC-SHA256 session auth, sliding-window IP rate limiting, Zod validation, 30-minute TTL cached LLM calls with deterministic fallback, and a Node.js MCP tool server.
+- PreneurX (https://preneurx.in): Backend Developer Intern (Jun 2025 – Jul 2025). Built server-side REST APIs integrated with React.js and handled cloud deployment.
+
+## Selected Repositories
 1. Financial Risk Engine (https://github.com/Yashveer-dev/Financial-Risk-Engine)
-   - Recognition: National Phase II Finalist among 2,000+ teams, S&P Global & CRISIL Code to Connect 2026
-   - Architecture: Async FastAPI + ProsusAI/FinBERT across GDELT 2.0, Finnhub, NewsAPI, and RSS; Basel III stress-testing on a $278.5M USD EAD 5-asset wholesale portfolio (-8.97% MTM valuation shock to $253.52M); Three.js 3D WebGL RiskGlobe.
-2. AeroPulse Observatory (https://aero-pulse-one.vercel.app | https://github.com/Yashveer-dev/AeroPulse)
-   - Architecture: 5-act Three.js WebGL telemetry stage streaming Open-Meteo chemical feeds (PM2.5, NO2, O3, SO2, CO) across a 1,500-point geodesic globe with Gemini 2.5 Flash synthesis and 2D HEPA physics.
-3. KrishimitraAI (https://github.com/Yashveer-dev/Krishimitra)
-   - Recognition: Smart India Hackathon (SIH25076)
-   - Architecture: Offline-first bilingual (English/Odia) agritech platform serving 30 Odisha districts (4.2M farming households) with <2.0s local ONNX Runtime EfficientNet-B0 vision across 38 crop pathologies and a 65/35 XGBoost-Random Forest yield ensemble.
+   - Recognition: Phase II Finalist (2,000+ teams), S&P Global & CRISIL Code to Connect 2026
+   - Stack: Python, FastAPI, Pydantic V2, ProsusAI/FinBERT, React, TypeScript, Streamlit
+2. Krishimitra (https://github.com/Yashveer-dev/Krishimitra)
+   - Stack: Python, FastAPI, ONNX Runtime (EfficientNet-B0, <2s local CPU inference across 38 classes), XGBoost/scikit-learn, React
+3. College Discovery (https://college-discovery-bice.vercel.app/ | https://github.com/Yashveer-dev/college-discovery)
+   - Stack: TypeScript, Next.js, Express REST API, PostgreSQL (Neon), Prisma ORM, JWT
 4. Smart India AgriMonitor (https://github.com/Yashveer-dev/agrimonitor)
-   - Recognition: 1st Place Winner, V-TAPP 2026 International Tech-Fest (VIT)
-   - Architecture: Real-time 5-channel sensor telemetry engine with 4-tier agronomic hazard triage in MATLAB.
-5. Spring Boot Transactional E-Commerce Ledger
-   - Architecture: Java Spring Boot, PostgreSQL ACID row-locked inventory reservation, Redis read-aside cache (-45% p95 catalog query latency), stateless JWT RBAC, Docker.
-6. College Discovery Platform (https://college-discovery-bice.vercel.app/ | https://github.com/Yashveer-dev/college-discovery)
-   - Architecture: Next.js, TypeScript, Express REST API, Neon PostgreSQL, Prisma ORM, JWT dashboards.
-7. Heterogeneous GPU Compute Kernel Suite (C++20 / NVIDIA CUDA / AMD ROCm HIP / WebGPU WGSL)
-   - Architecture: 2D shared-memory/LDS tiled SGEMM with vectorized float4 loads and bank-conflict stride padding, single-pass wavefront-64 online softmax, portable WGSL compute shader, FP64 reference harness (< 1e-5 relative error).
+   - Recognition: 1st Place Winner, V-TAPP 2026 (VIT-AP)
+   - Stack: MATLAB, multi-sensor telemetry, 4-tier threshold alert dashboard
+5. AeroPulse (https://aero-pulse-one.vercel.app | https://github.com/Yashveer-dev/AeroPulse)
+   - Stack: React, TypeScript, Three.js, Open-Meteo API
 
-## Role-Tailored 1-Page Resumes (Direct PDF Links)
-- Default / Applied AI: /Yashveer_Shukla_Resume.pdf
-- 01 Applied AI & Agentic Systems Engineer: /resumes/01_Yashveer_Shukla_Applied_AI_Engineer.pdf
-- 02 Backend & Distributed SWE: /resumes/02_Yashveer_Shukla_Backend_SWE.pdf
-- 03 Full-Stack Product Engineer: /resumes/03_Yashveer_Shukla_FullStack_Product_Engineer.pdf
-- 04 FinTech & Quantitative AI Risk Engineer: /resumes/04_Yashveer_Shukla_FinTech_AI_Risk_Engineer.pdf
-- 05 ML Systems & GPU Compute Engineer: /resumes/05_Yashveer_Shukla_ML_Systems_Edge_Engineer.pdf
-
-## Honors & Verified Credentials
-- National Phase II Finalist (2,000+ Teams), S&P Global & CRISIL Code to Connect 2026
-- 1st Place Winner, Smart India AgriMonitor Hackathon, V-TAPP 2026 (VIT)
-- AMD AI Developer Program Level 6 Advanced Contributor (Top 0.4% Globally, 3,600 pts, 13 AI Academy Certificates) & AMD Certified ROCm Associate
-- 5-Star Java & Problem Solving, HackerRank
-- Oracle Agentic AI Foundations Associate, AWS Academy Cloud Developing, Anthropic AI Fluency, Hedera Certified Developer Associate
+## 1-Page Resumes (Direct PDF Links)
+- Primary Backend SWE: /Yashveer_Shukla_Resume.pdf
+- 02 Backend SWE (Java / Spring / Python): /resumes/02_Yashveer_Shukla_Backend_SWE.pdf
+- 01 Applied AI & Backend Engineer: /resumes/01_Yashveer_Shukla_Applied_AI_Engineer.pdf
+- 03 Full-Stack Software Engineer: /resumes/03_Yashveer_Shukla_FullStack_Product_Engineer.pdf
+- 04 FinTech Backend & Quantitative Engineer: /resumes/04_Yashveer_Shukla_FinTech_AI_Risk_Engineer.pdf
+- 05 ML Systems & Edge Inference: /resumes/05_Yashveer_Shukla_ML_Systems_Edge_Engineer.pdf

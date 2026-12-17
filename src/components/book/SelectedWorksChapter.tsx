@@ -21,6 +21,39 @@ const SystemArchitectureVisual: React.FC<{ plate: CaseStudyPlate }> = React.memo
       );
     }
 
+    if (plate.id === 'openelis') {
+      return (
+        <div className="border border-rule-2 bg-paper p-6 space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
+            <span className="text-[13px] text-muted">
+              DIGI-UW/OpenELIS-Global-2 · Spring MVC Validator &amp; MockMvc
+            </span>
+            <span className="num text-[14px] text-accent">PR #5553 · 8/8 Green</span>
+          </div>
+          <div className="grid grid-cols-3 gap-4 pt-1">
+            <div className="border-l border-accent pl-3">
+              <div className="text-[12px] text-muted">Java files</div>
+              <div className="num mt-1 text-[26px] text-ink">4,447</div>
+            </div>
+            <div className="border-l border-rule-2 pl-3">
+              <div className="text-[12px] text-muted">Countries</div>
+              <div className="num mt-1 text-[26px] text-ink">25+</div>
+            </div>
+            <div className="border-l border-rule-2 pl-3">
+              <div className="text-[12px] text-muted">Unit tests</div>
+              <div className="num mt-1 text-[26px] text-ink">8 / 8</div>
+            </div>
+          </div>
+          <pre className="code-specimen !p-3.5">
+            <code>{`JSONObject batchTest = JSONUtils.getAsObject(form.getJsonWad());
+if (batchTest != null && !JSONUtils.isEmpty(batchTest)) {
+  for (String field : ARRAY_FIELDS) { /* null-safe bucket validation */ }
+} // catches ParseException | ClassCastException -> 400 Bad Request`}</code>
+          </pre>
+        </div>
+      );
+    }
+
     if (plate.id === 'risk') {
       return (
         <div className="border border-rule-2 bg-paper p-6 space-y-5">

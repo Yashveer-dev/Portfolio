@@ -285,8 +285,8 @@ export function App() {
                 Folio I / VI: Frontispiece &amp; Title Page
               </span>
               <div className="hidden md:flex items-center gap-6 text-[12.5px] text-muted">
-                <span>ODIN Systems &amp; VISION Studios</span>
-                <span className="num text-ink-2">16.49°N, 80.50°E</span>
+                <span>B.Tech CSE @ VIT-AP (&apos;28)</span>
+                <span className="num text-ink-2">Java 21 · Spring · Python · TypeScript</span>
               </div>
             </div>
 
@@ -348,12 +348,12 @@ export function App() {
                 {/* Engraved Verso Colophon Stamp */}
                 <div className="grid grid-cols-2 gap-3 border-t border-rule pt-4 text-[12.5px]">
                   <div className="border-l border-accent pl-3">
-                    <div className="text-muted">AMD AI Global</div>
-                    <div className="num text-[15px] text-ink">Top 0.4% (Lvl 6)</div>
+                    <div className="text-muted">OpenELIS Global</div>
+                    <div className="num text-[15px] text-ink">Java 21 / Spring</div>
                   </div>
                   <div className="border-l border-rule-2 pl-3">
                     <div className="text-muted">S&amp;P / CRISIL &apos;26</div>
-                    <div className="num text-[15px] text-ink">National Finalist</div>
+                    <div className="num text-[15px] text-ink">Phase II Finalist</div>
                   </div>
                 </div>
               </div>
@@ -363,11 +363,11 @@ export function App() {
                 <div className="space-y-5">
                   <SilkDecodeHeading
                     key={folioReady ? 'ready' : 'init'}
-                    text="Systems engineered to hold under load."
+                    text="Clean backend code, tested end to end."
                   />
 
                   <p className="lead">
-                    Founder at ODIN Systems and VISION Studios. Computer Science undergraduate at VIT architecting deterministic AI backends, $278.5M wholesale risk engines, and GPU compute kernels.
+                    Computer Science undergraduate at VIT-AP (&apos;28) building backend services, REST APIs, and applied ML pipelines in Java 21, Spring, Python, TypeScript, and PostgreSQL. Open-source contributor to OpenELIS Global.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">

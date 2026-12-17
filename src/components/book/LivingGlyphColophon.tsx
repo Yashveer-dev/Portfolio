@@ -3,7 +3,6 @@ import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
-  STUDIO_EMAIL,
 } from '../../data/engineeringData';
 import { LiveClocks, MagneticAction } from '../magic/MagicPrimitives';
 
@@ -21,55 +20,55 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     char: 'Y',
     code: '01',
     title: 'Yashveer Shukla',
-    detail: 'Founder & Systems Engineer at VIT (2024 to 2028)',
+    detail: 'CS Undergraduate at VIT-AP (2024 – 2028)',
     image: '/portrait-dark.webp',
     href: 'https://www.linkedin.com/in/yashveer-dev/',
   },
   {
     char: 'A',
     code: '02',
-    title: 'AeroPulse Observatory',
-    detail: '1,500-node Three.js WebGL chemical telemetry globe',
+    title: 'AeroPulse Dashboard',
+    detail: 'Open-Meteo air quality & Three.js dispersion globe',
     image: '/captures/aeropulse.webp',
     href: 'https://aero-pulse-one.vercel.app',
   },
   {
     char: 'S',
     code: '03',
-    title: 'VISION Studios',
-    detail: '16 civic WCAG 2.2 AA & luxury interactive builds',
-    image: '/captures/studio.webp',
-    href: 'https://studio.odinsystems.in',
+    title: 'Spring MVC & Java 21',
+    detail: 'OpenELIS Global contributor (Issue #5552, PR #5553)',
+    image: '/captures/college.webp',
+    href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553',
   },
   {
     char: 'H',
     code: '04',
-    title: 'HIP & CUDA Compute',
-    detail: 'AMD Level 6 (Top 0.4% globally) & ROCm Associate',
+    title: 'HIP & CUDA Study',
+    detail: 'AMD Certified ROCm Associate & C++20 practice kernels',
     image: '/captures/aeropulse.webp',
     href: 'https://github.com/Yashveer-dev',
   },
   {
     char: 'V',
     code: '05',
-    title: 'VISION Fit, Clinic & Salon',
-    detail: 'ODIN Systems 24x7 WhatsApp retention automation',
+    title: 'Validated Webhooks',
+    detail: 'ODIN Systems HMAC-SHA256 & 30-min TTL cached APIs',
     image: '/captures/odin.webp',
     href: 'https://odinsystems.in',
   },
   {
     char: 'E',
     code: '06',
-    title: 'EAD Basel III Stress Engine',
-    detail: '$278.5M S&P Global & CRISIL 2026 National Finalist',
-    image: '/captures/studio.webp',
+    title: 'Event & News NLP',
+    detail: 'FastAPI + FinBERT (S&P Global & CRISIL 2026 Phase II)',
+    image: '/captures/college.webp',
     href: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
   },
   {
     char: 'E',
     code: '07',
-    title: 'Edge ONNX KrishimitraAI',
-    detail: '<2.0s offline vision across 38 crop pathologies',
+    title: 'Edge ONNX Krishimitra',
+    detail: '<2.0s local CPU inference across 38 plant disease classes',
     image: '/captures/college.webp',
     href: 'https://github.com/Yashveer-dev/Krishimitra',
   },
@@ -77,7 +76,7 @@ const GLYPH_PORTALS: GlyphPortal[] = [
     char: 'R',
     code: '08',
     title: 'Real-Time AgriMonitor',
-    detail: '1st Place Winner at V-TAPP 2026 International Tech-Fest',
+    detail: '1st Place Winner at V-TAPP 2026 (VIT-AP)',
     image: '/captures/odin.webp',
     href: 'https://github.com/Yashveer-dev/agrimonitor',
   },
@@ -147,7 +146,7 @@ export const LivingGlyphColophon: React.FC<{
         <div className="grid grid-cols-1 lg:grid-cols-12 items-end justify-between gap-10">
           <div className="lg:col-span-7 space-y-5">
             <h2 className="text-backcover-ink">
-              Commission a flagship build or start an engineering conversation.
+              Open to backend &amp; software engineering internships and open-source collaboration.
             </h2>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -166,10 +165,10 @@ export const LivingGlyphColophon: React.FC<{
               </MagneticAction>
 
               <MagneticAction
-                href={`mailto:${STUDIO_EMAIL}`}
+                href="https://github.com/Yashveer-dev"
                 className="backcover-cta-quiet"
               >
-                <span>Studio desk ({STUDIO_EMAIL})</span>
+                <span>GitHub (@Yashveer-dev)</span>
                 <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
               </MagneticAction>
             </div>
@@ -178,20 +177,20 @@ export const LivingGlyphColophon: React.FC<{
           <div className="lg:col-span-5 flex flex-col lg:items-end justify-between gap-3 text-[14px]">
             <div className="flex flex-wrap lg:justify-end gap-x-6 gap-y-2 text-backcover-ink-2">
               <a
+                href="https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553"
+                target="_blank"
+                rel="noreferrer"
+                className="no-underline hover:text-backcover-ink"
+              >
+                OpenELIS PR #5553
+              </a>
+              <a
                 href="https://odinsystems.in"
                 target="_blank"
                 rel="noreferrer"
                 className="no-underline hover:text-backcover-ink"
               >
                 odinsystems.in
-              </a>
-              <a
-                href="https://studio.odinsystems.in"
-                target="_blank"
-                rel="noreferrer"
-                className="no-underline hover:text-backcover-ink"
-              >
-                studio.odinsystems.in
               </a>
               <a
                 href="https://github.com/Yashveer-dev"

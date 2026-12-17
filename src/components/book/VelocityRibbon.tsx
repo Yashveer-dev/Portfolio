@@ -1,12 +1,12 @@
 import React, { useEffect, useId, useRef } from 'react';
 
 const RIBBON_ITEMS = [
-  'Deterministic AI Inference',
-  'Basel III Wholesale Risk',
-  'AMD ROCm & CUDA Kernels',
-  'Three.js WebGL Telemetry',
-  'Offline ONNX Edge Vision',
-  'Model Context Protocol',
+  'Java 21 & Spring MVC',
+  'JUnit & MockMvc Testing',
+  'Python & FastAPI Services',
+  'PostgreSQL & Prisma ORM',
+  'Local ONNX Runtime',
+  'TypeScript & Next.js',
 ];
 
 /**
