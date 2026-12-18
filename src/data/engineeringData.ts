@@ -468,6 +468,9 @@ export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
   })),
   { label: 'GitHub profile', note: '@Yashveer-dev', href: 'https://github.com/Yashveer-dev', category: 'profile', keywords: 'code repositories commits' },
   { label: 'LinkedIn profile', note: 'in/yashveer-dev', href: 'https://www.linkedin.com/in/yashveer-dev/', category: 'profile', keywords: 'network profile career' },
+  { label: 'DEV Community engineering blog', note: 'dev.to/yashveershukla', href: 'https://dev.to/yashveershukla', category: 'profile', keywords: 'articles java spring onnx fastapi blog' },
+  { label: 'Medium engineering essays', note: 'yashveershukla.medium.com', href: 'https://yashveershukla.medium.com/', category: 'profile', keywords: 'medium finbert fastapi risk blog' },
+  { label: 'Peerlist developer profile', note: 'peerlist.io/yashveershukla', href: 'https://peerlist.io/yashveershukla', category: 'profile', keywords: 'peerlist verified developer founder' },
   { label: 'Machine-readable index', note: '/llms.txt', href: '/llms.txt', category: 'profile', keywords: 'llms machine readable text markdown' },
 ];
 
