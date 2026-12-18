@@ -17,17 +17,20 @@ import {
 } from './data/engineeringData';
 import {
   MagneticAction,
-  SilkDecodeHeading,
 } from './components/magic/MagicPrimitives';
 import { FolioPreloader } from './components/book/FolioPreloader';
 import { BookSpineRail } from './components/book/BookSpineRail';
 import { InteractiveFieldCanvas } from './components/book/InteractiveFieldCanvas';
+import { InteractiveMatrixPortrait } from './components/book/InteractiveMatrixPortrait';
+import { RaunoSpotlightIntro } from './components/book/RaunoSpotlightIntro';
 import { VelocityRibbon } from './components/book/VelocityRibbon';
 import { ScrollThesis } from './components/book/ScrollThesis';
 import { SelectedWorksChapter } from './components/book/SelectedWorksChapter';
 import { InteractiveAppendix } from './components/book/InteractiveAppendix';
+import { DoodleGuestbookChapter } from './components/book/DoodleGuestbookChapter';
 import { LivingGlyphColophon } from './components/book/LivingGlyphColophon';
 import { CommandPalette } from './components/hud/CommandPalette';
+import { useLivePortfolioStats } from './hooks/useLivePortfolioStats';
 
 type ThemeMode = 'obsidian' | 'paper';
 
@@ -68,8 +71,10 @@ function fallbackCopy(text: string): void {
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [folioReady, setFolioReady] = useState<boolean>(false);
+  const [, setFolioReady] = useState<boolean>(false);
+  const [portraitMode, setPortraitMode] = useState<'studio' | 'ascii'>('studio');
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const liveStats = useLivePortfolioStats();
   const [toastPhase, setToastPhase] = useState<'closed' | 'open' | 'exiting'>(
     'closed'
   );
@@ -381,11 +386,11 @@ export function App() {
             {/* Top Specification Strip */}
             <div className="folio-running-head">
               <span className="num text-[12px] text-accent">
-                Section I / VI: Overview
+                Section I / VII: Overview
               </span>
               <div className="hidden md:flex items-center gap-6 text-[12.5px] text-muted">
                 <span>3rd-Year B.Tech CSE @ VIT-AP (&apos;28)</span>
-                <span className="num text-ink-2">Java 21, Spring, Python, TypeScript</span>
+                <span className="num text-ink-2">Java 21, Spring, Python, TypeScript, AWS</span>
               </div>
             </div>
 
@@ -422,20 +427,45 @@ export function App() {
                   <span aria-hidden="true" className="crop-mark crop-bl" />
                   <span aria-hidden="true" className="crop-mark crop-br" />
 
-                  <div className="mb-2.5 flex items-baseline justify-between text-[11.5px] text-muted">
-                    <span className="num text-accent">VIT-AP</span>
-                    <span>3rd-Year CSE Student</span>
+                  <div className="mb-2.5 flex items-center justify-between gap-2 text-[11.5px] text-muted">
+                    <span className="num text-accent">VIT-AP &middot; CSE &apos;28</span>
+                    <div className="inline-flex items-center gap-1" role="group" aria-label="Portrait render mode">
+                      <button
+                        type="button"
+                        aria-pressed={portraitMode === 'studio'}
+                        onClick={() => setPortraitMode('studio')}
+                        className="num border border-rule px-1.5 py-0.5 text-[10.5px] text-muted hover:text-ink aria-pressed:border-accent aria-pressed:text-ink cursor-pointer bg-paper"
+                      >
+                        Photo
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={portraitMode === 'ascii'}
+                        onClick={() => setPortraitMode('ascii')}
+                        className="num border border-rule px-1.5 py-0.5 text-[10.5px] text-muted hover:text-ink aria-pressed:border-accent aria-pressed:text-ink cursor-pointer bg-paper"
+                      >
+                        ASCII
+                      </button>
+                    </div>
                   </div>
 
                   <div className="portrait-plate aspect-[4/4.3]">
-                    <img
-                      ref={portraitImgRef}
-                      src={portraitSrc}
-                      alt="Yashveer Shukla, 3rd-year Computer Science student at VIT-AP University"
-                      width={722}
-                      height={722}
-                      className="portrait-img"
-                    />
+                    {portraitMode === 'ascii' ? (
+                      <InteractiveMatrixPortrait
+                        src={portraitSrc}
+                        theme={theme}
+                        cols={54}
+                      />
+                    ) : (
+                      <img
+                        ref={portraitImgRef}
+                        src={portraitSrc}
+                        alt="Yashveer Shukla, 3rd-year Computer Science student at VIT-AP University"
+                        width={722}
+                        height={722}
+                        className="portrait-img"
+                      />
+                    )}
                   </div>
 
                   <div className="mt-3 flex items-baseline justify-between gap-2 text-[12.5px]">
@@ -447,45 +477,62 @@ export function App() {
                 {/* Engraved Verso Colophon Stamp */}
                 <div className="grid grid-cols-2 gap-3 border-t border-rule pt-4 text-[12.5px]">
                   <div className="border-l border-accent pl-3">
-                    <div className="text-muted">OpenELIS Global</div>
-                    <div className="num text-[15px] text-ink">Java 21 / Spring</div>
+                    <div className="text-muted">OpenELIS &amp; OpenMRS</div>
+                    <div className="num text-[14.5px] text-ink">PR #5553 &amp; #892</div>
                   </div>
                   <div className="border-l border-rule-2 pl-3">
                     <div className="text-muted">S&amp;P / CRISIL &apos;26</div>
-                    <div className="num text-[15px] text-ink">Phase II Finalist</div>
+                    <div className="num text-[14.5px] text-ink">Phase II Finalist</div>
                   </div>
                 </div>
               </div>
 
-              {/* RECTO PAGE (RIGHT 62%): Title, Split-Screen Proof Strip, Fast-Path Links & TOC */}
+              {/* RECTO PAGE (RIGHT 62%): Rauno One-Line Spotlight Intro, Real Stats, Playable CTA & TOC */}
               <div className="book-recto order-1 lg:order-2 space-y-6">
                 <div className="space-y-5">
-                  <SilkDecodeHeading
-                    key={folioReady ? 'ready' : 'init'}
-                    text="Clean backend code, tested end to end."
-                  />
+                  <RaunoSpotlightIntro onJumpWorks={() => jumpToSection('works')} />
 
-                  <p className="lead">
-                    3rd-year B.Tech Computer Science student at VIT-AP (&apos;28) learning and building backend services, REST APIs, and practical ML tools in Java 21, Spring, Python, TypeScript, and PostgreSQL. Open-source contributor to OpenELIS Global.
-                  </p>
-
-                  {/* Split-Screen (900-1023px) & Mobile Above-the-Fold Proof Strip */}
-                  <div className="lg:hidden flex flex-wrap items-center gap-2 pt-0.5 text-[12.5px]">
-                    <span className="border border-accent bg-paper-2 px-2.5 py-1 text-ink">
-                      <span className="num text-accent">OpenELIS Global:</span> Java 21 / Spring
-                    </span>
-                    <span className="border border-rule-2 bg-paper-2 px-2.5 py-1 text-ink">
-                      <span className="num text-accent">S&amp;P Global &amp; CRISIL &apos;26:</span> Phase II Finalist
-                    </span>
+                  {/* Must-Have #3 (brittanychiang.com): Real Quantitative Statistics Strip */}
+                  <div
+                    aria-label="Real engineering metrics"
+                    className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 border-y border-rule py-3 text-[12px]"
+                  >
+                    <div className="border-l border-accent pl-2.5">
+                      <div className="num text-[17px] font-medium text-ink">28 / 28</div>
+                      <div className="text-muted">OpenELIS CI green</div>
+                    </div>
+                    <div className="border-l border-rule-2 pl-2.5">
+                      <div className="num text-[17px] font-medium text-ink">8 / 8</div>
+                      <div className="text-muted">OpenMRS O3 Vitest</div>
+                    </div>
+                    <div className="border-l border-rule-2 pl-2.5">
+                      <div className="num text-[17px] font-medium text-ink">20.7 ms</div>
+                      <div className="text-muted">Local ONNX CPU p50</div>
+                    </div>
+                    <div className="border-l border-rule-2 pl-2.5">
+                      <div className="num text-[17px] font-medium text-ink">
+                        {liveStats.publicRepos} repos
+                      </div>
+                      <div className="text-muted">
+                        {liveStats.automatedTestsPassing} tests passing
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-3 pt-0.5">
                     <MagneticAction
                       onClick={() => jumpToSection('works')}
                       className="btn-primary"
                     >
                       <span>Explore projects</span>
                       <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
+                    </MagneticAction>
+
+                    <MagneticAction
+                      onClick={() => jumpToSection('lab')}
+                      className="btn-quiet !border-accent !text-ink"
+                    >
+                      <span>Play 2 AM fog sim</span>
                     </MagneticAction>
 
                     <MagneticAction
@@ -500,50 +547,59 @@ export function App() {
                     </MagneticAction>
 
                     <MagneticAction
-                      onClick={() => jumpToSection('record')}
+                      onClick={() => jumpToSection('guestbook')}
                       className="btn-quiet"
                     >
-                      <span>All 5 role CVs</span>
+                      <span>Doodle guestbook</span>
                     </MagneticAction>
                   </div>
 
                   {/* Direct Above-the-Fold Profile Strip */}
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-[13.5px] text-ink-2">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-[13px] text-ink-2">
                     <a
                       href="https://github.com/Yashveer-dev"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[32px] items-center gap-1 no-underline hover:text-accent"
+                      className="inline-flex min-h-[30px] items-center gap-1 no-underline hover:text-accent"
                     >
                       <span>GitHub (@Yashveer-dev)</span>
-                      <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/yashveer-dev/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[32px] items-center gap-1 no-underline hover:text-accent"
-                    >
-                      <span>LinkedIn</span>
                       <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
                     </a>
                     <a
                       href="https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[32px] items-center gap-1 no-underline hover:text-accent"
+                      className="inline-flex min-h-[30px] items-center gap-1 no-underline hover:text-accent"
                     >
                       <span>OpenELIS PR #5553</span>
+                      <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://github.com/openmrs/openmrs-esm-form-engine-lib/pull/892"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[30px] items-center gap-1 no-underline hover:text-accent"
+                    >
+                      <span>OpenMRS PR #892</span>
+                      <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/yashveer-dev/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[30px] items-center gap-1 no-underline hover:text-accent"
+                    >
+                      <span>LinkedIn</span>
                       <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
 
                 {/* Interactive Section Index with Dotted Leaders */}
-                <div className="space-y-2 border-t border-rule pt-5">
+                <div className="space-y-2 border-t border-rule pt-4">
                   <div className="flex items-baseline justify-between text-[12px] text-muted">
                     <span>Sections</span>
-                    <span className="num">01 to 06</span>
+                    <span className="num">01 to 07</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1">
@@ -599,7 +655,7 @@ export function App() {
         <section id="record" className="section-band book-sheet">
           <div className="container space-y-10">
             <div className="folio-running-head">
-              <span className="num text-[12px] text-accent">Section V / VI</span>
+              <span className="num text-[12px] text-accent">Section V / VII</span>
               <a
                 href="/Yashveer_Shukla_Resume.pdf"
                 target="_blank"
@@ -680,6 +736,11 @@ export function App() {
             </div>
           </div>
         </section>
+
+        {/* ===================================================================
+         * SECTION VI — SPATIAL DOODLE GUESTBOOK (srikresna.tech/guestbook)
+         * =================================================================== */}
+        <DoodleGuestbookChapter theme={theme} />
       </main>
 
       {/* =====================================================================

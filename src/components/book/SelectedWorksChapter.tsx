@@ -29,6 +29,38 @@ const SystemArchitectureVisual: React.FC<{ plate: CaseStudyPlate }> = React.memo
       );
     }
 
+    if (plate.id === 'openmrs') {
+      return (
+        <div className="border border-rule-2 bg-paper p-6 space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
+            <span className="text-[13px] text-muted">
+              openmrs/openmrs-esm-form-engine-lib (React Hook Form + ObsAdapter)
+            </span>
+            <span className="num text-[14px] text-accent">PR #892 · 8/8 Vitest</span>
+          </div>
+          <div className="grid grid-cols-3 gap-4 pt-1">
+            <div className="border-l border-accent pl-3">
+              <div className="text-[12px] text-muted">Vitest suite</div>
+              <div className="num mt-1 text-[26px] text-ink">8 / 8</div>
+            </div>
+            <div className="border-l border-rule-2 pl-3">
+              <div className="text-[12px] text-muted">Countries</div>
+              <div className="num mt-1 text-[26px] text-ink">40+</div>
+            </div>
+            <div className="border-l border-rule-2 pl-3">
+              <div className="text-[12px] text-muted">ESLint warnings</div>
+              <div className="num mt-1 text-[26px] text-ink">0</div>
+            </div>
+          </div>
+          <pre className="code-specimen !p-3.5">
+            <code>{`renderWithFormContext(<FormFieldRenderer fieldId={field.id} valueAdapter={ObsAdapter} />, {
+  fields: [field], initialValues: { [field.id]: ANSWER_HIV }, context: { sessionMode: 'edit' },
+}); // verifies newValue record, editObs update, and NullSelectOption voidObs`}</code>
+          </pre>
+        </div>
+      );
+    }
+
     if (plate.id === 'openelis') {
       return (
         <div className="border border-rule-2 bg-paper p-6 space-y-5">
@@ -191,7 +223,7 @@ export const SelectedWorksChapter: React.FC = () => {
       <div className="container space-y-10">
         {/* Running Section Header */}
         <div className="folio-running-head">
-          <span className="num text-[12px] text-accent">Section III / VI</span>
+          <span className="num text-[12px] text-accent">Section III / VII</span>
           <div className="flex items-center gap-2" role="group" aria-label="Project layout view">
             <button
               type="button"
@@ -221,8 +253,8 @@ export const SelectedWorksChapter: React.FC = () => {
             {/* VERSO PAGE: Monumental Numbered Book Index */}
             <div className="book-verso space-y-8">
               <div className="space-y-2">
-                <div className="num text-[12px] text-muted">Projects 01 to 05</div>
-                <h2>Open source &amp; student projects.</h2>
+                <div className="num text-[12px] text-muted">Projects 01 to 07</div>
+                <h2>Open source &amp; systems projects.</h2>
               </div>
 
               <div className="divide-y divide-rule border-y border-rule">
@@ -251,7 +283,7 @@ export const SelectedWorksChapter: React.FC = () => {
                 })}
               </div>
 
-              {/* Active Plate Verso Colophon Note */}
+              {/* Active Plate Verso Colophon Note + Real Statistics Strip (brittanychiang.com) */}
               <div key={activePlate.id} className="archive-grid-enter space-y-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-display text-[38px] leading-none text-ink">
@@ -261,6 +293,19 @@ export const SelectedWorksChapter: React.FC = () => {
                     {activePlate.metricContext}
                   </span>
                 </div>
+
+                {activePlate.statsPills?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5" aria-label="Verified project metrics">
+                    {activePlate.statsPills.map((stat) => (
+                      <span
+                        key={stat}
+                        className="num border border-rule-2 bg-paper-2 px-2 py-0.5 text-[11.5px] text-ink"
+                      >
+                        {stat}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <p className="text-[14.5px] text-ink-2">{activePlate.thesis}</p>
 
@@ -282,7 +327,13 @@ export const SelectedWorksChapter: React.FC = () => {
                       className="btn-quiet"
                     >
                       <span>
-                        {activePlate.id === 'openelis' ? 'View PR #5553' : 'Live deployment'}
+                        {activePlate.id === 'openelis'
+                          ? 'View PR #5553'
+                          : activePlate.id === 'openmrs'
+                            ? 'View PR #892'
+                            : activePlate.id === 'kohra'
+                              ? 'GitHub repo'
+                              : 'Live deployment'}
                       </span>
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
@@ -296,7 +347,11 @@ export const SelectedWorksChapter: React.FC = () => {
                       className="btn-quiet"
                     >
                       <span>
-                        {activePlate.id === 'openelis' ? 'Issue #5552' : 'Repository'}
+                        {activePlate.id === 'openelis'
+                          ? 'Issue #5552'
+                          : activePlate.id === 'openmrs'
+                            ? 'Ticket O3-3931'
+                            : 'Repository'}
                       </span>
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
@@ -396,6 +451,18 @@ export const SelectedWorksChapter: React.FC = () => {
                     <span className="font-display text-[26px] text-ink">{plate.headlineMetric}</span>
                   </div>
                   <SystemArchitectureVisual plate={plate} />
+                  {plate.statsPills?.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {plate.statsPills.map((stat) => (
+                        <span
+                          key={stat}
+                          className="num border border-rule-2 bg-paper px-2 py-0.5 text-[11px] text-ink"
+                        >
+                          {stat}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <p className="text-[14.5px] text-ink-2">{plate.thesis}</p>
                 </div>
 
@@ -417,7 +484,13 @@ export const SelectedWorksChapter: React.FC = () => {
                         className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink no-underline hover:text-accent"
                       >
                         <span>
-                          {plate.id === 'openelis' ? 'View PR #5553' : 'Live deployment'}
+                          {plate.id === 'openelis'
+                            ? 'View PR #5553'
+                            : plate.id === 'openmrs'
+                              ? 'View PR #892'
+                              : plate.id === 'kohra'
+                                ? 'GitHub repo'
+                                : 'Live deployment'}
                         </span>
                         <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                       </a>
@@ -430,7 +503,11 @@ export const SelectedWorksChapter: React.FC = () => {
                         className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] text-ink-2 no-underline hover:text-accent"
                       >
                         <span>
-                          {plate.id === 'openelis' ? 'Issue #5552' : 'Repository'}
+                          {plate.id === 'openelis'
+                            ? 'Issue #5552'
+                            : plate.id === 'openmrs'
+                              ? 'Ticket O3-3931'
+                              : 'Repository'}
                         </span>
                         <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                       </a>

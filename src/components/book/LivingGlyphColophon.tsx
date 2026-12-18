@@ -134,7 +134,7 @@ export const LivingGlyphColophon: React.FC<{
       <div className="container space-y-12">
         {/* Top Section Bar */}
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-backcover-rule pb-5 text-[13.5px] text-backcover-muted">
-          <span>Section VI / VI: Contact &amp; direct links</span>
+          <span>Section VII / VII: Contact &amp; direct links</span>
           <LiveClocks />
         </div>
 

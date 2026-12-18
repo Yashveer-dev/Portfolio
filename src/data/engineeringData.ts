@@ -1,5 +1,5 @@
 export interface CaseStudyPlate {
-  id: 'openelis' | 'krishimitra' | 'risk' | 'aeropulse' | 'odin';
+  id: 'openelis' | 'openmrs' | 'kohra' | 'krishimitra' | 'risk' | 'aeropulse' | 'odin';
   plateRoman: string;
   code: string;
   title: string;
@@ -12,6 +12,7 @@ export interface CaseStudyPlate {
   alt?: string;
   headlineMetric: string;
   metricContext: string;
+  statsPills: string[];
   thesis: string;
   problem: string;
   architecture: string;
@@ -31,8 +32,9 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     domain: 'github.com/DIGI-UW/OpenELIS-Global-2',
     href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553',
     repoHref: 'https://github.com/DIGI-UW/OpenELIS-Global-2/issues/5552',
-    headlineMetric: '8 / 8',
-    metricContext: 'MockMvc & JUnit validator tests green',
+    headlineMetric: '28 / 28',
+    metricContext: 'CI checks & 8/8 MockMvc tests green · Approved',
+    statsPills: ['Approved by Maintainer', '28/28 CI Green', '25+ Countries', '4,447 Java Files'],
     thesis:
       'Backend validation bug fixes and standalone MockMvc / Mockito unit test coverage in an open-source clinical laboratory system used across 25+ countries.',
     problem:
@@ -45,13 +47,71 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
       'Verified with 8 standalone MockMvc + Mockito unit tests and Spotless formatting',
     ],
     outcome:
-      'Filed upstream issue #5552 and submitted surgical fix + regression test suite in PR #5553 (approved by lead maintainer) targeting develop across the 4,447-class Java 21 / Spring codebase.',
+      'Filed upstream issue #5552 and submitted surgical fix + regression test suite in PR #5553 (approved by lead maintainer, 28/28 CI checks green) targeting develop.',
     stack: ['Java 21', 'Spring MVC', 'Spring Validator', 'JUnit 4', 'Mockito', 'MockMvc'],
   },
   {
-    id: 'krishimitra',
+    id: 'openmrs',
     plateRoman: 'Project II',
     code: '02',
+    title: 'OpenMRS O3 Form Engine (Open Source)',
+    role: 'TypeScript / React Hook Form Contributor',
+    year: '2026',
+    domain: 'github.com/openmrs/openmrs-esm-form-engine-lib',
+    href: 'https://github.com/openmrs/openmrs-esm-form-engine-lib/pull/892',
+    repoHref: 'https://openmrs.atlassian.net/browse/O3-3931',
+    headlineMetric: '8 / 8',
+    metricContext: 'Vitest RHF + ObsAdapter suite passing (PR #892)',
+    statsPills: ['PR #892 Open', '8/8 Vitest Green', '0 ESLint Warnings', '40+ Countries EMR'],
+    thesis:
+      'Migrated and re-enabled the skipped Carbon Dropdown input test suite in OpenMRS O3 Form Engine from legacy Formik stubs to React Hook Form and ObsAdapter.',
+    problem:
+      'Following the Formik-to-React Hook Form migration (O3-3769), dropdown.test.tsx remained skipped with an empty stub, leaving coded observation creation, editing, and voiding untested.',
+    architecture:
+      'Rebuilt the suite on OpenMRS test-support renderWithFormContext and buildField driving real FormFieldRenderer and ObsAdapter instances without mocking FormProvider.',
+    invariants: [
+      'Verifies recording new coded obs, editing existing obs, and voiding via NullSelectOption',
+      'Covers hidden answer filtering, view/embedded-view FieldValueView, and Carbon error/warning states',
+      '8/8 Vitest tests passing with zero TypeScript or ESLint warnings',
+    ],
+    outcome:
+      'Submitted upstream PR #892 for ticket O3-3931 against openmrs/openmrs-esm-form-engine-lib.',
+    stack: ['TypeScript', 'React 19', 'React Hook Form', 'Carbon Design System', 'Vitest', 'Testing Library'],
+  },
+  {
+    id: 'kohra',
+    plateRoman: 'Project III',
+    code: '03',
+    title: 'Kohra — AWS Winter-Fog Rail Engine',
+    role: 'Solo Cloud & Systems Developer',
+    year: '2026',
+    domain: 'github.com/Yashveer-dev/kohra',
+    href: 'https://github.com/Yashveer-dev/kohra',
+    repoHref: 'https://github.com/Yashveer-dev/kohra',
+    image: '/captures/kohra.webp',
+    alt: 'Kohra 2 AM winter-fog rail junction survival Night-Board and AWS Cedar fail-closed audit feed',
+    headlineMetric: '8 rules',
+    metricContext: 'Fail-closed AWS Cedar policies · 8/8 Pytest + CDK',
+    statsPills: ['AWS CDK ap-south-1', '8 Cedar Policies', '8/8 Pytest + Moto', '8 Rail Junctions Live'],
+    thesis:
+      '2 AM winter-fog Indian rail junction connection survival engine combining deterministic sighting-staleness & Foot-Overbridge walk math with fail-closed AWS Cedar guardrails.',
+    problem:
+      'Standard railway apps subtract last reported delay from scheduled buffer (+21m left), hiding 45–70m stale sightings in <50m dense fog and 15-minute cross-island Foot-Overbridge walks.',
+    architecture:
+      'Provisioned in ap-south-1 (Mumbai) via AWS CDK v2: EventBridge 15-min Open-Meteo harvester, ARM64 Python 3.13 Lambda, asymmetric FSD fog-variance math, 8 fail-closed Cedar policies (cedarpy), Strands Agents on Bedrock Nova + Polly, Step Functions trace, and single-table DynamoDB atomic ConditionExpression locking.',
+    invariants: [
+      'Deterministic code & AWS Cedar decide all numbers and actions; LLM only words verified facts',
+      'Blocks hallucinated train numbers, track-crossing shortcuts, and >90m stale SAFE claims',
+      '8/8 pytest + moto + aws_cdk.assertions template safety checks green in GitHub Actions CI',
+    ],
+    outcome:
+      'Shipped solo for WeMakeDevs x AWS Builder Center Winter Hacks with 1-command CDK deployment and playable simulation.',
+    stack: ['AWS CDK', 'Python 3.13', 'AWS Cedar', 'Strands Agents', 'DynamoDB', 'Step Functions', 'React'],
+  },
+  {
+    id: 'krishimitra',
+    plateRoman: 'Project IV',
+    code: '04',
     title: 'Krishimitra (Pan-India Flagship)',
     role: 'Backend & ML Developer (1+ Year Build)',
     year: '2026',
@@ -62,6 +122,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     alt: 'KrishiMitraAI Pan-India crop health, live Open-Meteo weather, and 12-language farmer portal',
     headlineMetric: '~21 ms',
     metricContext: 'Local ONNX CPU inference · 28 States · 12 Languages',
+    statsPills: ['20.7 ms p50 ONNX CPU', '28 States · 74 Districts', '12 Indic Languages', '10/10 Pytest CI'],
     thesis:
       'Pan-India agricultural advisory portal across all 28 states (74 districts) with 1-tap GPS farm locator, local CPU ONNX leaf disease detection, 5-day Open-Meteo weather, and a 12-language Indic voice chatbot.',
     problem:
@@ -79,8 +140,8 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'risk',
-    plateRoman: 'Project III',
-    code: '03',
+    plateRoman: 'Project V',
+    code: '05',
     title: 'Financial News NLP & Stress-Test API',
     role: 'Backend & NLP Developer (S&P Global & CRISIL Finalist)',
     year: '2026',
@@ -89,6 +150,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     repoHref: 'https://github.com/Yashveer-dev/Financial-Risk-Engine',
     headlineMetric: '11 / 11',
     metricContext: 'Pytest suite green · Phase II Finalist',
+    statsPills: ['S&P / CRISIL Phase II', '-8.97% MTM Sim', '11/11 Pytest Green', 'FinBERT + 4 Feeds'],
     thesis:
       'Async FastAPI + Pydantic V2 service ingesting live financial news feeds through ProsusAI/FinBERT to score sentiment and simulate portfolio drawdowns.',
     problem:
@@ -106,8 +168,8 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'aeropulse',
-    plateRoman: 'Project IV',
-    code: '04',
+    plateRoman: 'Project VI',
+    code: '06',
     title: 'AeroPulse Air Quality Dashboard',
     role: 'Frontend Developer',
     year: '2026',
@@ -118,6 +180,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     alt: 'AeroPulse live air quality and pollutant dashboard',
     headlineMetric: '5 feeds',
     metricContext: 'Open-Meteo pollutant vectors live',
+    statsPills: ['5 Pollutant Vectors', '0 API-Key Lock-In', 'Live SVG Dials'],
     thesis:
       'Interactive air-quality dashboard visualizing live Open-Meteo chemical pollutant feeds across city stations with deterministic fallbacks.',
     problem:
@@ -135,8 +198,8 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
   },
   {
     id: 'odin',
-    plateRoman: 'Project V',
-    code: '05',
+    plateRoman: 'Project VII',
+    code: '07',
     title: 'ODIN Systems (Personal Project)',
     role: 'Independent Student Project',
     year: '2026',
@@ -146,6 +209,7 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     alt: 'ODIN Systems WhatsApp booking and reminder web platform',
     headlineMetric: '30 min',
     metricContext: 'Server-side TTL cache with fallback',
+    statsPills: ['30m TTL Cache', 'HMAC-SHA256 Auth', 'HTTP 429 Rate Guard', 'Node.js MCP'],
     thesis:
       'WhatsApp booking, reminder, and cached LLM response web service built for small local businesses.',
     problem:
@@ -206,9 +270,10 @@ export const BOOK_CHAPTERS: BookChapterMeta[] = [
   { id: 'cover', roman: 'I', label: 'Cover' },
   { id: 'thesis', roman: 'II', label: 'Approach' },
   { id: 'works', roman: 'III', label: 'Projects & PRs' },
-  { id: 'lab', roman: 'IV', label: 'Technical notes' },
+  { id: 'lab', roman: 'IV', label: 'Playable lab' },
   { id: 'record', roman: 'V', label: 'Record & resumes' },
-  { id: 'colophon', roman: 'VI', label: 'Contact' },
+  { id: 'guestbook', roman: 'VI', label: 'Guestbook' },
+  { id: 'colophon', roman: 'VII', label: 'Contact' },
 ];
 
 export interface StressAssetRow {
@@ -339,8 +404,13 @@ export interface CredentialRow {
 export const VERIFIED_CREDENTIALS: CredentialRow[] = [
   {
     year: '2026',
-    title: 'Open-Source Contributor, OpenELIS Global (Issue #5552 & PR #5553)',
-    detail: 'Submitted Java 21 & Spring MVC backend validator fixes and 8 standalone MockMvc / Mockito unit tests targeting develop.',
+    title: 'Open-Source Contributor, OpenELIS Global (#5553) & OpenMRS O3 (#892)',
+    detail: 'Approved Java 21 / Spring MVC validator fix (28/28 CI green) in OpenELIS Global and React Hook Form Dropdown test suite (8/8 Vitest) in OpenMRS O3.',
+  },
+  {
+    year: '2026',
+    title: 'Kohra — AWS ap-south-1 Winter-Fog Rail Junction Engine',
+    detail: 'Built deterministic fog-staleness + Foot-Overbridge survival engine with 8 fail-closed AWS Cedar policies, Strands Agents, Step Functions, and AWS CDK.',
   },
   {
     year: '2026',
@@ -378,7 +448,9 @@ export interface ExternalEndpoint {
 }
 
 export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
-  { label: 'OpenELIS Global PR #5553', note: 'github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', category: 'repo', keywords: 'java 21 spring mvc validator mockmvc junit open source' },
+  { label: 'OpenELIS Global PR #5553 (Approved · 28/28 CI)', note: 'github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', category: 'repo', keywords: 'java 21 spring mvc validator mockmvc junit open source' },
+  { label: 'OpenMRS O3 Form Engine PR #892 (8/8 Vitest)', note: 'github.com/openmrs/openmrs-esm-form-engine-lib/pull/892', href: 'https://github.com/openmrs/openmrs-esm-form-engine-lib/pull/892', category: 'repo', keywords: 'openmrs o3 react hook form vitest carbon dropdown gsoc' },
+  { label: 'Kohra — AWS Winter-Fog Rail Engine repo', note: 'github.com/Yashveer-dev/kohra', href: 'https://github.com/Yashveer-dev/kohra', category: 'repo', keywords: 'aws cdk cedar strands step functions dynamodb fog train' },
   { label: 'Krishimitra live app', note: 'yashveer-dev.github.io/Krishimitra', href: 'https://yashveer-dev.github.io/Krishimitra/', category: 'venture', keywords: 'pan-india 12 languages hindi odia telugu tamil live weather' },
   { label: 'Krishimitra repo', note: 'github.com/Yashveer-dev/Krishimitra', href: 'https://github.com/Yashveer-dev/Krishimitra', category: 'repo', keywords: 'onnx xgboost pan-india 12 languages fastapi pytest' },
   { label: 'Financial Risk Engine live 3D Globe', note: 'yashveer-dev.github.io/Financial-Risk-Engine', href: 'https://yashveer-dev.github.io/Financial-Risk-Engine/', category: 'venture', keywords: 'riskglobe webgl threejs finbert live' },

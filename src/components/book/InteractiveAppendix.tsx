@@ -9,8 +9,9 @@ import {
   McpFailoverBench,
   NumberTicker,
 } from '../magic/MagicPrimitives';
+import { PlayableFogJunction } from './PlayableFogJunction';
 
-type LabTab = 'openelis' | 'failover' | 'basel' | 'kernels';
+type LabTab = 'kohra' | 'openelis' | 'failover' | 'basel' | 'kernels';
 
 interface ValidatorCase {
   id: string;
@@ -64,16 +65,24 @@ const LAB_CATALOG: {
   summary: string;
 }[] = [
   {
-    id: 'openelis',
+    id: 'kohra',
     code: '01',
-    title: 'OpenELIS Spring Validator (#5553)',
-    metric: '8 / 8 green',
+    title: 'Playable 2 AM Fog Dispatch (Kohra)',
+    metric: 'Play live',
     summary:
-      'Interactive walkthrough of the 4 edge cases fixed and tested with MockMvc in DIGI-UW/OpenELIS-Global-2 PR #5553 (open upstream PR targeting develop, 8/8 MockMvc tests green).',
+      'Interactive micro-simulation of Kohra (AWS ap-south-1): drag winter fog visibility and sighting staleness, run the Kanpur Central 10-platform Foot-Overbridge walk, and red-team 8 fail-closed AWS Cedar policies.',
+  },
+  {
+    id: 'openelis',
+    code: '02',
+    title: 'OpenELIS Spring Validator (#5553)',
+    metric: '28 / 28 CI',
+    summary:
+      'Interactive walkthrough of the 4 edge cases fixed and tested with MockMvc in DIGI-UW/OpenELIS-Global-2 PR #5553 (approved by lead maintainer, 28/28 CI checks green).',
   },
   {
     id: 'failover',
-    code: '02',
+    code: '03',
     title: 'Cached LLM & timeout fallback',
     metric: '30m TTL',
     summary:
@@ -81,7 +90,7 @@ const LAB_CATALOG: {
   },
   {
     id: 'basel',
-    code: '03',
+    code: '04',
     title: 'Portfolio stress-test sandbox',
     metric: '5 assets',
     summary:
@@ -89,7 +98,7 @@ const LAB_CATALOG: {
   },
   {
     id: 'kernels',
-    code: '04',
+    code: '05',
     title: 'C++20 & GPU kernel self-study',
     metric: 'Study notes',
     summary:
@@ -98,10 +107,10 @@ const LAB_CATALOG: {
 ];
 
 /**
- * SECTION IV — INTERACTIVE TECHNICAL NOTES & SANDBOX
+ * SECTION IV — PLAYABLE SYSTEMS LAB & INTERACTIVE TECHNICAL NOTES
  */
 export const InteractiveAppendix: React.FC = () => {
-  const [activeLab, setActiveLab] = useState<LabTab>('openelis');
+  const [activeLab, setActiveLab] = useState<LabTab>('kohra');
   const [selectedCase, setSelectedCase] = useState<ValidatorCase>(
     VALIDATOR_CASES[0]
   );
@@ -125,9 +134,9 @@ export const InteractiveAppendix: React.FC = () => {
     <section id="lab" className="book-sheet section-band-surface">
       <div className="container space-y-10">
         <div className="folio-running-head">
-          <span className="num text-[12px] text-accent">Section IV / VI</span>
+          <span className="num text-[12px] text-accent">Section IV / VII</span>
           <span className="text-[12.5px] text-muted">
-            Interactive technical notes
+            Playable systems lab &amp; interactive edge-case sandboxes
           </span>
         </div>
 
@@ -194,7 +203,14 @@ export const InteractiveAppendix: React.FC = () => {
 
           {/* RIGHT COLUMN: Active Sandbox */}
           <div data-reveal="delay-1" className="book-recto">
-            {/* 01: OPENELIS GLOBAL PR #5553 VALIDATOR EDGE-CASE SANDBOX */}
+            {/* 01: PLAYABLE KOHRA 2 AM FOG & CEDAR MINI-SIMULATOR */}
+            {activeLab === 'kohra' && (
+              <div key="lab-kohra" className="lab-panel-enter">
+                <PlayableFogJunction />
+              </div>
+            )}
+
+            {/* 02: OPENELIS GLOBAL PR #5553 VALIDATOR EDGE-CASE SANDBOX */}
             {activeLab === 'openelis' && (
               <div key="lab-openelis" className="lab-panel-enter space-y-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-3">

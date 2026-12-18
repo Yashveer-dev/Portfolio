@@ -139,7 +139,7 @@ export const ScrollThesis: React.FC<{ theme: 'obsidian' | 'paper' }> = React.mem
           <div className="container flex h-full flex-col justify-between py-10">
             {/* Running Section Header */}
             <div className="folio-running-head">
-              <span className="num text-[12px] text-accent">Section II / VI</span>
+              <span className="num text-[12px] text-accent">Section II / VII</span>
               <div className="flex items-center gap-3">
                 <span className="text-[12.5px] text-muted">
                   Request lifecycle: 01 Validate &rarr; 04 Verify
