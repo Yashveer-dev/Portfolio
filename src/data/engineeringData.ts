@@ -458,6 +458,7 @@ export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
   { label: 'Smart India AgriMonitor repo', note: 'github.com/Yashveer-dev/agrimonitor', href: 'https://github.com/Yashveer-dev/agrimonitor', category: 'repo', keywords: 'matlab vtapp winner sensor telemetry' },
   { label: 'AeroPulse live', note: 'aero-pulse-one.vercel.app', href: 'https://aero-pulse-one.vercel.app', category: 'venture', keywords: 'react typescript svg open-meteo' },
   { label: 'ODIN Systems live', note: 'odinsystems.in', href: 'https://odinsystems.in', category: 'venture', keywords: 'whatsapp webhooks mcp gemini hmac cache' },
+  { label: 'VISION Studios — Founder Profile', note: 'studio.odinsystems.in/yashveer-shukla', href: 'https://studio.odinsystems.in/yashveer-shukla', category: 'venture', keywords: 'yashveer shukla founder vision studios odin systems deoria' },
   ...RESUME_TRACKS.map((r) => ({
     label: `Resume ${r.code}: ${r.title}`,
     note: '1-page ATS PDF',

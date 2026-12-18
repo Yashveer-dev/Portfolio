@@ -1,18 +1,27 @@
-# Yashveer Shukla — Software Engineering Index
+# Yashveer Shukla — Software Engineer & Founder
 
 Name: Yashveer Shukla
+Location: Deoria, Uttar Pradesh, India & Amaravati, Andhra Pradesh, India
 Education: B.Tech Computer Science & Engineering, VIT-AP University (2024–2028)
-Email: yashveer.shukla.2006@gmail.com
-Portfolio: https://portfolio-yvs.vercel.app
+Role: Software Engineer, Open-Source Contributor & Founder of ODIN Systems and VISION Studios
+Email: yashveer.shukla.2006@gmail.com | desk@odinsystems.in
+Portfolio: https://portfolio-yvs.vercel.app/
+Founder Bio: https://studio.odinsystems.in/yashveer-shukla
+Organizations: https://odinsystems.in | https://studio.odinsystems.in
 GitHub: https://github.com/Yashveer-dev
 LinkedIn: https://www.linkedin.com/in/yashveer-dev/
 
+## Summary
+Yashveer Shukla is an Indian software engineer, open-source contributor, and founder of ODIN Systems and VISION Studios. Originally from Deoria, Uttar Pradesh, India and pursuing a B.Tech in Computer Science and Engineering at VIT-AP University (2024–2028), he builds backend web services, REST APIs, and applied machine learning systems in Java 21, Spring MVC, Python, FastAPI, TypeScript, Next.js, and PostgreSQL.
+
 ## Open Source
 - OpenELIS Global (https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553 | Issue #5552):
-  Java 21 & Spring MVC contributor (PR #5553 approved by maintainer) to an open-source clinical laboratory information system deployed across 25+ countries. Fixed unhandled NullPointerException and ClassCastException validation failures in BatchTestReassignmentFormValidator and added standalone MockMvc + Mockito JUnit regression tests.
+  Java 21 & Spring MVC contributor (PR #5553 approved by maintainer, 28/28 CI green) to an open-source clinical laboratory information system deployed across 25+ countries. Fixed unhandled NullPointerException and ClassCastException validation failures in BatchTestReassignmentFormValidator and added standalone MockMvc + Mockito JUnit regression tests.
+- OpenMRS O3 Form Engine (https://github.com/openmrs/openmrs-esm-form-engine-lib/pull/892 | Ticket O3-3931):
+  Migrated and re-enabled the Carbon Dropdown test suite from legacy Formik stubs to React Hook Form and ObsAdapter (8/8 Vitest passing).
 
-## Experience
-- ODIN Systems (https://odinsystems.in): Independent Student Project (Nov 2026 – Present). Built WhatsApp booking and reminder web services in TypeScript/Next.js with HMAC-SHA256 session auth, sliding-window IP rate limiting, Zod validation, 30-minute TTL cached LLM calls with deterministic fallback, and a Node.js MCP tool server.
+## Ventures & Experience
+- ODIN Systems (https://odinsystems.in) & VISION Studios (https://studio.odinsystems.in): Founder & Software Engineer (2026 – Present). Headquartered in Raghav Nagar, Deoria, Uttar Pradesh (274001), building WhatsApp booking/retention automation (VISION Fit, VISION Clinic, VISION Salon) with HMAC-SHA256 session auth, sliding-window IP rate limiting, Zod validation, 30-minute TTL cached LLM calls, and 48-hour bespoke Next.js digital flagships.
 - PreneurX: Backend Developer Intern (Jun 2025 – Jul 2025). Built server-side REST APIs integrated with React.js and handled cloud deployment.
 
 ## Live Applications & Repositories
@@ -20,11 +29,13 @@ LinkedIn: https://www.linkedin.com/in/yashveer-dev/
    - Stack: Python, FastAPI, ONNX Runtime (EfficientNet-B0, ~21ms p50 CPU inference across 38 classes with 55% safety gate), 12-language Indic chatbot + voice, 1-tap GPS farm locator & 5-day Open-Meteo weather across 74 districts in all 28 Indian states, React, Pytest CI
 2. Financial Risk Engine — News NLP & 3D Contagion Globe (Live: https://yashveer-dev.github.io/Financial-Risk-Engine/ | Repo: https://github.com/Yashveer-dev/Financial-Risk-Engine)
    - Recognition: Phase II Finalist, S&P Global & CRISIL Code to Connect 2026
-   - Stack: Python, FastAPI, Pydantic V2, ProsusAI/FinBERT, React, TypeScript, Three.js, Streamlit, Pytest CI
-3. AeroPulse — Real-Time Air Quality & Pollutant Dashboard (Live: https://aero-pulse-one.vercel.app | Repo: https://github.com/Yashveer-dev/AeroPulse)
+   - Stack: Python, FastAPI, Pydantic V2, ProsusAI/FinBERT, React, TypeScript, Three.js, Pytest CI
+3. Kohra — AWS Winter-Fog Rail Junction Engine (Repo: https://github.com/Yashveer-dev/kohra)
+   - Stack: AWS CDK v2 (ap-south-1), Python 3.13, AWS Cedar fail-closed policies, Strands Agents, DynamoDB, Step Functions
+4. AeroPulse — Real-Time Air Quality & Pollutant Dashboard (Live: https://aero-pulse-one.vercel.app | Repo: https://github.com/Yashveer-dev/AeroPulse)
    - Stack: React, TypeScript, SVG Telemetry, Open-Meteo API
-4. Smart India AgriMonitor (Repo: https://github.com/Yashveer-dev/agrimonitor)
-   - Recognition: 1st Place Winner, V-TAPP 2026 (VIT-AP)
+5. Smart India AgriMonitor (Repo: https://github.com/Yashveer-dev/agrimonitor)
+   - Recognition: 1st Place Winner, V-TAPP 2026 (VIT-AP University)
    - Stack: MATLAB, multi-sensor telemetry, 4-tier threshold alert dashboard
 
 ## 1-Page Resumes (Direct PDF Links)
