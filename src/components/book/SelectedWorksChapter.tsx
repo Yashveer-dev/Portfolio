@@ -331,9 +331,7 @@ export const SelectedWorksChapter: React.FC = () => {
                           ? 'View PR #5553'
                           : activePlate.id === 'openmrs'
                             ? 'View PR #892'
-                            : activePlate.id === 'kohra'
-                              ? 'GitHub repo'
-                              : 'Live deployment'}
+                            : 'Live deployment'}
                       </span>
                       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                     </a>
@@ -488,9 +486,7 @@ export const SelectedWorksChapter: React.FC = () => {
                             ? 'View PR #5553'
                             : plate.id === 'openmrs'
                               ? 'View PR #892'
-                              : plate.id === 'kohra'
-                                ? 'GitHub repo'
-                                : 'Live deployment'}
+                              : 'Live deployment'}
                         </span>
                         <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                       </a>

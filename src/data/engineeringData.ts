@@ -85,8 +85,8 @@ export const CASE_STUDY_PLATES: CaseStudyPlate[] = [
     title: 'Kohra — AWS Winter-Fog Rail Engine',
     role: 'Solo Cloud & Systems Developer',
     year: '2026',
-    domain: 'github.com/Yashveer-dev/kohra',
-    href: 'https://github.com/Yashveer-dev/kohra',
+    domain: 'yashveer-dev.github.io/kohra',
+    href: 'https://yashveer-dev.github.io/kohra/',
     repoHref: 'https://github.com/Yashveer-dev/kohra',
     image: '/captures/kohra.webp',
     alt: 'Kohra 2 AM winter-fog rail junction survival Night-Board and AWS Cedar fail-closed audit feed',
@@ -450,6 +450,7 @@ export interface ExternalEndpoint {
 export const VERIFIED_ENDPOINTS: ExternalEndpoint[] = [
   { label: 'OpenELIS Global PR #5553 (Approved · 28/28 CI)', note: 'github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', href: 'https://github.com/DIGI-UW/OpenELIS-Global-2/pull/5553', category: 'repo', keywords: 'java 21 spring mvc validator mockmvc junit open source' },
   { label: 'OpenMRS O3 Form Engine PR #892 (8/8 Vitest)', note: 'github.com/openmrs/openmrs-esm-form-engine-lib/pull/892', href: 'https://github.com/openmrs/openmrs-esm-form-engine-lib/pull/892', category: 'repo', keywords: 'openmrs o3 react hook form vitest carbon dropdown gsoc' },
+  { label: 'Kohra — Live 2 AM Fog Night-Board', note: 'yashveer-dev.github.io/kohra', href: 'https://yashveer-dev.github.io/kohra/', category: 'venture', keywords: 'kohra live fog rail junction night board cedar' },
   { label: 'Kohra — AWS Winter-Fog Rail Engine repo', note: 'github.com/Yashveer-dev/kohra', href: 'https://github.com/Yashveer-dev/kohra', category: 'repo', keywords: 'aws cdk cedar strands step functions dynamodb fog train' },
   { label: 'Krishimitra live app', note: 'yashveer-dev.github.io/Krishimitra', href: 'https://yashveer-dev.github.io/Krishimitra/', category: 'venture', keywords: 'pan-india 12 languages hindi odia telugu tamil live weather' },
   { label: 'Krishimitra repo', note: 'github.com/Yashveer-dev/Krishimitra', href: 'https://github.com/Yashveer-dev/Krishimitra', category: 'repo', keywords: 'onnx xgboost pan-india 12 languages fastapi pytest' },
